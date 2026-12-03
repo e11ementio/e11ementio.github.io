@@ -39,10 +39,19 @@ Push the folder to a repository, then go to Settings → Pages → Deploy from b
 
 ## What's in the game
 
-- **Dig window:** a pixel cross-section (1 art pixel = 2 screen pixels) drawn in code: fossils, crystals, magma, headframe and ladder shaft. Every answer drives the drill down; Rare Earth answers end in a gem burst.
-- **Field notes:** every answer has a one-line science fact (the last field of each seed line).
-- **Specimen case:** each 1,000m Rare Earth answer becomes a collectible tile, saved on the player's device.
-- **Share image:** the summary makes a 1080×1920 pixel PNG. On phones, Share image opens the share sheet (Instagram, Messages and so on); on computers it downloads.
+- **Daily Dig:** seven questions a day, the same for everyone, with streaks. There are seven days of questions (49 questions, 832 answers), and they rotate weekly.
+- **Dig window:** a pixel cross-section drawn in code; every answer drives the drill down, and Rare Earth answers end in a gem burst.
+- **Field notes:** every answer has a one-line science fact.
+- **Specimen case:** 49 collectible Rare Earth specimens, saved on each player's device.
+- **Archive:** replay any earlier daily dig (doesn't affect streaks).
+- **Practice packs:** seven shuffled questions from one subject, or a random dig with one question from each subject. Unlimited plays, with a best score saved for each.
+- **Class digs:** teachers pick seven bank questions or write their own and get one link for the class. Students get one attempt each.
+- **Share image:** a 1080×1920 pixel PNG of each dig, plus the emoji Dig Card.
+- **Online features (optional):** live rarity from real players, friend groups with daily leaderboards, and class codes with a results page. Off until you connect Supabase. See **SETUP-SUPABASE.md**.
+
+## Adding more days
+
+Each day is one `{slot:N, questions:[...]}` block in the `SEED` list in `index.html`, with seven questions in the same subject order. Each answer line is `Answer|tier|tag|aliases|field note`, where tag is `R` for the one Rare Earth answer (tier 10) or `C` for Too Clever. Add a block with the next slot number and the rotation picks it up automatically.
 
 ## QA tools
 
