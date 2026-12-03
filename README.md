@@ -17,10 +17,9 @@ A static website: plain HTML, no build step, no server, no database. Players nee
 
 In `index.html`:
 
-1. **Your domain:** replace `https://YOUR-DOMAIN.com` (3 places in the `<head>`: canonical, og:url, og:image). Without this, link previews in iMessage, WhatsApp, Slack and X won't show the image.
+1. **Your domain:** already set to `https://e11ementio.github.io` (canonical, og:url, og:image and `SHARE_URL`). Change these if you move to a custom domain.
 2. **`STUDY_URL`** (top of the script): your study guides & flashcards store.
 3. **`FEEDBACK_URL`**: a feedback form (Google Forms, Tally or Typeform all work).
-4. **`SHARE_URL`** (optional): leave blank to use the page address, or set your public URL so copied Dig Cards always link to it.
 
 ## Deploy (pick one, all free)
 
@@ -37,6 +36,13 @@ Install the CLI with `npm i -g vercel`, then run `vercel` inside this folder (ch
 
 **GitHub Pages**
 Push the folder to a repository, then go to Settings → Pages → Deploy from branch → `main` / root.
+
+## What's in the game
+
+- **Dig window:** a pixel cross-section (1 art pixel = 2 screen pixels) drawn in code: fossils, crystals, magma, headframe and ladder shaft. Every answer drives the drill down; Rare Earth answers end in a gem burst.
+- **Field notes:** every answer has a one-line science fact (the last field of each seed line).
+- **Specimen case:** each 1,000m Rare Earth answer becomes a collectible tile, saved on the player's device.
+- **Share image:** the summary makes a 1080×1920 pixel PNG. On phones, Share image opens the share sheet (Instagram, Messages and so on); on computers it downloads.
 
 ## QA tools
 
