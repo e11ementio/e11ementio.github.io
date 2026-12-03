@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element — Daily Science Dig</title>
+<!-- ===== SITE META: replace https://YOUR-DOMAIN.com with your live address (3 places below) ===== -->
+<meta name="description" content="Element is a free daily science trivia game. Seven questions, rare answers dig deeper — can you reach the Earth's inner core?">
+<meta name="theme-color" content="#2a1a10">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Element">
+<meta property="og:title" content="Element — Daily Science Dig (Beta)">
+<meta property="og:description" content="Seven science questions a day. The rarer your answer, the deeper you dig.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 8-bit field notebook — chunky, curious, still easy to read on a phone.
+   IDEA: a scientist drilling toward Earth’s centre; the rock strata scroll past as depth grows.
+   PICTURE: the dig console itself — blocky HUD, strata-coloured depth track, segmented timer, pixel scientist, drifting rock debris.
+   COLOUR and TYPE: sky, topsoil, bedrock, crust, mantle, outer and inner core; white/basalt panels with dark pixel edges, magma accent; Pixelify Sans + Silkscreen.
+   LAYOUT: one 560px column, header on the strata, HUD + play panel, summary stacks below. */
+:root{color-scheme:light dark;
+  --card:light-dark(#ffffff,#1b1512);--card2:light-dark(#f1ede9,#2a201a);--ink:light-dark(#1a120d,#f5ece3);--mute:light-dark(#5f5248,#c2b2a3);
+  --line:light-dark(#d9cfc6,#41332a);--edge:light-dark(#1a120d,#000000);--navy:light-dark(#2b1a10,#f3e6d8);--btn:light-dark(#2b1a10,#f3e6d8);--btnInk:light-dark(#ffffff,#1a120d);--d:0;
+  --z0:#9a9087;--z1:#8a5a2b;--z2:light-dark(#6f6a66,#9a938d);--z3:#b0421f;--z4:#e0561a;--z5:#f39a1f;--z6:#ffc928;--coral:#ff5a1f;--ok:light-dark(#0f7b5b,#4fd1a5);--warn:light-dark(#b4401f,#ff9a73);
+  --px:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge),0 10px 0 0 rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;border-radius:0!important}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:18px/1.45 "Pixelify Sans",ui-monospace,monospace;overflow-x:clip;-webkit-font-smoothing:none;background-color:#2a1a10}
+/* Earth strata: a tall strip that slides up as --d (0–1) grows */
+.strata{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to bottom,
+  #79c2e0 0 4%,#4f9a3a 4% 5%,#6a4022 5% 6%,#7a4a26 6% 15%,#6b6460 15% 18%,#5f5a57 18% 30%,#7d3620 30% 33%,#8a3b22 33% 46%,
+  #a8411c 46% 49%,#c2481b 49% 64%,#d96a1d 64% 67%,#e8891f 67% 82%,#f5b02a 82% 85%,#ffcc3a 85% 100%);
+  background-size:100% 800vh;background-position:0 calc(var(--d) * 100%);transition:background-position 1.6s steps(10)}
+.strata::after{content:"";position:absolute;inset:0;
+  background:conic-gradient(at 4px 4px,transparent 75%,rgba(0,0,0,.16) 0) 0 0/29px 31px,conic-gradient(at 4px 4px,transparent 75%,rgba(255,255,255,.10) 0) 13px 7px/47px 43px,conic-gradient(at 8px 4px,transparent 75%,rgba(0,0,0,.12) 0) 5px 19px/71px 53px}
+.bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+header,.card,.promo,.reset{position:relative;z-index:1}
+.bubbles i{position:absolute;bottom:-20px;width:8px;height:8px;background:rgba(0,0,0,.35);box-shadow:8px -8px 0 0 rgba(255,255,255,.18),-8px 8px 0 0 rgba(0,0,0,.2);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh)}}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 48px}
+header{text-shadow:2px 2px 0 #1a120d;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;padding:6px 4px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font:400 24px/1 Silkscreen,"Pixelify Sans",monospace;margin:0;text-shadow:3px 3px 0 var(--edge)}
+.logo b{color:#ffc928;font-weight:400}
+.sprite{image-rendering:pixelated;shape-rendering:crispEdges;display:block}
+.beta{font-size:13px;color:#1a120d;background:#ffc928;padding:2px 6px;text-shadow:none;box-shadow:2px 2px 0 #1a120d}
+.foot{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.85);font-size:14px;margin-top:22px;text-shadow:2px 2px 0 #1a120d}
+.foot a{color:#fff}
+.date{font-size:16px;opacity:.9;white-space:nowrap}
+.card{background:var(--card);padding:18px;box-shadow:var(--px);margin:4px 4px 26px}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.stat small{display:block;font-size:14px;color:var(--mute)}
+.stat strong{display:block;font:700 22px/1.2 "Pixelify Sans",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat strong span{display:block;font-size:13px;color:var(--mute);font-weight:400;line-height:1.1}
+.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
+.seg{height:30px;background:var(--card2);position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
+.seg i{position:absolute;left:0;right:0;top:0;height:0;transition:height .8s steps(5)}
+.seg.now{box-shadow:inset 0 0 0 3px var(--navy)}
+.timer{height:14px;background:var(--card2);margin-top:12px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line);padding:3px}
+.timer i{display:block;height:100%;background:var(--navy);transform-origin:left;
+  -webkit-mask:repeating-linear-gradient(to right,#000 0 10px,transparent 10px 12px);mask:repeating-linear-gradient(to right,#000 0 10px,transparent 10px 12px)}
+.timer.low i{background:var(--coral)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:4px 10px;background:var(--card2);color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+.badge::before{content:"";width:10px;height:10px;background:var(--cat,#2f8fd0)}
+h1,h2{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,8vw,40px)}
+h2{font-size:clamp(23px,6vw,28px);margin:14px 0 16px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=text]{width:100%;font-family:inherit;font-size:19px;line-height:1.2;color:var(--ink);background:var(--card2);border:3px solid var(--line);padding:14px 16px;min-height:56px}
+input[type=text]:focus{outline:none;border-color:var(--navy)}
+.hint{min-height:22px;font-size:15px;color:var(--warn);margin:8px 2px 4px}
+button{font-family:inherit;font-size:19px;font-weight:700;line-height:1;min-height:56px;border:0;cursor:pointer;padding:0 20px}
+button:focus-visible,a:focus-visible{outline:4px solid #2f8fd0;outline-offset:4px}
+.primary{width:calc(100% - 8px);margin:0 4px 6px;background:var(--btn);color:var(--btnInk);box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge),0 8px 0 0 var(--coral);transition:transform .05s}
+.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge)}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.result{padding:16px;background:var(--card2);margin-bottom:14px;box-shadow:inset 0 0 0 2px var(--line)}
+.result .m{font:700 clamp(44px,13vw,60px)/1 "Pixelify Sans",monospace;font-variant-numeric:tabular-nums;color:var(--zc,var(--navy));text-shadow:-2px 0 0 var(--edge),2px 0 0 var(--edge),0 -2px 0 var(--edge),0 2px 0 var(--edge),4px 4px 0 var(--edge)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.zone{color:var(--zt,#fff);background:var(--zc);padding:4px 10px;font-size:15px;box-shadow:3px 3px 0 var(--edge)}
+.tag{font-size:15px;padding:2px 10px;border:3px solid var(--coral);color:var(--coral)}
+.tag.clever{border-color:var(--z2);color:var(--z2)}
+.pips{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 4px}
+.pips i{height:12px;background:var(--line)}
+.top{border:3px dashed var(--coral);padding:14px 16px;margin-bottom:18px}
+.top b{font-size:22px}
+.top p{font-size:16px;margin:6px 0 0}
+.timeup{font:700 30px/1 "Pixelify Sans",monospace;color:var(--warn);margin:4px 0 10px}
+.rules{padding-left:22px;margin:0 0 18px}.rules li{margin-bottom:6px}
+.big{font:700 clamp(54px,16vw,78px)/1 "Pixelify Sans",monospace;font-variant-numeric:tabular-nums;text-shadow:4px 4px 0 rgba(0,0,0,.18)}
+.big span{display:block;margin-top:6px;font-size:.3em;color:var(--mute);font-weight:400;text-shadow:none}
+.rank{font-size:23px;font-weight:700;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0 18px;table-layout:fixed}
+th:nth-child(1){width:2em}th:nth-child(3){width:5.4em}td{overflow-wrap:break-word}td small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:400;padding:6px 4px;border-bottom:3px solid var(--line)}
+td{padding:10px 4px;border-bottom:2px dashed var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .dot{display:inline-block;width:10px;height:10px;margin-right:6px}
+.copied{display:block;text-align:center;font-weight:700;color:var(--ok);min-height:24px;margin-top:10px;white-space:pre-line}
+.promo{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);padding:16px 18px;margin:4px;box-shadow:var(--px)}
+.promo svg{flex:none}
+.promo strong{display:block;font-size:19px}
+.promo span{font-size:15px;color:var(--mute)}
+.promo div{flex:1}.promo em{flex:none;font-style:normal;font-weight:700;color:var(--navy);white-space:nowrap}
+.reset{display:block;margin:24px auto 0;background:none;color:rgba(255,255,255,.75);font-size:14px;font-weight:400;min-height:44px;text-decoration:underline}
+.next{font-size:15px;color:var(--mute);margin-top:4px}
+@media(max-width:380px){.stat strong{font-size:18px}.card{padding:14px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.bubbles{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="strata" aria-hidden="true"></div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <header><div class="brand"><svg class="sprite" id="subSprite" width="48" height="48" viewBox="0 0 16 16" aria-hidden="true"></svg><p class="logo">Ele<b>ment</b></p><span class="beta">Beta</span></div><span class="date" id="date"></span></header>
+
+  <section class="card" id="hudCard" aria-label="Dig status">
+    <div class="hud">
+      <div class="stat"><small>Question</small><strong id="hQ">0 <span>/ 7</span></strong></div>
+      <div class="stat"><small>Depth</small><strong id="hD">0m</strong></div>
+      <div class="stat"><small>Streak</small><strong id="hS">0</strong></div>
+      <div class="stat"><small>Time</small><strong id="hT">25s</strong></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <div class="timer" id="timer" role="progressbar" aria-label="Time left" aria-valuemin="0" aria-valuemax="25"><i id="timerBar"></i></div>
+  </section>
+
+  <main class="card" id="stage" aria-live="polite"></main>
+
+  <!-- PROMO: swap STUDY_URL in the script below for your store link -->
+  <a class="promo" id="promo" href="https://example.com/study-guides" target="_blank" rel="noopener">
+    <svg class="sprite" width="44" height="44" viewBox="0 0 11 11" aria-hidden="true"><rect x="1" y="2" width="7" height="8" fill="#2f8fd0"/><rect x="3" y="0" width="7" height="8" fill="#0f2747"/><rect x="4" y="2" width="5" height="1" fill="#fff"/><rect x="4" y="4" width="5" height="1" fill="#fff"/><rect x="4" y="6" width="3" height="1" fill="#ff5a3c"/></svg>
+    <div><strong>Go deeper than trivia</strong><span>Science study guides &amp; flashcards</span></div>
+    <em>Browse →</em>
+  </a>
+
+  <!-- FEEDBACK: swap FEEDBACK_URL in the script (a Google Form / Tally / Typeform link works well) -->
+  <p class="foot">Element is in beta · <a id="feedback" href="https://example.com/feedback" target="_blank" rel="noopener">Send feedback</a><br>No account needed — your progress stays on this device.</p>
+
+  <!-- QA: hidden for players. Open the site with #qa at the end of the address to show it. -->
+  <button class="reset" id="reset" type="button" hidden>Reset today's run (QA)</button>
+</div>
+
+<script>
+{
+/* ================= CONFIG ================= */
+const STUDY_URL = 'https://example.com/study-guides'; // ← swap in your store URL
+const SHARE_URL = '';          // ← optional fixed public URL for the Dig Card; blank = current page URL
+const FEEDBACK_URL = 'https://example.com/feedback'; // ← swap in your feedback form URL
+const SHOW_RESET = location.hash === '#qa'; // QA reset shows only at yoursite.com/#qa
+const SECONDS = 25, QCOUNT = 7, LAUNCH = '2026-12-01';
+
+/* ================= DATA LAYER =================
+   Supabase-ready models (suggested SQL):
+   create table daily_dives (id text primary key, dive_date date, slot int, position int, category text, prompt text, note text);
+   create table dive_answers (id bigserial primary key, dive_id text references daily_dives(id), answer text,
+     aliases text[] default '{}', rarity_tier int check (rarity_tier between 1 and 10), tag text check (tag in ('Rare Earth','Too Clever')));
+   One daily_dives row = one question of one day (position 1–7). Fallback seed rows below use `slot`
+   and rotate day by day; rows with a real dive_date win when present.
+   Seed answer lines: "Answer|tier|tag|alias;alias"  (tag: R = Rare Earth, C = Too Clever) */
+const SEED = [
+ {slot:0, questions:[
+  {cat:'Chemistry',prompt:'Name an element whose chemical symbol is a single letter.',note:'Named for Ytterby, a Swedish village that also lent its name to ytterbium, terbium and erbium.',a:`Oxygen|1||O
+Hydrogen|1||H
+Carbon|2||C
+Nitrogen|3||N
+Sulfur|4||S;Sulphur
+Potassium|4||K
+Iodine|5||I
+Fluorine|5||F
+Phosphorus|5||P
+Uranium|6||U
+Boron|6||B
+Tungsten|8|C|W;Wolfram
+Vanadium|9||V
+Yttrium|10|R|Y`},
+  {cat:'Human Biology',prompt:'Name a bone in the human body.',note:'The smallest bone in the body, about 3 mm long, it passes sound vibrations to the inner ear.',a:`Femur|1||Thigh bone
+Skull|1||Cranium
+Rib|1||Ribs
+Humerus|2||
+Tibia|2||Shin bone;Shinbone
+Vertebra|2||Vertebrae;Spine
+Pelvis|3||Hip bone;Hipbone
+Clavicle|3||Collarbone;Collar bone
+Radius|3||
+Patella|3||Kneecap;Knee cap
+Ulna|4||
+Fibula|4||
+Scapula|4||Shoulder blade
+Sternum|5||Breastbone
+Mandible|5||Jawbone;Jaw bone
+Coccyx|6||Tailbone;Tail bone
+Hyoid|9|C|Hyoid bone
+Stapes|10|R|Stirrup`},
+  {cat:'Ecology',prompt:'Name a keystone species.',note:'Rainforest gardener of Queensland and New Guinea: it swallows large fruits whole and spreads seeds that few other animals can move.',a:`Gray wolf|1||Wolf;Grey wolf
+Beaver|1||
+Sea otter|2||
+African elephant|2||Elephant
+Shark|3||Sharks
+Honeybee|3||Bee;Honey bee
+Prairie dog|4||
+Jaguar|4||
+Grizzly bear|5||Brown bear
+American bison|5||Bison;Buffalo
+Ochre sea star|6||Pisaster;Starfish;Sea star
+Hummingbird|6||
+Parrotfish|7||
+Gopher tortoise|7||
+Fig tree|8||Fig;Figs
+Antarctic krill|9|C|Krill
+Cassowary|10|R|`},
+  {cat:'Astronomy',prompt:'Name a moon in our solar system.',note:'The first confirmed moon of an asteroid, orbiting 243 Ida and imaged by the Galileo spacecraft in 1993.',a:`The Moon|1||Moon;Luna
+Titan|2||
+Europa|2||
+Ganymede|3||
+Io|3||
+Callisto|4||
+Phobos|4||
+Deimos|5||
+Enceladus|5||
+Triton|5|C|
+Charon|6||
+Mimas|6||
+Miranda|7||
+Oberon|7||
+Titania|7||
+Iapetus|8||
+Nix|9||
+Dactyl|10|R|`},
+  {cat:'Cell Biology',prompt:'Name an organelle found in eukaryotic cells.',note:'A mitochondrion relative in some oxygen-free protists that makes ATP and gives off hydrogen gas.',a:`Nucleus|1||
+Mitochondrion|1||Mitochondria
+Chloroplast|2||Chloroplasts
+Ribosome|2||Ribosomes
+Golgi apparatus|3||Golgi;Golgi body
+Endoplasmic reticulum|3||ER;Rough ER;Smooth ER
+Lysosome|4||Lysosomes
+Vacuole|4||Central vacuole
+Vesicle|5||Vesicles
+Centriole|5||Centrioles
+Flagellum|6||Flagella
+Peroxisome|6||Peroxisomes
+Nucleolus|6||
+Cilium|7||Cilia
+Contractile vacuole|8||
+Amyloplast|9|C|
+Glyoxysome|9||
+Hydrogenosome|10|R|`},
+  {cat:'Physics',prompt:'Name an SI unit named after a scientist.',note:'Measures the biological effect of ionising radiation; named for Swedish medical physicist Rolf Sievert.',a:`Newton|1||N
+Watt|1||W
+Volt|2||V
+Ampere|2||Amp;A
+Joule|2||J
+Ohm|3||
+Pascal|3||Pa
+Hertz|3||Hz
+Coulomb|4||C
+Tesla|4||T
+Farad|5||F
+Henry|6||H
+Weber|7||Wb
+Siemens|7||S
+Becquerel|7||Bq
+Degree Celsius|8|C|Celsius
+Gray|9||Gy
+Sievert|10|R|Sv`},
+  {cat:'Earth Science',prompt:'Name a type of rock.',note:'An ultramafic lava, mostly from the Archean, that erupted near 1,600 °C; named for the Komati River in South Africa.',a:`Granite|1||
+Limestone|2||
+Sandstone|2||
+Marble|2||
+Basalt|3||
+Obsidian|3||
+Slate|3||
+Shale|4||
+Pumice|4||
+Coal|5|C|
+Quartzite|5||
+Gneiss|5||
+Schist|6||
+Conglomerate|6||
+Andesite|7||
+Rhyolite|7||
+Peridotite|8||
+Komatiite|10|R|`}]},
+ {slot:1, questions:[
+  {cat:'Chemistry',prompt:'Name a noble gas or a halogen.',note:'Element 118, named after physicist Yuri Oganessian — one of only two elements named for a living person.',a:`Helium|1||He
+Chlorine|1||Cl
+Neon|2||Ne
+Fluorine|2||F
+Argon|3||Ar
+Iodine|3||I
+Bromine|4||Br
+Krypton|4||Kr
+Xenon|5||Xe
+Radon|5||Rn
+Astatine|8||At
+Tennessine|9|C|Ts
+Oganesson|10|R|Og`},
+  {cat:'Human Biology',prompt:'Name a hormone made in the human body.',note:'The first hormone ever discovered, by Bayliss and Starling in 1902; it tells the pancreas to release bicarbonate.',a:`Insulin|1||
+Adrenaline|1||Epinephrine
+Testosterone|1||
+Estrogen|2||Oestrogen;Estradiol
+Cortisol|2||
+Melatonin|3||
+Oxytocin|3||
+Thyroxine|4||T4;Thyroid hormone
+Glucagon|4||
+Progesterone|4||
+Growth hormone|4||HGH;Somatotropin
+Leptin|6||
+Vasopressin|6||ADH;Antidiuretic hormone
+Ghrelin|7||
+Aldosterone|7||
+Calcitonin|8||
+Erythropoietin|9|C|EPO
+Secretin|10|R|`},
+  {cat:'Ecology',prompt:'Name a biome or major ecosystem type.',note:'Fine-leaved shrubland of the Cape Floristic Region, the smallest of Earth’s six floral kingdoms.',a:`Desert|1||
+Tropical rainforest|1||Rainforest;Rain forest
+Tundra|2||
+Grassland|2||Prairie
+Savanna|3||Savannah
+Taiga|3||Boreal forest
+Temperate deciduous forest|3||Temperate forest;Deciduous forest
+Coral reef|4||Reef
+Wetland|4||Marsh;Swamp
+Alpine|5||
+Steppe|5||
+Chaparral|6||
+Mangrove|6||Mangroves
+Estuary|6||
+Kelp forest|7||
+Cloud forest|8||
+Hydrothermal vent|9|C|Deep-sea vent;Black smoker
+Fynbos|10|R|`},
+  {cat:'Astronomy',prompt:'Name one of the 88 official constellations.',note:'A faint southern constellation shaped by Lacaille in the 1750s and named for the microscope.',a:`Orion|1||
+Ursa Major|1||Great Bear
+Cassiopeia|2||
+Scorpius|2||Scorpio
+Leo|3||
+Taurus|3||
+Gemini|3||
+Cygnus|4||
+Andromeda|4||
+Ursa Minor|4||Little Bear
+Lyra|5||
+Pegasus|5||
+Hercules|5||
+Draco|6||
+Crux|6||Southern Cross
+Monoceros|8||
+Camelopardalis|9|C|
+Microscopium|10|R|`},
+  {cat:'Cell Biology',prompt:'Name a phase or stage of the cell cycle or cell division.',note:'The last stage of prophase I in meiosis: chromosomes are fully condensed and crossover points are visible.',a:`Prophase|1||
+Metaphase|1||
+Mitosis|1||
+Anaphase|2||
+Telophase|2||
+Interphase|2||
+Meiosis|3||
+Cytokinesis|3||
+G1 phase|4||G1;Gap 1
+S phase|4||Synthesis phase
+G2 phase|5||G2;Gap 2
+Prometaphase|6||
+G0 phase|7|C|G0;Quiescence
+Leptotene|8||
+Pachytene|8||
+Zygotene|9||
+Diplotene|9||
+Diakinesis|10|R|`},
+  {cat:'Physics',prompt:'Name an elementary particle in the Standard Model.',note:'The last Standard Model fermion to be directly observed, by the DONUT experiment at Fermilab in 2000.',a:`Electron|1||
+Photon|1||
+Neutrino|2||Electron neutrino
+Higgs boson|2||Higgs
+Up quark|3||
+Down quark|3||
+Gluon|4||
+Muon|4||
+Top quark|5||Truth quark
+Strange quark|5||
+W boson|6||W
+Z boson|6||Z
+Charm quark|6||
+Bottom quark|7||Beauty quark
+Tau|7||Tauon;Tau lepton
+Muon neutrino|8||
+Tau neutrino|10|R|`},
+  {cat:'Earth Science',prompt:'Name a layer of Earth’s interior or atmosphere.',note:'A patchy zone a few hundred kilometres thick at the very base of the mantle, just above the core.',a:`Crust|1||
+Mantle|1||
+Inner core|2||
+Outer core|2||
+Stratosphere|2||
+Troposphere|3||
+Ozone layer|3||
+Mesosphere|4||
+Thermosphere|4||
+Lithosphere|4||
+Ionosphere|5||
+Exosphere|5||
+Asthenosphere|5||
+Tropopause|7||
+Moho|8|C|Mohorovicic discontinuity;Mohorovičić discontinuity
+Gutenberg discontinuity|9||
+D″ layer|10|R|D'';D double prime;D double-prime layer`}]}
+];
+
+// Flatten seed into the two tables
+const TAGS = {R:'Rare Earth', C:'Too Clever'};
+const daily_dives = [], dive_answers = [];
+SEED.forEach(d => d.questions.forEach((q, i) => {
+  const id = `seed-${d.slot}-${i + 1}`;
+  daily_dives.push({id, dive_date:null, slot:d.slot, position:i + 1, category:q.cat, prompt:q.prompt, note:q.note});
+  q.a.trim().split('\n').forEach(line => {
+    const [answer, tier, tag, al] = line.split('|');
+    dive_answers.push({dive_id:id, answer:answer.trim(), rarity_tier:+tier, tag:TAGS[tag] || null,
+      aliases:(al || '').split(';').map(s => s.trim()).filter(Boolean)});
+  });
+}));
+
+const DataSource = {
+  // Swap this body for Supabase:
+  //   const {data:qs} = await supabase.from('daily_dives').select('*').eq('dive_date', dateKey).order('position');
+  //   const {data:as} = await supabase.from('dive_answers').select('*').in('dive_id', qs.map(q => q.id));
+  async getDive(dateKey){
+    let qs = daily_dives.filter(q => q.dive_date === dateKey);
+    if (qs.length !== QCOUNT){
+      const slots = [...new Set(daily_dives.map(q => q.slot))];
+      const slot = slots[dayNum(dateKey) % slots.length];
+      qs = daily_dives.filter(q => q.slot === slot);
+    }
+    qs = qs.slice().sort((a, b) => a.position - b.position);
+    return qs.map(q => ({...q, answers:dive_answers.filter(a => a.dive_id === q.id)}));
+  }
+};
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const fmt = n => n.toLocaleString('en-US');
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dayNum = k => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const today = keyOf(new Date());
+const yesterday = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return keyOf(d); })();
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const DIVE_KEY = `labrare:dive:${today}`, STREAK_KEY = 'labrare:streak';
+const ZONES = [
+  {max:0, name:'Surface', c:'var(--z0)', e:'⬜'}, {max:200, name:'Topsoil', c:'var(--z1)', e:'🟫'},
+  {max:400, name:'Bedrock', c:'var(--z2)', e:'⬛'}, {max:600, name:'Deep Crust', c:'var(--z3)', e:'🟥'},
+  {max:800, name:'Mantle', c:'var(--z4)', e:'🟧'}, {max:900, name:'Outer Core', c:'var(--z5)', e:'🟨', t:'#1a120d'},
+  {max:1000, name:'Inner Core', c:'var(--z6)', e:'💎', t:'#1a120d'}];
+const zoneOf = m => ZONES.find(z => m <= z.max);
+const RANKS = [[6500,'Core Legend'],[5500,'Mantle Specialist'],[4000,'Crust Driller'],[2000,'Bedrock Researcher'],[0,'Surface Surveyor']];
+const rankOf = t => RANKS.find(r => t >= r[0])[1];
+const CAT = {Chemistry:'#e0663f','Human Biology':'#d14b7f',Ecology:'#2f9e6a',Astronomy:'#5b3aa8','Cell Biology':'#c79a1a',Physics:'#2f8fd0','Earth Science':'#8a6a4a'};
+
+/* ================= STATE ================= */
+let dive = [], st, qi = 0, timer = {raf:0, end:0, on:false};
+const total = () => st.answers.reduce((s, a) => s + a.m, 0);
+const streakNow = () => { const s = store.get(STREAK_KEY); return s && (s.last === today || s.last === yesterday) ? s.count : 0; };
+const topOf = q => q.answers.filter(a => a.tag === 'Rare Earth').sort((a, b) => b.rarity_tier - a.rarity_tier)[0]
+                || q.answers.slice().sort((a, b) => b.rarity_tier - a.rarity_tier)[0];
+const save = () => store.set(DIVE_KEY, st);
+
+function hud(){
+  const t = total(), cur = Math.min(st.answers.length + (st.active >= 0 ? 1 : 0), QCOUNT);
+  $('hQ').innerHTML = `${cur} <span>/ ${QCOUNT}</span>`;
+  $('hD').innerHTML = `${fmt(t)}m <span>/ 7,000</span>`;
+  $('hS').textContent = streakNow();
+  document.documentElement.style.setProperty('--d', (t / 7000).toFixed(3));
+  $('track').innerHTML = Array.from({length:QCOUNT}, (_, i) => {
+    const a = st.answers[i], z = a ? zoneOf(a.m) : null;
+    return `<div class="seg${i === st.answers.length && st.active === i ? ' now' : ''}"><i style="height:${a ? Math.max(a.m / 10, 6) : 0}%;background:${z ? z.c : 'transparent'}"></i></div>`;
+  }).join('');
+}
+
+/* ================= TIMER ================= */
+function startTimer(){
+  timer.end = performance.now() + SECONDS * 1000; timer.on = true;
+  const tick = () => {
+    if (!timer.on) return;
+    const left = Math.max(0, timer.end - performance.now());
+    $('timerBar').style.transform = `scaleX(${Math.ceil(left / 1000) / SECONDS})`;
+    $('hT').textContent = Math.ceil(left / 1000) + 's';
+    $('timer').classList.toggle('low', left < 8000);
+    $('timer').setAttribute('aria-valuenow', Math.ceil(left / 1000));
+    if (left <= 0){ timer.on = false; record(null); return; }
+    timer.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function stopTimer(){ timer.on = false; cancelAnimationFrame(timer.raf); }
+function resetTimerUI(full){ $('timerBar').style.transform = `scaleX(${full ? 1 : 0})`; $('timer').classList.remove('low'); $('hT').textContent = full ? SECONDS + 's' : '—'; }
+
+/* Typed-answer matcher: exact (case/accents/punctuation ignored), then plural/singular,
+   then a small typo allowance — 1 edit for 5–8 letters, 2 for 9+ — only if one answer is clearly closest. */
+const lev = (a, b) => { let p = Array.from({length:b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){ const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[b.length]; };
+const stem = k => k.replace(/(es|s)$/, '');
+function match(index, v){
+  const k = norm(v); if (!k) return null;
+  const hit = index.find(e => e.k === k) || (k.length > 3 && index.find(e => e.k.length > 3 && stem(e.k) === stem(k)));
+  if (hit) return hit.a;
+  const tol = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0; if (!tol) return null;
+  const scored = index.filter(e => e.k.length >= 4).map(e => ({a:e.a, d:lev(k, e.k)})).filter(x => x.d <= tol).sort((x, y) => x.d - y.d);
+  if (!scored.length) return null;
+  const best = scored.filter(x => x.d === scored[0].d).map(x => x.a);
+  return best.every(a => a === best[0]) ? best[0] : null;
+}
+
+/* ================= SCREENS ================= */
+function intro(){
+  const n = dayNum(today) - dayNum(LAUNCH) + 1, resume = st.answers.length;
+  resetTimerUI(true);
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:var(--coral)">Daily Dig #${n}</span>
+    <h1 style="margin:14px 0 10px">How deep can your science go?</h1>
+    <p class="mute">Seven questions. Each has many right answers — the rarer yours, the deeper your drill goes. Can you reach the inner core?</p>
+    <ol class="rules">
+      <li>25 seconds per question. Type your answer — small typos are forgiven.</li>
+      <li>Every answer is pre-scored from tier 1 (100m) to tier 10 (1,000m).</li>
+      <li>Hit 1,000m and you’ve struck a <b>Rare Earth</b> answer.</li>
+    </ol>
+    <button class="primary" id="go">${resume ? `Resume at Question ${resume + 1}` : 'Start today’s dig'}</button>`;
+  $('go').onclick = () => ask(resume);
+  $('go').focus();
+}
+
+function ask(i){
+  qi = i;
+  const q = dive[i];
+  st.active = i; save(); hud();
+  const index = [];
+  q.answers.forEach(a => { index.push({k:norm(a.answer), a}); a.aliases.forEach(al => index.push({k:norm(al), a})); });
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(q.category)}</span>
+    <h2>${esc(q.prompt)}</h2>
+    <form id="f" autocomplete="off">
+      <label class="sr" for="in">Your answer</label>
+      <input type="text" id="in" placeholder="Type your answer…" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="hint" id="hint" role="status"></p>
+      <button class="primary" id="sub" type="submit" disabled>Lock in answer</button>
+    </form>`;
+  const inp = $('in'), hint = $('hint'), sub = $('sub');
+  inp.addEventListener('input', () => { sub.disabled = !inp.value.trim(); hint.textContent = ''; });
+  $('f').addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (!inp.value.trim()){ hint.textContent = 'Type an answer first.'; inp.focus(); return; }
+    const a = match(index, inp.value);
+    if (!a){ hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; inp.select(); return; }
+    record(a);
+  });
+  inp.focus();
+  startTimer();
+}
+
+function record(a){
+  if (st.answers.length > qi) return;
+  stopTimer();
+  const m = a ? a.rarity_tier * 100 : 0;
+  st.answers.push({q:dive[qi].id, a:a ? a.answer : null, m});
+  st.active = -1; save(); hud();
+  if (!a) $('hT').textContent = '0s';
+  reveal(dive[qi], a, m);
+}
+
+function reveal(q, a, m){
+  const z = zoneOf(m), top = topOf(q), last = qi === QCOUNT - 1;
+  const tagHtml = a && a.tag ? `<span class="tag${a.tag === 'Too Clever' ? ' clever' : ''}">${a.tag === 'Too Clever' ? 'Too Clever' : '★ Rare Earth'}</span>` : '';
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(q.category)}</span>
+    <h2 style="font-size:20px;margin:10px 0 14px" class="mute">${esc(q.prompt)}</h2>
+    ${a ? `
+    <div class="result" style="--zc:${z.c}">
+      <div class="mute" style="font-size:14px">You answered</div>
+      <div style="font-size:22px;font-weight:700;margin-bottom:8px">${esc(a.answer)}</div>
+      <div class="m">+${fmt(m)}m</div>
+      <div class="row"><span class="zone" style="--zc:${z.c};--zt:${z.t || '#fff'}">${esc(z.name)}</span>${tagHtml}</div>
+      <div class="pips" aria-label="Rarity tier ${a.rarity_tier} of 10">${Array.from({length:10}, (_, j) => `<i style="${j < a.rarity_tier ? `background:${zoneOf((j + 1) * 100).c}` : ''}"></i>`).join('')}</div>
+      <div class="mute" style="font-size:13px">Rarity tier ${a.rarity_tier} of 10</div>
+    </div>` : `
+    <div class="result"><div class="timeup">Time’s up!</div><div class="m" style="--zc:var(--z0)">+0m</div><p class="mute" style="margin-top:8px">No answer locked in — your drill stalled on this one.</p></div>`}
+    <div class="top">
+      <div class="mute" style="font-size:13px;font-weight:600">${a && a.answer === top.answer ? 'You found the deepest answer' : 'The deepest answer'} · 1,000m</div>
+      <b>${esc(top.answer)}</b>
+      ${q.note ? `<p>${esc(q.note)}</p>` : ''}
+    </div>
+    <button class="primary" id="nx">${last ? 'See Dig Summary' : 'Next Question'}</button>`;
+  $('nx').onclick = () => last ? finish() : ask(qi + 1);
+  $('nx').focus();
+}
+
+function finish(){
+  if (!st.done){
+    st.done = true; st.total = total();
+    const s = store.get(STREAK_KEY) || {count:0, last:null};
+    if (s.last !== today){
+      const prev = {count:s.count, last:s.last};
+      store.set(STREAK_KEY, {count:s.last === yesterday ? s.count + 1 : 1, last:today, prev});
+    }
+    save();
+  }
+  summary();
+}
+
+function summary(){
+  hud(); resetTimerUI(false);
+  $('hQ').innerHTML = `${QCOUNT} <span>/ ${QCOUNT}</span>`;
+  const t = total(), rank = rankOf(t);
+  const rows = dive.map((q, i) => {
+    const a = st.answers[i] || {a:null, m:0}, z = zoneOf(a.m);
+    return `<tr><td>${i + 1}</td><td><span class="dot" style="background:${z.c}"></span>${a.a ? esc(a.a) : '<span class="mute">Time’s up</span>'}<small>Deepest: ${esc(topOf(q).answer)}</small></td><td class="n">${fmt(a.m)}m</td></tr>`;
+  }).join('');
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:var(--coral)">Dig complete · ${today}</span>
+    <div class="big" style="margin-top:14px">${fmt(t)}m <span>/ 7,000m</span></div>
+    <div class="rank">${rank}</div>
+    <p class="mute" style="margin:0">Streak: ${streakNow()} day${streakNow() === 1 ? '' : 's'}</p>
+    <table><thead><tr><th>Q</th><th>Your answer</th><th class="n">Depth</th></tr></thead><tbody>${rows}</tbody></table>
+    <button class="primary" id="cp">Copy Dig Card</button>
+    <span class="copied" id="cpd" role="status"></span>
+    <p class="next" id="nxt"></p>`;
+  $('cp').onclick = copyCard;
+  const tickNext = () => {
+    const now = new Date(), mid = new Date(now); mid.setHours(24, 0, 0, 0);
+    const ms = mid - now, h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    const el = $('nxt'); if (el) el.textContent = `Next dig in ${h}h ${pad(m)}m.`;
+  };
+  tickNext(); clearInterval(window.__lr); window.__lr = setInterval(tickNext, 30000);
+}
+
+async function copyCard(){
+  const t = total(), n = dayNum(today) - dayNum(LAUNCH) + 1;
+  const text = [`Element Daily Dig #${n} · ${today}`,
+    `⛏️ ${fmt(t)}m / 7,000m — ${rankOf(t)}`,
+    st.answers.map(a => zoneOf(a.m).e).join(''),
+    `🔥 Streak: ${streakNow()}`,
+    SHARE_URL || location.href.split('#')[0]].join('\n');
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch(e){
+    try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch(e2){}
+  }
+  $('cpd').textContent = ok ? 'Copied!' : 'Couldn’t reach the clipboard — long-press to copy:\n' + text;
+  if (ok) setTimeout(() => { const el = $('cpd'); if (el) el.textContent = ''; }, 2500);
+}
+
+/* ================= PIXEL ART ================= */
+// 16x12 submarine sprite: . empty, n navy, y hull, c coral, w window, s shine
+// 16x16 field scientist: k outline, y hard hat, h hair, s skin, g goggles, w lab coat, l coat shade, b trousers, d drill, o drill bit
+const SUB = ['.....kkkkk......','....kyyyyyk.....','...kyyyyyyyk....','..kkkkkkkkkkk...','...khssssshk....','...kggsssggk....','...kssssssk.....','....kssssk......','...kwwwlwwwk....','..kwwwwlwwwwkdd.','..kswwwlwwwskddk','..kswwwlwwwkkddk','...kwwwwwwwk.kok','...kbbbkbbbk..o.','...kbbk.kbbk....','..kkkk...kkkk...'];
+const PAL = {k:'#1a120d', y:'#ffc928', h:'#5b3a1e', s:'#f1c08a', g:'#5cc8e0', w:'#ffffff', l:'#c9d3dc', b:'#3a4a6b', d:'#9aa3ad', o:'#ff5a1f'};
+$('subSprite').innerHTML = SUB.flatMap((row, y) => [...row].map((ch, x) => PAL[ch] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>` : '')).join('');
+$('bubbles').innerHTML = Array.from({length:14}, (_, i) =>
+  `<i style="left:${(i * 37 + 7) % 100}%;animation-duration:${9 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 13}s;transform:scale(${i % 3 ? 1 : 1.5})"></i>`).join('');
+
+/* ================= BOOT ================= */
+$('promo').href = STUDY_URL;
+$('date').textContent = new Date().toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+$('reset').hidden = !SHOW_RESET;
+$('feedback').href = FEEDBACK_URL;
+window.addEventListener('hashchange', () => { $('reset').hidden = location.hash !== '#qa'; });
+$('reset').onclick = () => {
+  stopTimer(); store.del(DIVE_KEY);
+  const s = store.get(STREAK_KEY);
+  if (s && s.last === today){ if (s.prev && s.prev.last) store.set(STREAK_KEY, s.prev); else store.del(STREAK_KEY); }
+  boot();
+};
+
+async function boot(){
+  dive = await DataSource.getDive(today);
+  st = store.get(DIVE_KEY);
+  if (!st || st.ids !== dive.map(q => q.id).join()) st = {date:today, ids:dive.map(q => q.id).join(), answers:[], active:-1, done:false};
+  // Leaving mid-question forfeits it (prevents refresh-to-reroll)
+  if (!st.done && st.active >= 0 && st.active === st.answers.length){ st.answers.push({q:dive[st.active].id, a:null, m:0}); st.active = -1; save(); }
+  hud();
+  if (st.done) summary();
+  else if (st.answers.length >= QCOUNT) finish();
+  else intro();
+}
+boot();
+}
+</script>
+</body>
+</html>
