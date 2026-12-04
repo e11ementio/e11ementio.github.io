@@ -1,0 +1,1625 @@
+{
+ "date": "2026-12-05",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name a chemical element named after a place.",
+   "answers": [
+    {
+     "answer": "Americium",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Am"
+     ],
+     "note": "Named after the Americas."
+    },
+    {
+     "answer": "Polonium",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Po"
+     ],
+     "note": "Named by Marie Curie after her homeland, Poland."
+    },
+    {
+     "answer": "Californium",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Cf"
+     ],
+     "note": "Named after California and its university."
+    },
+    {
+     "answer": "Germanium",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Ge"
+     ],
+     "note": "Named after Germany by its discoverer, Clemens Winkler."
+    },
+    {
+     "answer": "Francium",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fr"
+     ],
+     "note": "Named after France; the last element first found in nature, in 1939."
+    },
+    {
+     "answer": "Europium",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Eu"
+     ],
+     "note": "Named after Europe; it makes the red glow in old TV screens and euro banknote security marks."
+    },
+    {
+     "answer": "Berkelium",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Bk"
+     ],
+     "note": "Named after Berkeley, California."
+    },
+    {
+     "answer": "Gallium",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Ga"
+     ],
+     "note": "From Gallia, the Latin name for France."
+    },
+    {
+     "answer": "Scandium",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Sc"
+     ],
+     "note": "Named after Scandinavia."
+    },
+    {
+     "answer": "Copper",
+     "tier": 5,
+     "tag": "C",
+     "aliases": [
+      "Cu"
+     ],
+     "note": "From the Latin “cyprium” — the metal of Cyprus."
+    },
+    {
+     "answer": "Magnesium",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Mg"
+     ],
+     "note": "Named after Magnesia, a district of Greece."
+    },
+    {
+     "answer": "Strontium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Sr"
+     ],
+     "note": "Named after Strontian, a village in Scotland."
+    },
+    {
+     "answer": "Ruthenium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Ru"
+     ],
+     "note": "From Ruthenia, a Latin name for Russia."
+    },
+    {
+     "answer": "Holmium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Ho"
+     ],
+     "note": "From Holmia, Latin for Stockholm."
+    },
+    {
+     "answer": "Hafnium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Hf"
+     ],
+     "note": "From Hafnia, Latin for Copenhagen."
+    },
+    {
+     "answer": "Lutetium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lu"
+     ],
+     "note": "From Lutetia, the Roman name for Paris."
+    },
+    {
+     "answer": "Darmstadtium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Ds"
+     ],
+     "note": "Named after Darmstadt, Germany, where it was first made."
+    },
+    {
+     "answer": "Moscovium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Mc"
+     ],
+     "note": "Named after the Moscow region."
+    },
+    {
+     "answer": "Nihonium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Nh"
+     ],
+     "note": "From Nihon, Japanese for Japan — the first element named in Asia."
+    },
+    {
+     "answer": "Tennessine",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Ts"
+     ],
+     "note": "Named after the US state of Tennessee."
+    },
+    {
+     "answer": "Rhenium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Re"
+     ],
+     "note": "Named after the river Rhine."
+    },
+    {
+     "answer": "Hassium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Hs"
+     ],
+     "note": "Named after the German state of Hesse."
+    },
+    {
+     "answer": "Dubnium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Db"
+     ],
+     "note": "Named after Dubna, home of a major Russian nuclear lab."
+    },
+    {
+     "answer": "Livermorium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Lv"
+     ],
+     "note": "Named after Livermore, California, home of a national laboratory."
+    },
+    {
+     "answer": "Ytterbium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Yb"
+     ],
+     "note": "One of four elements named after the Swedish village of Ytterby."
+    },
+    {
+     "answer": "Erbium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Er"
+     ],
+     "note": "Another element named after Ytterby."
+    },
+    {
+     "answer": "Terbium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Tb"
+     ],
+     "note": "Also named after Ytterby."
+    },
+    {
+     "answer": "Yttrium",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Y"
+     ],
+     "note": "The first of the four Ytterby elements."
+    },
+    {
+     "answer": "Thulium",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Tm"
+     ],
+     "note": "Named after Thule, the ancient name for a land in the far north."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a muscle of the face or head.",
+   "answers": [
+    {
+     "answer": "Masseter",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Your main chewing muscle — remarkably strong for its size."
+    },
+    {
+     "answer": "Temporalis",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A fan-shaped chewing muscle at your temple."
+    },
+    {
+     "answer": "Tongue",
+     "tier": 2,
+     "tag": "C",
+     "aliases": [
+      "Tongue muscles"
+     ],
+     "note": "Made of eight muscles working together."
+    },
+    {
+     "answer": "Orbicularis oculi",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Closes your eyes and makes you squint."
+    },
+    {
+     "answer": "Orbicularis oris",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Rings your lips so you can pucker and whistle."
+    },
+    {
+     "answer": "Frontalis",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Forehead muscle"
+     ],
+     "note": "Raises your eyebrows and wrinkles your forehead."
+    },
+    {
+     "answer": "Zygomaticus major",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Zygomaticus",
+      "Smile muscle"
+     ],
+     "note": "Pulls the corners of your mouth into a smile."
+    },
+    {
+     "answer": "Buccinator",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Cheek muscle"
+     ],
+     "note": "The cheek muscle you use for blowing."
+    },
+    {
+     "answer": "Platysma",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A thin sheet in the neck that tenses when you grimace."
+    },
+    {
+     "answer": "Occipitalis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Sits at the back of the scalp and works with the frontalis."
+    },
+    {
+     "answer": "Corrugator supercilii",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Corrugator"
+     ],
+     "note": "Pulls your eyebrows together into a frown."
+    },
+    {
+     "answer": "Procerus",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Wrinkles the bridge of your nose."
+    },
+    {
+     "answer": "Nasalis",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Flares your nostrils."
+    },
+    {
+     "answer": "Mentalis",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Pushes up your chin and lower lip into a pout."
+    },
+    {
+     "answer": "Risorius",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Pulls the corners of the mouth sideways."
+    },
+    {
+     "answer": "Depressor anguli oris",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Turns the corners of your mouth down."
+    },
+    {
+     "answer": "Levator labii superioris",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Raises your upper lip, as in a sneer."
+    },
+    {
+     "answer": "Lateral pterygoid",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pterygoid"
+     ],
+     "note": "Pulls your jaw forward and side to side."
+    },
+    {
+     "answer": "Medial pterygoid",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Helps close your jaw."
+    },
+    {
+     "answer": "Levator palpebrae superioris",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Lifts your upper eyelid."
+    },
+    {
+     "answer": "Superior rectus",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Moves your eye upward."
+    },
+    {
+     "answer": "Lateral rectus",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Turns your eye outward."
+    },
+    {
+     "answer": "Superior oblique",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Rotates your eye, running through a tiny pulley called the trochlea."
+    },
+    {
+     "answer": "Genioglossus",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Sticks your tongue out."
+    },
+    {
+     "answer": "Depressor labii inferioris",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Pulls your lower lip down."
+    },
+    {
+     "answer": "Stapedius",
+     "tier": 9,
+     "tag": null,
+     "aliases": [],
+     "note": "The smallest skeletal muscle, deep in your middle ear."
+    },
+    {
+     "answer": "Tensor tympani",
+     "tier": 9,
+     "tag": null,
+     "aliases": [],
+     "note": "Tightens your eardrum to soften loud sounds."
+    },
+    {
+     "answer": "Auricularis",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Auricular muscles",
+      "Ear muscles"
+     ],
+     "note": "Muscles around the ear that most people can barely move — some can wiggle their ears."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name a bird that can’t fly.",
+   "answers": [
+    {
+     "answer": "Penguin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Penguins"
+     ],
+     "note": "Penguins “fly” underwater with their flipper-wings."
+    },
+    {
+     "answer": "Ostrich",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ostriches"
+     ],
+     "note": "The largest living bird and the fastest runner on two legs."
+    },
+    {
+     "answer": "Emu",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Emus"
+     ],
+     "note": "Australia’s tallest bird; it can sprint at about 50 km/h."
+    },
+    {
+     "answer": "Kiwi",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Kiwis"
+     ],
+     "note": "Lays one of the largest eggs for its body size of any bird."
+    },
+    {
+     "answer": "Dodo",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Extinct by the late 1600s on Mauritius."
+    },
+    {
+     "answer": "Cassowary",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Has a dagger-like claw on each foot."
+    },
+    {
+     "answer": "Emperor penguin",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The tallest penguin, breeding through the Antarctic winter."
+    },
+    {
+     "answer": "Rhea",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Rheas"
+     ],
+     "note": "South America’s largest bird."
+    },
+    {
+     "answer": "King penguin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The second-largest penguin."
+    },
+    {
+     "answer": "Kakapo",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Kākāpō"
+     ],
+     "note": "A nocturnal, flightless parrot — the world’s heaviest parrot."
+    },
+    {
+     "answer": "Moa",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Giant extinct birds of New Zealand, some up to about 3.6 m tall."
+    },
+    {
+     "answer": "Adélie penguin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Adelie penguin"
+     ],
+     "note": "A small, feisty penguin of the Antarctic coast."
+    },
+    {
+     "answer": "Gentoo penguin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The fastest-swimming penguin."
+    },
+    {
+     "answer": "Takahe",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Takahē"
+     ],
+     "note": "Thought extinct until it was rediscovered in 1948."
+    },
+    {
+     "answer": "Weka",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A bold, curious flightless rail from New Zealand."
+    },
+    {
+     "answer": "Elephant bird",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Extinct giants of Madagascar that laid eggs bigger than a football."
+    },
+    {
+     "answer": "Great auk",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A flightless seabird hunted to extinction in 1844."
+    },
+    {
+     "answer": "Little penguin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Fairy penguin",
+      "Little blue penguin"
+     ],
+     "note": "The smallest penguin."
+    },
+    {
+     "answer": "Flightless cormorant",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Galápagos cormorant",
+      "Galapagos cormorant"
+     ],
+     "note": "Lost the power of flight on the Galápagos Islands."
+    },
+    {
+     "answer": "Steamer duck",
+     "tier": 7,
+     "tag": "C",
+     "aliases": [
+      "Steamer ducks"
+     ],
+     "note": "Some kinds “steam” across the water, paddling with their wings."
+    },
+    {
+     "answer": "Galápagos penguin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Galapagos penguin"
+     ],
+     "note": "The only penguin that lives north of the equator."
+    },
+    {
+     "answer": "Kagu",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A ghostly grey bird of New Caledonia that can’t fly."
+    },
+    {
+     "answer": "Rodrigues solitaire",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Solitaire"
+     ],
+     "note": "An extinct relative of the dodo."
+    },
+    {
+     "answer": "Inaccessible Island rail",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Inaccessible Island Rail"
+     ],
+     "note": "The smallest living flightless bird, found on a single South Atlantic island."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name a nebula or a star cluster.",
+   "answers": [
+    {
+     "answer": "Orion Nebula",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "M42"
+     ],
+     "note": "A star nursery visible to the naked eye in Orion’s sword."
+    },
+    {
+     "answer": "Pleiades",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Seven Sisters",
+      "M45"
+     ],
+     "note": "A young star cluster also called the Seven Sisters."
+    },
+    {
+     "answer": "Crab Nebula",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "M1"
+     ],
+     "note": "The remains of a star seen exploding in 1054."
+    },
+    {
+     "answer": "Eagle Nebula",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Pillars of Creation",
+      "M16"
+     ],
+     "note": "Home of the famous Pillars of Creation."
+    },
+    {
+     "answer": "Horsehead Nebula",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Horsehead"
+     ],
+     "note": "A dark cloud of dust shaped like a horse’s head."
+    },
+    {
+     "answer": "Ring Nebula",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "M57"
+     ],
+     "note": "A dying star’s glowing shell in Lyra."
+    },
+    {
+     "answer": "Helix Nebula",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Helix"
+     ],
+     "note": "Sometimes called the Eye of God."
+    },
+    {
+     "answer": "Hyades",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The nearest open cluster, forming the face of Taurus."
+    },
+    {
+     "answer": "Beehive Cluster",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Praesepe",
+      "M44",
+      "Beehive"
+     ],
+     "note": "A swarm of stars in Cancer."
+    },
+    {
+     "answer": "Omega Centauri",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The biggest globular cluster in the Milky Way."
+    },
+    {
+     "answer": "Carina Nebula",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "One of the largest nebulae in our sky, imaged by Webb."
+    },
+    {
+     "answer": "Tarantula Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "30 Doradus"
+     ],
+     "note": "The most active star-forming region near our galaxy."
+    },
+    {
+     "answer": "Lagoon Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "M8"
+     ],
+     "note": "A glowing cloud in Sagittarius, visible in binoculars."
+    },
+    {
+     "answer": "Cat’s Eye Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cat's Eye Nebula",
+      "Cats Eye Nebula"
+     ],
+     "note": "An intricate planetary nebula imaged by Hubble."
+    },
+    {
+     "answer": "Dumbbell Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "M27"
+     ],
+     "note": "The first planetary nebula ever discovered, in 1764."
+    },
+    {
+     "answer": "Trifid Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "M20"
+     ],
+     "note": "Split into three lobes by dark lanes of dust."
+    },
+    {
+     "answer": "Hercules Cluster",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "M13",
+      "Great Globular Cluster"
+     ],
+     "note": "A ball of hundreds of thousands of stars."
+    },
+    {
+     "answer": "Veil Nebula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Wispy remains of an ancient supernova in Cygnus."
+    },
+    {
+     "answer": "Rosette Nebula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A rose-shaped cloud in Monoceros."
+    },
+    {
+     "answer": "North America Nebula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Shaped like the continent."
+    },
+    {
+     "answer": "Butterfly Nebula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A dying star with wing-like lobes."
+    },
+    {
+     "answer": "47 Tucanae",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "47 Tuc"
+     ],
+     "note": "A brilliant globular cluster beside the Small Magellanic Cloud."
+    },
+    {
+     "answer": "Double Cluster",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Two star clusters side by side in Perseus."
+    },
+    {
+     "answer": "Jewel Box",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Kappa Crucis Cluster"
+     ],
+     "note": "A colourful cluster near the Southern Cross."
+    },
+    {
+     "answer": "Witch Head Nebula",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A faint cloud lit by the star Rigel."
+    },
+    {
+     "answer": "Southern Ring Nebula",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "One of Webb’s first images, in 2022."
+    },
+    {
+     "answer": "Bubble Nebula",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A bubble blown by a massive star’s wind."
+    },
+    {
+     "answer": "Red Rectangle",
+     "tier": 9,
+     "tag": null,
+     "aliases": [
+      "Red Rectangle Nebula"
+     ],
+     "note": "A box-shaped nebula with ladder-like rungs."
+    },
+    {
+     "answer": "Boomerang Nebula",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Boomerang"
+     ],
+     "note": "The coldest known natural place, about 1 degree above absolute zero."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a protein that helps cells move or hold their shape.",
+   "answers": [
+    {
+     "answer": "Actin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Forms thin filaments — among the most abundant proteins in many cells."
+    },
+    {
+     "answer": "Myosin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A motor that walks along actin to contract muscles."
+    },
+    {
+     "answer": "Keratin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The tough protein in hair, nails and skin."
+    },
+    {
+     "answer": "Collagen",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The most abundant protein in your body."
+    },
+    {
+     "answer": "Tubulin",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The building block of microtubules."
+    },
+    {
+     "answer": "Elastin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Lets skin and arteries stretch and spring back."
+    },
+    {
+     "answer": "Dynein",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A motor protein that beats cilia and hauls cargo."
+    },
+    {
+     "answer": "Kinesin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Carries cargo along microtubules, “walking” on two feet."
+    },
+    {
+     "answer": "Titin",
+     "tier": 5,
+     "tag": "C",
+     "aliases": [
+      "Connectin"
+     ],
+     "note": "The largest known protein, acting like a spring in muscle."
+    },
+    {
+     "answer": "Tropomyosin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Covers actin until a muscle is told to contract."
+    },
+    {
+     "answer": "Troponin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Switches muscle contraction on; doctors test for it after heart attacks."
+    },
+    {
+     "answer": "Spectrin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A mesh under red blood cell membranes that keeps them flexible."
+    },
+    {
+     "answer": "Dystrophin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Anchors muscle fibres; it’s missing in Duchenne muscular dystrophy."
+    },
+    {
+     "answer": "Integrin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Integrins"
+     ],
+     "note": "Links the inside of a cell to the material around it."
+    },
+    {
+     "answer": "Vimentin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Forms sturdy filaments in many cell types."
+    },
+    {
+     "answer": "Lamin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lamins"
+     ],
+     "note": "Forms a mesh supporting the nucleus."
+    },
+    {
+     "answer": "Cadherin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cadherins"
+     ],
+     "note": "Glues neighbouring cells together."
+    },
+    {
+     "answer": "Fibronectin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Helps cells stick to and crawl over surfaces."
+    },
+    {
+     "answer": "Laminin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A cross-shaped protein in the membrane under tissues."
+    },
+    {
+     "answer": "Desmin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Keeps muscle fibres neatly lined up."
+    },
+    {
+     "answer": "Flagellin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Builds the whip-like flagella of bacteria."
+    },
+    {
+     "answer": "Talin",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Connects integrins to actin."
+    },
+    {
+     "answer": "Vinculin",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Reinforces the points where a cell grips its surroundings."
+    },
+    {
+     "answer": "Septin",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Septins"
+     ],
+     "note": "Forms rings that help cells pinch in two."
+    },
+    {
+     "answer": "Cofilin",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Chops up actin filaments so they can be recycled."
+    },
+    {
+     "answer": "Arp2/3 complex",
+     "tier": 9,
+     "tag": null,
+     "aliases": [
+      "Arp2/3",
+      "Arp 2/3"
+     ],
+     "note": "Starts new branches on actin filaments."
+    },
+    {
+     "answer": "Prestin",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Lets outer hair cells in your ear change length thousands of times a second."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name a composite particle — one made of smaller particles.",
+   "answers": [
+    {
+     "answer": "Proton",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Protons"
+     ],
+     "note": "Two up quarks and one down quark."
+    },
+    {
+     "answer": "Neutron",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Neutrons"
+     ],
+     "note": "Two down quarks and one up quark."
+    },
+    {
+     "answer": "Atom",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Atoms"
+     ],
+     "note": "A nucleus plus electrons — almost entirely empty space."
+    },
+    {
+     "answer": "Atomic nucleus",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Nucleus"
+     ],
+     "note": "Protons and neutrons bound by the strong force."
+    },
+    {
+     "answer": "Molecule",
+     "tier": 2,
+     "tag": "C",
+     "aliases": [
+      "Molecules"
+     ],
+     "note": "Atoms bonded together — a particle made of particles."
+    },
+    {
+     "answer": "Alpha particle",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Two protons and two neutrons: a helium nucleus."
+    },
+    {
+     "answer": "Hadron",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hadrons"
+     ],
+     "note": "Any particle made of quarks."
+    },
+    {
+     "answer": "Meson",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Mesons"
+     ],
+     "note": "A quark paired with an antiquark."
+    },
+    {
+     "answer": "Baryon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Baryons"
+     ],
+     "note": "Three quarks bound together, like protons and neutrons."
+    },
+    {
+     "answer": "Pion",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Pi meson",
+      "Pions"
+     ],
+     "note": "The lightest meson; it helps hold nuclei together."
+    },
+    {
+     "answer": "Kaon",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "K meson",
+      "Kaons"
+     ],
+     "note": "A meson that first revealed nature’s matter–antimatter imbalance."
+    },
+    {
+     "answer": "Deuteron",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A proton and a neutron — the nucleus of heavy hydrogen."
+    },
+    {
+     "answer": "Antiproton",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The proton’s antimatter twin."
+    },
+    {
+     "answer": "Antineutron",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The neutron’s antimatter twin, made of antiquarks."
+    },
+    {
+     "answer": "Lambda baryon",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Lambda"
+     ],
+     "note": "A baryon containing a strange quark."
+    },
+    {
+     "answer": "J/psi meson",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "J/psi",
+      "J/ψ",
+      "Psi meson"
+     ],
+     "note": "Its 1974 discovery revealed the charm quark."
+    },
+    {
+     "answer": "Sigma baryon",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Sigma"
+     ],
+     "note": "A baryon with one strange quark."
+    },
+    {
+     "answer": "Xi baryon",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Xi",
+      "Cascade particle"
+     ],
+     "note": "A baryon with two strange quarks."
+    },
+    {
+     "answer": "Omega baryon",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Omega minus",
+      "Omega"
+     ],
+     "note": "Three strange quarks; its 1964 discovery confirmed the quark model."
+    },
+    {
+     "answer": "Upsilon meson",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Upsilon"
+     ],
+     "note": "Revealed the bottom quark in 1977."
+    },
+    {
+     "answer": "B meson",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "B mesons"
+     ],
+     "note": "Used to study why the universe has more matter than antimatter."
+    },
+    {
+     "answer": "D meson",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "D mesons"
+     ],
+     "note": "A meson containing a charm quark."
+    },
+    {
+     "answer": "Tetraquark",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Tetraquarks"
+     ],
+     "note": "An exotic particle made of four quarks."
+    },
+    {
+     "answer": "Positronium",
+     "tier": 8,
+     "tag": "C",
+     "aliases": [],
+     "note": "An electron and a positron orbiting each other — briefly."
+    },
+    {
+     "answer": "Cooper pair",
+     "tier": 9,
+     "tag": null,
+     "aliases": [
+      "Cooper pairs"
+     ],
+     "note": "Paired electrons that make superconductivity possible."
+    },
+    {
+     "answer": "Triton",
+     "tier": 9,
+     "tag": null,
+     "aliases": [],
+     "note": "The nucleus of tritium: one proton and two neutrons."
+    },
+    {
+     "answer": "Helion",
+     "tier": 9,
+     "tag": null,
+     "aliases": [],
+     "note": "The nucleus of helium-3: two protons and one neutron."
+    },
+    {
+     "answer": "Pentaquark",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Pentaquarks"
+     ],
+     "note": "Five-quark particles confirmed by CERN’s LHCb experiment in 2015."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a mineral whose name ends in “-ite”.",
+   "answers": [
+    {
+     "answer": "Graphite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The soft carbon in pencils."
+    },
+    {
+     "answer": "Calcite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The main mineral in limestone and marble."
+    },
+    {
+     "answer": "Pyrite",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Fool's gold",
+      "Fools gold"
+     ],
+     "note": "Better known as fool’s gold."
+    },
+    {
+     "answer": "Magnetite",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The most magnetic natural mineral."
+    },
+    {
+     "answer": "Hematite",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Haematite"
+     ],
+     "note": "An iron ore that helps colour Mars red."
+    },
+    {
+     "answer": "Halite",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Table salt as a mineral."
+    },
+    {
+     "answer": "Fluorite",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fluorspar"
+     ],
+     "note": "Glows under UV light — it gave fluorescence its name."
+    },
+    {
+     "answer": "Malachite",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A green, banded copper mineral."
+    },
+    {
+     "answer": "Dolomite",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A magnesium-rich carbonate mineral."
+    },
+    {
+     "answer": "Apatite",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Your teeth and bones are made of a form of it."
+    },
+    {
+     "answer": "Kaolinite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Kaolin"
+     ],
+     "note": "The clay used to make porcelain."
+    },
+    {
+     "answer": "Muscovite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A clear mica that peels into thin sheets."
+    },
+    {
+     "answer": "Biotite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A dark mica that gives granite its black specks."
+    },
+    {
+     "answer": "Azurite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A deep blue copper mineral once ground into paint."
+    },
+    {
+     "answer": "Barite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Baryte"
+     ],
+     "note": "So dense it’s added to drilling mud."
+    },
+    {
+     "answer": "Chalcopyrite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The most important copper ore."
+    },
+    {
+     "answer": "Sphalerite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The main ore of zinc."
+    },
+    {
+     "answer": "Labradorite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Flashes blue and green as it turns."
+    },
+    {
+     "answer": "Cassiterite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The main ore of tin."
+    },
+    {
+     "answer": "Rhodochrosite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A pink manganese mineral."
+    },
+    {
+     "answer": "Ilmenite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "An important titanium ore."
+    },
+    {
+     "answer": "Chromite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The only ore of chromium."
+    },
+    {
+     "answer": "Uraninite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pitchblende"
+     ],
+     "note": "The uranium ore Marie Curie used to find radium."
+    },
+    {
+     "answer": "Kyanite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Has different hardness in different directions."
+    },
+    {
+     "answer": "Staurolite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Forms natural cross-shaped twin crystals."
+    },
+    {
+     "answer": "Wulfenite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Grows as thin, bright orange square plates."
+    },
+    {
+     "answer": "Vanadinite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Forms bright red hexagonal crystals."
+    },
+    {
+     "answer": "Smithsonite",
+     "tier": 9,
+     "tag": null,
+     "aliases": [],
+     "note": "Named after James Smithson, founder of the Smithsonian."
+    },
+    {
+     "answer": "Moissanite",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Natural silicon carbide, first found in a meteorite crater by Henri Moissan."
+    }
+   ]
+  }
+ ]
+}

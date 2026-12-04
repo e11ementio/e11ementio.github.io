@@ -37,6 +37,16 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.pct{font-size:17px;margin:10px 0 12px;text-align:center}.pct:empty{display:none}.pct b{color:var(--coral)}
+.feed{margin:0 0 14px;padding:10px 12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
+.feed ol{margin:6px 0 0;padding-left:22px}.feed li{padding:3px 0}.feed li span{font-weight:700}.feed li small{display:block;font-size:13px;color:var(--mute)}
+.hintbtn{margin-top:10px;width:100%}
+.hintout{font-size:15px;color:var(--ink);margin:8px 0 0;min-height:0}
+.hintout:empty{display:none}
+.missed{margin:12px 0 4px;padding:10px 12px;border:2px dashed var(--line);border-radius:4px}
+.missed ul{list-style:none;margin:6px 0 0;padding:0}
+.missed li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:15px}
+.badge.themeb{--cat:#b07cff}
 html,body{min-height:100%}
 body{margin:0;color:var(--ink);font:17px/1.45 "Pixelify Sans",ui-monospace,monospace;overflow-x:clip;background:#2a1a10}
 canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
@@ -54,6 +64,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;co
 .stat strong{display:block;font:700 21px/1.15 "Pixelify Sans",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat strong span{display:block;font-size:13px;color:var(--mute);font-weight:400;line-height:1.1}
 .dig{position:relative;margin-top:12px;background:#120b07;height:172px;padding:2px;box-shadow:inset 0 0 0 2px var(--edge);display:flex;justify-content:center;overflow:hidden}
+.chip:empty{display:none}
 .chip{position:absolute;left:6px;top:6px;font-size:13px;color:#fff;background:rgba(26,18,13,.82);padding:1px 6px;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
 .seg{height:12px;background:var(--card2);position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
@@ -102,7 +113,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2f8fd0;outline-offset:4p
 .big span{display:block;margin-top:6px;font-size:.3em;color:var(--mute);font-weight:400;text-shadow:none}
 .rank{font-size:22px;font-weight:700;margin:8px 0 4px}
 table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0 16px;table-layout:fixed}
-th:nth-child(1){width:2em}th:nth-child(3){width:5.4em}
+th:nth-child(1){width:2.6em}th:nth-child(3){width:5.4em}
 th{text-align:left;font-size:13px;color:var(--mute);font-weight:400;padding:6px 4px;border-bottom:2px solid var(--line)}
 td{padding:9px 4px;border-bottom:2px dashed var(--line);vertical-align:top;overflow-wrap:break-word}
 td small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
@@ -150,12 +161,71 @@ select:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .slot{border:2px solid var(--line);margin:14px 0 0;padding:10px 12px 12px}.slot legend{font-weight:700;padding:0 6px}
 .made,.board{margin:14px 0;padding:12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
 .board ol{list-style:none;margin:8px 0 0;padding:0}
+.allans{margin:0 2px 16px;display:grid;gap:8px}
+.allans details{background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
+.allans summary{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px;cursor:pointer;font-size:16px;list-style:none;min-height:48px}
+.allans summary::-webkit-details-marker{display:none}
+.allans summary .qn{font-weight:700}
+.allans summary .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
+.allans summary .cnt::after{content:" answers ▾"}
+.allans details[open] summary .cnt::after{content:" answers ▴"}
+.allans summary:focus-visible{outline:3px solid #2f8fd0;outline-offset:-3px}
+.allans ol{list-style:none;margin:0;padding:0 12px 10px}
+.allans li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:2px dashed var(--line);font-size:16px}
+.allans li .dot{width:10px;height:10px;margin-top:6px}
+.allans li small{display:block;font-size:14px;color:var(--mute);margin-top:2px;line-height:1.35}
+.allans li em{font-style:normal;font-size:13px;padding:0 6px;border:2px solid var(--coral);color:var(--coral);white-space:nowrap}
+.allans li em.tc{border-color:#2f8fd0;color:#2f8fd0}
+.allans li.me{background:light-dark(#fff6d6,#3a2c12);margin:0 -12px;padding:8px 12px}
+.allans li .n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .board li small{display:block;font-size:12px;letter-spacing:-1px;margin-top:2px}
 .board li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 5.2em;gap:8px;padding:6px 0;border-top:2px dashed var(--line);font-size:16px}
 .board li.me{font-weight:700}
 .board .n{text-align:right;white-space:nowrap}
 .live{font-size:15px;margin:10px 0 0;color:var(--navy)}
 .linkbtn{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;display:inline}
+
+.hdr{display:flex;align-items:center;gap:10px}
+.snd{min-height:40px;width:40px;padding:0;background:rgba(26,18,13,.55);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.hub .wide{grid-column:1/-1}
+.ico{flex:none;image-rendering:pixelated;vertical-align:middle}
+.mrow{display:flex;align-items:center;gap:12px}
+.tierb{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:2px 8px 2px 4px;background:var(--card);box-shadow:inset 0 0 0 2px var(--tc),2px 2px 0 var(--edge)}
+td .ico{margin-right:6px;vertical-align:-3px}
+.allans li .ico{margin-top:3px}
+.tiers{list-style:none;padding:0;margin:12px 2px 14px;display:grid;gap:8px}
+.tiers li{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line),inset 6px 0 0 0 var(--tc)}
+.tiers li div{display:flex;flex-direction:column}.tiers li span{font-size:14px;color:var(--mute)}
+.tcb{color:#2f8fd0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 2px 8px}
+.kpis div{background:var(--card2);padding:10px 8px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
+.kpis b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.bars{list-style:none;padding:0;margin:6px 2px 14px;display:grid;gap:6px}
+.bars li{display:grid;grid-template-columns:20px 6.2em minmax(0,1fr) 5.6em;gap:8px;align-items:center;font-size:15px}
+.bars.days li{grid-template-columns:3.4em minmax(0,1fr) 5em}
+.bars i{display:block;height:12px;width:var(--w);min-width:2px;background:var(--tc);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.bars b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.bars small{color:var(--mute);font-weight:400}
+.noico{width:20px}
+.pl{margin-top:8px}
+.pstrip{list-style:none;padding:0;margin:12px 2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.pstrip li{padding:8px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pstrip li b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pstrip li span{color:var(--coral);letter-spacing:1px}
+.pstrip li em{font-style:normal;color:#8b6be0;letter-spacing:1px;font-size:13px}
+.pstrip li.now{box-shadow:inset 0 0 0 2px var(--navy);background:#fff6d6;color:#1a120d}
+.pstrip li.out{opacity:.45}
+.hl{color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{font-size:14px;padding:2px 8px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);text-decoration:line-through;color:var(--mute)}
+
+.suggest{display:block;margin:0 2px 10px;font-size:15px;color:var(--navy);text-align:left}
+.suggest:disabled{text-decoration:none;color:var(--ok);cursor:default}
+.countdown{display:inline-block;margin:8px 0 6px;padding:2px 8px;font-size:15px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
+.countdown::before{content:"⏳ "}
+.install{margin:14px 0;padding:14px;background:#fff6d6;color:#1a120d;box-shadow:inset 0 0 0 2px #ffc928}
+.install p{margin:6px 0 10px;font-size:15px}
+.install .ghost{background:#fff;color:#1a120d}
 @media(max-width:380px){.stat strong{font-size:18px}.card{padding:12px}.logo{font-size:19px}.dig{height:148px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -163,12 +233,12 @@ select:focus,textarea:focus{outline:none;border-color:var(--navy)}
 <body>
 <canvas id="bg" class="px" aria-hidden="true"></canvas>
 <div class="wrap">
-  <header><div class="brand"><canvas id="hero" class="px" width="16" height="24" style="width:32px;height:48px" aria-hidden="true"></canvas><p class="logo">Ele<b>ment</b></p><span class="beta">Beta</span></div><span class="date" id="date"></span></header>
+  <header><div class="brand"><canvas id="hero" class="px" width="16" height="24" style="width:32px;height:48px" aria-hidden="true"></canvas><p class="logo">Ele<b>ment</b></p><span class="beta">Beta</span></div><span class="hdr"><span class="date" id="date"></span><button class="snd" id="musBtn" type="button"></button><button class="snd" id="sndBtn" type="button"></button></span></header>
 
   <section class="card" id="hudCard" aria-label="Dig status">
     <div class="hud">
-      <div class="stat"><small>Question</small><strong id="hQ">0 <span>/ 7</span></strong></div>
-      <div class="stat"><small>Depth</small><strong id="hD">0m <span>/ 7,000</span></strong></div>
+      <div class="stat"><small id="hQl">Question</small><strong id="hQ">0 <span>/ 7</span></strong></div>
+      <div class="stat"><small id="hDl">Depth</small><strong id="hD">0m <span>/ 7,000</span></strong></div>
       <div class="stat"><small>Streak</small><strong id="hS">0</strong></div>
       <div class="stat"><small>Time</small><strong id="hT">25s</strong></div>
     </div>
@@ -193,14 +263,18 @@ select:focus,textarea:focus{outline:none;border-color:var(--navy)}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
+<script src="questions.js?v=9"></script>
 <script>
+if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
 /* ================= CONFIG ================= */
 const STUDY_URL = 'https://example.com/study-guides'; // ← swap in your store URL
-const FEEDBACK_URL = 'https://example.com/feedback';  // ← swap in your feedback form URL
+const FEEDBACK_URL = 'https://example.com/feedback';  // ← swap in your feedback form URL (missing-answer suggestions are sent here too)
+const GOATCOUNTER = '';  // ← optional visit counts: sign up free at goatcounter.com and put your code here, e.g. 'element' for element.goatcounter.com
 const SHARE_URL = 'https://e11ementio.github.io/';     // ← public URL used on Dig Cards and the share image
 const SHOW_RESET = location.hash === '#qa';            // QA reset shows only at yoursite/#qa
-const SECONDS = 25, QCOUNT = 7, LAUNCH = '2026-12-01';
+const SECONDS = 25, LAUNCH = '2026-12-01', DIGQ = 7;
+let QCOUNT = 7;
 
 /* ================= DATA LAYER =================
    Supabase-ready models (suggested SQL):
@@ -210,850 +284,7 @@ const SECONDS = 25, QCOUNT = 7, LAUNCH = '2026-12-01';
      tag text check (tag in ('Rare Earth','Too Clever')), note text);
    One daily_dives row = one question of one day (position 1–7). Seed rows below use `slot` and rotate
    day by day; rows with a real dive_date win when present. */
-/* ================= SEED DATA =================
-   Answer lines: "Answer|tier|tag|alias;alias|field note"   (tag: R = Rare Earth, C = Too Clever) */
-const SEED = [
- {slot:0, questions:[
-  {cat:'Chemistry',prompt:'Name an element whose chemical symbol is a single letter.',a:`Oxygen|1||O|Makes up about 21% of the air and nearly half the mass of Earth’s crust.
-Hydrogen|1||H|The most abundant element in the universe — about three-quarters of normal matter by mass.
-Carbon|2||C|Forms more compounds than almost any other element and is the backbone of all known life.
-Nitrogen|3||N|About 78% of every breath you take is nitrogen gas.
-Sulfur|4||S;Sulphur|Volcanic sulfur was once called brimstone.
-Potassium|4||K|Its symbol K comes from kalium; drop it in water and it bursts into lilac flame.
-Iodine|5||I|Your thyroid needs it to make hormones — that’s why table salt is often iodised.
-Fluorine|5||F|The most electronegative element; fluoride in toothpaste helps harden tooth enamel.
-Phosphorus|5||P|First isolated in 1669 by Hennig Brand — from boiled-down urine.
-Uranium|6||U|Named after the planet Uranus, discovered only eight years earlier.
-Boron|6||B|Borosilicate lab glass shrugs off sudden temperature changes thanks to boron.
-Tungsten|8|C|W;Wolfram|Highest melting point of any metal, about 3,422 °C; its symbol W comes from wolfram.
-Vanadium|9||V|Named after Vanadís, a name of the Norse goddess Freyja.
-Yttrium|10|R|Y|Named for Ytterby, a Swedish village that also lent its name to ytterbium, terbium and erbium.`},
-  {cat:'Human Biology',prompt:'Name a bone in the human body.',a:`Femur|1||Thigh bone|The longest and strongest bone in the body.
-Skull|1||Cranium|An adult skull is 22 bones, most locked together by wavy joints called sutures.
-Rib|1||Ribs|Most people have 12 pairs; the lowest two pairs are called floating ribs.
-Humerus|2|||The “funny bone” tingle is the ulnar nerve pressed against the humerus at the elbow.
-Tibia|2||Shin bone;Shinbone|The shinbone carries most of your body weight, far more than the fibula beside it.
-Vertebra|2||Vertebrae;Spine|The spine usually has 33 vertebrae, several fused into the sacrum and coccyx.
-Pelvis|3||Hip bone;Hipbone|Its shape helps forensic scientists estimate the sex of a skeleton.
-Clavicle|3||Collarbone;Collar bone|One of the most often broken bones, usually from falling on an outstretched arm.
-Radius|3|||The thumb-side forearm bone; it rolls around the ulna when you turn your palm over.
-Patella|3||Kneecap;Knee cap|The body’s largest sesamoid bone — it grows inside a tendon.
-Ulna|4|||The pinky-side forearm bone; its tip forms the point of your elbow.
-Fibula|4|||Carries little weight, so surgeons sometimes borrow pieces of it for grafts.
-Scapula|4||Shoulder blade|The shoulder blade is held on mostly by muscles, not big joints.
-Sternum|5||Breastbone|Doctors can sample bone marrow from the breastbone.
-Mandible|5||Jawbone;Jaw bone|The only skull bone that moves freely — every bite and word uses it.
-Coccyx|6||Tailbone;Tail bone|The tailbone is 3–5 tiny vertebrae fused together.
-Hyoid|9|C|Hyoid bone|The only bone that doesn’t form a joint with another bone; it anchors your tongue.
-Stapes|10|R|Stirrup|The smallest bone in the body, about 3 mm long, it passes sound vibrations to the inner ear.`},
-  {cat:'Ecology',prompt:'Name a keystone species.',a:`Gray wolf|1||Wolf;Grey wolf|Wolves returned to Yellowstone in 1995 and reshaped how elk graze along rivers.
-Beaver|1|||Beaver dams create wetlands that shelter fish, birds and amphibians.
-Sea otter|2|||By eating sea urchins, otters stop kelp forests from being grazed bare.
-African elephant|2||Elephant|Elephants push over trees and keep savannas open.
-Shark|3||Sharks|Top predators that help keep ocean food webs in balance.
-Honeybee|3||Bee;Honey bee|Bees pollinate a large share of the world’s food crops.
-Prairie dog|4|||Their burrows aerate soil and shelter owls, snakes and ferrets.
-Jaguar|4|||The top predator of Central and South American forests.
-Grizzly bear|5||Brown bear|Bears drag salmon into forests, feeding trees with nitrogen from the ocean.
-American bison|5||Bison;Buffalo|Grazing and wallowing bison carve the prairie into a patchwork of habitats.
-Ochre sea star|6||Pisaster;Starfish;Sea star|The animal Robert Paine studied when he coined the term “keystone species” in 1969.
-Hummingbird|6|||Many flowers depend on hummingbirds as their main pollinators.
-Parrotfish|7|||Parrotfish graze algae off reefs and grind coral into the sand of many white beaches.
-Gopher tortoise|7|||Its burrows shelter more than 350 other species.
-Fig tree|8||Fig;Figs|Figs fruit year-round, feeding monkeys, birds and bats when little else is ripe.
-Antarctic krill|9|C|Krill|Tiny crustaceans that feed whales, penguins and seals across the Southern Ocean.
-Cassowary|10|R||Rainforest gardener of Queensland and New Guinea: it swallows big fruits whole and spreads seeds few other animals can move.`},
-  {cat:'Astronomy',prompt:'Name a moon in our solar system.',a:`The Moon|1||Moon;Luna|Drifting away from Earth by about 3.8 cm every year.
-Titan|2|||The only moon with a thick atmosphere — and lakes of liquid methane.
-Europa|2|||Hides a global saltwater ocean beneath its icy shell.
-Ganymede|3|||The largest moon in the solar system, bigger than the planet Mercury.
-Io|3|||The most volcanically active world in the solar system.
-Callisto|4|||One of the most heavily cratered surfaces known.
-Phobos|4|||Spiralling slowly toward Mars; it may break apart in tens of millions of years.
-Deimos|5|||The smaller outer moon of Mars, only about 12 km across.
-Enceladus|5|||Sprays geysers of water ice from its south pole.
-Triton|5|C||Orbits Neptune backwards — probably a captured dwarf planet.
-Charon|6|||So big next to Pluto that the pair orbit a point between them.
-Mimas|6|||A crater called Herschel stretches about a third of the way across it.
-Miranda|7|||Home to Verona Rupes, possibly the tallest cliff in the solar system.
-Oberon|7|||The outermost big moon of Uranus, spotted by William Herschel in 1787.
-Titania|7|||The largest moon of Uranus.
-Iapetus|8|||One side is dark as coal, the other bright as snow.
-Nix|9|||A small moon of Pluto, photographed by New Horizons in 2015.
-Dactyl|10|R||The first confirmed moon of an asteroid, orbiting 243 Ida and imaged by the Galileo spacecraft in 1993.`},
-  {cat:'Cell Biology',prompt:'Name an organelle found in eukaryotic cells.',a:`Nucleus|1|||Holds most of the cell’s DNA.
-Mitochondrion|1||Mitochondria|Makes most of the cell’s ATP and carries its own small genome.
-Chloroplast|2||Chloroplasts|Captures sunlight for photosynthesis; descended from ancient cyanobacteria.
-Ribosome|2||Ribosomes|Builds proteins by reading messenger RNA.
-Golgi apparatus|3||Golgi;Golgi body|Packages and ships proteins — the cell’s post office.
-Endoplasmic reticulum|3||ER;Rough ER;Smooth ER|Rough ER is studded with ribosomes; smooth ER makes lipids.
-Lysosome|4||Lysosomes|A bag of enzymes that digests worn-out parts and invaders.
-Vacuole|4||Central vacuole|In plant cells it can fill most of the cell and keeps it firm.
-Vesicle|5||Vesicles|Tiny membrane bubbles that carry cargo around and out of the cell.
-Centriole|5||Centrioles|Barrels of microtubules that help organise cell division in animal cells.
-Flagellum|6||Flagella|A whip-like tail — sperm cells swim with one.
-Peroxisome|6||Peroxisomes|Breaks down fatty acids and neutralises hydrogen peroxide.
-Nucleolus|6|||The spot in the nucleus where ribosome parts are made.
-Cilium|7||Cilia|Cilia line your airways and sweep mucus up and out of the lungs.
-Contractile vacuole|8|||Pumps extra water out of freshwater protists so they don’t burst.
-Amyloplast|9|C||Starch-filled plastids that help plant roots sense which way is down.
-Glyoxysome|9|||Lets sprouting seeds turn stored fat into sugar.
-Hydrogenosome|10|R||A mitochondrion relative in some oxygen-free protists that makes ATP and gives off hydrogen gas.`},
-  {cat:'Physics',prompt:'Name an SI unit named after a scientist.',a:`Newton|1||N|One newton is roughly the weight of a small apple.
-Watt|1||W|Named for James Watt, who made steam engines far more efficient.
-Volt|2||V|Named after Alessandro Volta, who built the first battery in 1800.
-Ampere|2||Amp;A|Named after André-Marie Ampère, a founder of electromagnetism.
-Joule|2||J|James Joule showed that heat and mechanical work are the same kind of thing.
-Ohm|3|||Georg Ohm worked out how voltage, current and resistance relate.
-Pascal|3||Pa|Air pressure at sea level is about 101,325 pascals.
-Hertz|3||Hz|Heinrich Hertz was the first to prove radio waves exist.
-Coulomb|4||C|Coulomb measured the force between charges with a twisting torsion balance.
-Tesla|4||T|Hospital MRI scanners usually run at 1.5 to 3 tesla.
-Farad|5||F|Named after Michael Faraday; one farad is a huge amount of capacitance.
-Henry|6||H|Joseph Henry discovered self-induction around the same time as Faraday.
-Weber|7||Wb|Measures magnetic flux; named for Wilhelm Weber.
-Siemens|7||S|Measures electrical conductance — the inverse of the ohm.
-Becquerel|7||Bq|One radioactive decay per second; Becquerel discovered radioactivity in 1896.
-Degree Celsius|8|C|Celsius|An SI derived unit — and Celsius’s original scale ran backwards, with 0 for boiling.
-Gray|9||Gy|Measures absorbed radiation dose; named for Louis Harold Gray.
-Sievert|10|R|Sv|Measures the biological effect of ionising radiation; named for Swedish medical physicist Rolf Sievert.`},
-  {cat:'Earth Science',prompt:'Name a type of rock.',a:`Granite|1|||Coarse crystals of quartz and feldspar; much of the continents is made of it.
-Limestone|2|||Often built from the shells and skeletons of sea creatures.
-Sandstone|2|||Cemented sand grains — Uluru is a giant block of sandstone.
-Marble|2|||Limestone transformed by heat and pressure.
-Basalt|3|||The most common volcanic rock; it forms the ocean floors.
-Obsidian|3|||Volcanic glass that can break to an edge sharper than a steel scalpel.
-Slate|3|||Splits into thin sheets, perfect for roof tiles.
-Shale|4|||The most common sedimentary rock, made from compacted mud.
-Pumice|4|||So full of gas bubbles that it floats on water.
-Coal|5|C||A sedimentary rock made from ancient plants.
-Quartzite|5|||Sandstone recrystallised into one of the toughest common rocks.
-Gneiss|5|||Banded rock that includes some of Earth’s oldest crust, about 4 billion years old.
-Schist|6|||Flat flakes of mica make it sparkle.
-Conglomerate|6|||Rounded pebbles cemented together, often by ancient rivers.
-Andesite|7|||Named after the Andes, where it is common.
-Rhyolite|7|||Granite’s volcanic twin: same chemistry, tiny crystals.
-Peridotite|8|||Makes up most of Earth’s upper mantle.
-Komatiite|10|R||An ultramafic lava, mostly from the Archean, that erupted near 1,600 °C; named for the Komati River in South Africa.`}]},
- {slot:1, questions:[
-  {cat:'Chemistry',prompt:'Name a noble gas or a halogen.',a:`Helium|1||He|Spotted in the Sun’s light in 1868, decades before it was found on Earth.
-Chlorine|1||Cl|Used to disinfect drinking water and swimming pools.
-Neon|2||Ne|Glows red-orange in a discharge tube — the classic neon sign.
-Fluorine|2||F|So reactive it can force even xenon, a noble gas, into compounds.
-Argon|3||Ar|About 0.9% of the air — far more than carbon dioxide.
-Iodine|3||I|Gently heated, it turns straight from solid into violet vapour.
-Bromine|4||Br|One of only two elements that are liquid at room temperature.
-Krypton|4||Kr|From 1960 to 1983 the metre was defined by light from krypton-86.
-Xenon|5||Xe|Spacecraft ion thrusters fire xenon to push themselves along.
-Radon|5||Rn|A radioactive gas that can seep into basements from the ground.
-Astatine|8||At|So rare that only a tiny amount exists in Earth’s crust at any moment.
-Tennessine|9|C|Ts|Element 117, named for Tennessee, home of Oak Ridge National Laboratory.
-Oganesson|10|R|Og|Element 118, named after physicist Yuri Oganessian — one of only two elements named for a living person.`},
-  {cat:'Human Biology',prompt:'Name a hormone made in the human body.',a:`Insulin|1|||Lets cells take in glucose; first used to treat diabetes in 1922.
-Adrenaline|1||Epinephrine|Triggers the fight-or-flight response within seconds.
-Testosterone|1|||Made mostly in the testes, with smaller amounts from the ovaries and adrenal glands.
-Estrogen|2||Oestrogen;Estradiol|Besides reproduction, it helps keep bones strong.
-Cortisol|2|||The main stress hormone; levels peak soon after you wake up.
-Melatonin|3|||Released in darkness by the pineal gland to signal night-time.
-Oxytocin|3|||Drives contractions in childbirth and the release of breast milk.
-Thyroxine|4||T4;Thyroid hormone|Carries four iodine atoms — hence the name T4.
-Glucagon|4|||Insulin’s opposite: it raises blood sugar.
-Progesterone|4|||Prepares the lining of the uterus for pregnancy.
-Growth hormone|4||HGH;Somatotropin|Made by the pituitary, with the biggest pulses during deep sleep.
-Leptin|6|||Made by fat cells; it tells the brain how much energy is stored.
-Vasopressin|6||ADH;Antidiuretic hormone|Helps the kidneys hold on to water — alcohol blocks it.
-Ghrelin|7|||The “hunger hormone,” released mainly by the stomach.
-Aldosterone|7|||Tells the kidneys to keep sodium, helping control blood pressure.
-Calcitonin|8|||Made by the thyroid; it helps lower calcium in the blood.
-Erythropoietin|9|C|EPO|Made mainly by the kidneys; it tells bone marrow to make red blood cells.
-Secretin|10|R||The first hormone ever discovered, by Bayliss and Starling in 1902; it tells the pancreas to release bicarbonate.`},
-  {cat:'Ecology',prompt:'Name a biome or major ecosystem type.',a:`Desert|1|||Defined by low rainfall, not heat — Antarctica counts as a desert.
-Tropical rainforest|1||Rainforest;Rain forest|A small slice of Earth’s land, but home to over half of known species.
-Tundra|2|||Its ground holds permafrost that stays frozen all year.
-Grassland|2||Prairie|Some of the world’s richest farm soils formed under grasslands.
-Savanna|3||Savannah|Grassland dotted with trees, home to East Africa’s great migrations.
-Taiga|3||Boreal forest|The boreal forest is the largest land biome on Earth.
-Temperate deciduous forest|3||Temperate forest;Deciduous forest|Its trees drop their leaves each autumn to get through winter.
-Coral reef|4||Reef|Under 1% of the ocean floor, yet home to about a quarter of marine species.
-Wetland|4||Marsh;Swamp|Peat wetlands store more carbon than all the world’s forests combined.
-Alpine|5|||Above the tree line, plants grow low and cushion-shaped to dodge the wind.
-Steppe|5|||Dry, treeless grassland stretching across central Asia.
-Chaparral|6|||Fire-adapted shrubland; some seeds only sprout after a blaze.
-Mangrove|6||Mangroves|Trees that grow in salt water and shield coasts from storms.
-Estuary|6|||Where rivers meet the sea — a nursery for many fish.
-Kelp forest|7|||Giant kelp can grow about 60 cm in a single day.
-Cloud forest|8|||Trees here catch water straight from passing clouds.
-Hydrothermal vent|9|C|Deep-sea vent;Black smoker|Whole ecosystems run on chemical energy instead of sunlight.
-Fynbos|10|R||Fine-leaved shrubland of the Cape Floristic Region, the smallest of Earth’s six floral kingdoms.`},
-  {cat:'Astronomy',prompt:'Name one of the 88 official constellations.',a:`Orion|1|||Its shoulder star Betelgeuse is a red supergiant.
-Ursa Major|1||Great Bear|Holds the Big Dipper, whose pointer stars lead to Polaris.
-Cassiopeia|2|||A bright W (or M) shape near the North Star.
-Scorpius|2||Scorpio|Its red heart is Antares, a supergiant star.
-Leo|3|||The Leonid meteor shower seems to pour out of Leo each November.
-Taurus|3|||Home to the Pleiades cluster and the Crab Nebula.
-Gemini|3|||The twins Castor and Pollux are its two brightest stars.
-Cygnus|4|||The swan flies along the Milky Way and contains the Northern Cross.
-Andromeda|4|||Holds the Andromeda Galaxy, visible by eye 2.5 million light-years away.
-Ursa Minor|4||Little Bear|Polaris, the North Star, sits at the tip of its handle.
-Lyra|5|||Its star Vega will be the pole star in about 12,000 years.
-Pegasus|5|||Its Great Square is a big autumn sky landmark.
-Hercules|5|||Holds M13, a ball of hundreds of thousands of stars.
-Draco|6|||Its star Thuban was the pole star about 4,700 years ago.
-Crux|6||Southern Cross|The smallest of all 88 constellations.
-Monoceros|8|||The unicorn sits inside the Winter Triangle.
-Camelopardalis|9|C||The giraffe — big but faint, near the north celestial pole.
-Microscopium|10|R||A faint southern constellation shaped by Lacaille in the 1750s and named for the microscope.`},
-  {cat:'Cell Biology',prompt:'Name a phase or stage of the cell cycle or cell division.',a:`Prophase|1|||Chromosomes condense and become visible under a microscope.
-Metaphase|1|||Chromosomes line up across the middle of the cell.
-Mitosis|1|||Turns one nucleus into two identical ones.
-Anaphase|2|||Sister chromatids are pulled to opposite ends of the cell.
-Telophase|2|||New nuclear envelopes form around each set of chromosomes.
-Interphase|2|||Where cells spend most of their lives, growing and copying DNA.
-Meiosis|3|||Makes sperm and egg cells with half the usual chromosomes.
-Cytokinesis|3|||The cytoplasm splits; plant cells build a cell plate down the middle.
-G1 phase|4||G1;Gap 1|The cell grows and checks conditions before committing to copy its DNA.
-S phase|4||Synthesis phase|Every chromosome is copied — about 3 billion base pairs in a human cell.
-G2 phase|5||G2;Gap 2|A final check for DNA damage before division.
-Prometaphase|6|||The nuclear envelope breaks down and spindle fibres grab chromosomes.
-G0 phase|7|C|G0;Quiescence|A resting state — many neurons stay in it for life.
-Leptotene|8|||Chromosomes start condensing into thin threads in meiosis I.
-Pachytene|8|||Paired chromosomes swap DNA by crossing over.
-Zygotene|9|||Matching chromosomes start pairing up, zipped by the synaptonemal complex.
-Diplotene|9|||Paired chromosomes pull apart but stay joined at crossover points.
-Diakinesis|10|R||The last stage of prophase I in meiosis: chromosomes are fully condensed and crossover points are visible.`},
-  {cat:'Physics',prompt:'Name an elementary particle in the Standard Model.',a:`Electron|1|||Discovered by J. J. Thomson in 1897.
-Photon|1|||A particle of light with no mass.
-Neutrino|2||Electron neutrino|Trillions pass through your body every second, most from the Sun.
-Higgs boson|2||Higgs|Found at CERN’s Large Hadron Collider in 2012.
-Up quark|3|||Two up quarks and one down quark make a proton.
-Down quark|3|||Two down quarks and one up quark make a neutron.
-Gluon|4|||Carries the strong force that glues quarks together.
-Muon|4|||A heavy cousin of the electron, made when cosmic rays hit the atmosphere.
-Top quark|5||Truth quark|The heaviest known elementary particle — nearly as massive as a gold atom.
-Strange quark|5|||Gave the word “strangeness” to particle physics.
-W boson|6||W|Carries the weak force behind radioactive beta decay.
-Z boson|6||Z|The neutral carrier of the weak force, discovered at CERN in 1983.
-Charm quark|6|||Its discovery in 1974 was called the November Revolution.
-Bottom quark|7||Beauty quark|Discovered at Fermilab in 1977.
-Tau|7||Tauon;Tau lepton|The heaviest lepton, about 3,500 times the mass of an electron.
-Muon neutrino|8|||Discovered in 1962, earning a Nobel Prize in 1988.
-Tau neutrino|10|R||The last Standard Model fermion to be directly observed, by the DONUT experiment at Fermilab in 2000.`},
-  {cat:'Earth Science',prompt:'Name a layer of Earth’s interior or atmosphere.',a:`Crust|1|||The thin outer shell, about 5–70 km thick.
-Mantle|1|||About 84% of Earth’s volume.
-Inner core|2|||A solid ball of iron and nickel, nearly as hot as the Sun’s surface.
-Outer core|2|||Swirling liquid iron here generates Earth’s magnetic field.
-Stratosphere|2|||Holds the ozone layer; airliners often cruise in its lowest part.
-Troposphere|3|||Where nearly all weather happens.
-Ozone layer|3|||Absorbs most of the Sun’s harmful UV-B rays.
-Mesosphere|4|||Where most meteors burn up.
-Thermosphere|4|||The International Space Station orbits inside it.
-Lithosphere|4|||Broken into the tectonic plates.
-Ionosphere|5|||Bounces some radio waves back down, carrying signals over the horizon.
-Exosphere|5|||The outermost layer, fading into space.
-Asthenosphere|5|||Soft, slowly flowing rock that the plates glide over.
-Tropopause|7|||The lid on the troposphere, where air stops cooling with height.
-Moho|8|C|Mohorovicic discontinuity;Mohorovičić discontinuity|The crust–mantle boundary, found in 1909 by Andrija Mohorovičić.
-Gutenberg discontinuity|9|||The core–mantle boundary, about 2,900 km down.
-D″ layer|10|R|D'';D double prime;D double-prime layer|A patchy zone a few hundred kilometres thick at the very base of the mantle, just above the core.`}]},
- {slot:2, questions:[
-  {cat:'Chemistry',prompt:'Name an element named after a person.',a:`Einsteinium|1||Es|First found in the debris of the 1952 “Ivy Mike” hydrogen bomb test.
-Curium|2||Cm|Honours Marie and Pierre Curie; curium-244 powers X-ray spectrometers on Mars rovers.
-Mendelevium|3||Md|Honours Dmitri Mendeleev, creator of the periodic table.
-Nobelium|3||No|Named after Alfred Nobel, inventor of dynamite and founder of the Nobel Prizes.
-Fermium|4||Fm|Also found in the Ivy Mike debris; named after Enrico Fermi.
-Rutherfordium|5||Rf|Honours Ernest Rutherford, who discovered the atomic nucleus.
-Copernicium|5||Cn|Honours Copernicus, who put the Sun at the centre of the solar system.
-Bohrium|6||Bh|Honours Niels Bohr, pioneer of atomic structure.
-Lawrencium|6||Lr|Honours Ernest Lawrence, inventor of the cyclotron.
-Seaborgium|7||Sg|Named after Glenn Seaborg while he was still alive.
-Roentgenium|7||Rg;Röntgenium|Honours Wilhelm Röntgen, discoverer of X-rays.
-Meitnerium|8|C|Mt|Honours Lise Meitner, who helped explain nuclear fission.
-Oganesson|8||Og|Honours Yuri Oganessian, who led teams that made several superheavy elements.
-Flerovium|9||Fl|Named after the Flerov Laboratory, itself named for physicist Georgy Flyorov.
-Gadolinium|10|R|Gd|Named via the mineral gadolinite after Johan Gadolin — the chemist who discovered yttrium.`},
-  {cat:'Human Biology',prompt:'Name an organ of the human body.',a:`Heart|1|||Beats about 100,000 times a day.
-Brain|1|||About 2% of your body mass but uses about 20% of its energy.
-Lung|1||Lungs|The left lung is smaller, leaving room for the heart.
-Liver|2|||Can regrow after part of it is removed.
-Kidney|2||Kidneys|Together they filter about 180 litres of fluid from your blood each day.
-Stomach|2|||Its lining renews every few days so its own acid doesn’t digest it.
-Skin|3|||The body’s largest organ.
-Small intestine|3||Intestine;Intestines;Gut;Small bowel|About 6 metres long — where most nutrients are absorbed.
-Large intestine|3||Colon;Large bowel|Home to trillions of gut bacteria.
-Pancreas|4|||Makes digestive enzymes and the hormones insulin and glucagon.
-Bladder|4||Urinary bladder|Comfortably holds about 400–500 ml.
-Spleen|5|||Filters out old red blood cells — and you can live without it.
-Gallbladder|5||Gall bladder|Stores bile made by the liver.
-Thyroid|6||Thyroid gland|A butterfly-shaped gland that sets your metabolic rate.
-Appendix|6|||May act as a safe house for helpful gut bacteria.
-Thymus|8|C|Thymus gland|Trains T cells, then shrinks after puberty.
-Mesentery|10|R||Reclassified in 2016 as a single continuous organ that holds the intestines in place.`},
-  {cat:'Ecology',prompt:'Name an animal that hibernates.',a:`Bear|1||Black bear;Brown bear;Bears|Bears can go months in their dens without eating, drinking or peeing.
-Hedgehog|1||Hedgehogs|Its heart rate drops from about 190 to around 20 beats a minute.
-Bat|2||Bats|Many temperate bats hibernate in caves, living off stored fat.
-Groundhog|2||Woodchuck|Its heart rate falls from about 80 to around 5 beats a minute.
-Chipmunk|3||Chipmunks|Wakes every few days to snack on food stored in its burrow.
-Dormouse|4||Dormice|The hazel dormouse can spend more than half the year asleep.
-Marmot|4||Marmots|Alpine marmots hibernate in family huddles to share warmth.
-Snail|5||Snails;Garden snail|Seals its shell with a dried mucus door called an epiphragm.
-Arctic ground squirrel|6||Ground squirrel|Its body temperature can drop below 0 °C without freezing.
-Bumblebee|6||Bumblebee queen;Bumble bee|Only new queens survive winter, hibernating alone underground.
-Wood frog|7|C|Wood frogs|Freezes almost solid in winter, then thaws and hops away in spring.
-Jumping mouse|7||Meadow jumping mouse|Spends more than half the year hibernating.
-Echidna|8||Spiny anteater|An egg-laying mammal that hibernates in colder parts of Australia.
-Common poorwill|9||Poorwill|The only bird known to truly hibernate.
-Fat-tailed dwarf lemur|10|R|Dwarf lemur|The first tropical primate found to hibernate, living off fat stored in its tail.`},
-  {cat:'Astronomy',prompt:'Name a planet or dwarf planet in our solar system.',a:`Earth|1|||The only planet in English not named after a god.
-Mars|1|||Home to Olympus Mons, the tallest volcano in the solar system.
-Jupiter|1|||More than twice as massive as all the other planets combined.
-Saturn|2|||Less dense than water on average.
-Venus|2|||Spins backwards, and its day is longer than its year.
-Pluto|2|||Reclassified as a dwarf planet in 2006.
-Mercury|3|||Closest to the Sun — yet Venus is hotter.
-Neptune|3|||Has the fastest winds measured in the solar system, over 2,000 km/h.
-Uranus|3|||Rolls around the Sun tipped on its side.
-Ceres|6|C||The only dwarf planet in the asteroid belt, visited by NASA’s Dawn.
-Eris|7|||Its discovery in 2005 helped trigger Pluto’s reclassification.
-Makemake|9|||Named after the creator god of Rapa Nui (Easter Island).
-Haumea|10|R||Egg-shaped, spins once every four hours, and has a ring.`},
-  {cat:'Cell Biology',prompt:'Name a type of blood cell.',a:`Red blood cell|1||RBC;Erythrocyte;Red blood cells;Red cell|Has no nucleus, leaving more room for haemoglobin.
-White blood cell|1||WBC;Leukocyte;Leucocyte;White cell;White blood cells|White cells make up less than 1% of your blood.
-Platelet|2||Platelets;Thrombocyte|Cell fragments that plug leaks in damaged blood vessels.
-T cell|3||T cells;T lymphocyte;T-cell|Matures in the thymus — hence the T.
-B cell|3||B cells;B lymphocyte;B-cell|Makes antibodies.
-Lymphocyte|4||Lymphocytes|The family that includes T cells, B cells and natural killer cells.
-Macrophage|4||Macrophages|The name means “big eater” — it swallows bacteria and debris.
-Neutrophil|5||Neutrophils|The most common white blood cell and the first to arrive at an infection.
-Monocyte|6||Monocytes|The largest white blood cell; it becomes a macrophage in tissues.
-Natural killer cell|6||NK cell;NK cells|Destroys virus-infected and cancerous cells without prior training.
-Eosinophil|7||Eosinophils|Fights parasites and plays a part in allergies.
-Dendritic cell|7||Dendritic cells|Shows pieces of invaders to T cells, like a wanted poster.
-Basophil|8||Basophils|The rarest white blood cell; it releases histamine.
-Megakaryocyte|9|C|Megakaryocytes|A giant bone marrow cell that sheds thousands of platelets.
-Reticulocyte|10|R|Reticulocytes|A young red blood cell still carrying leftover RNA; about 1% of red cells.`},
-  {cat:'Physics',prompt:'Name a type of electromagnetic radiation.',a:`Visible light|1||Light;Visible|A tiny slice of the spectrum, roughly 380 to 750 nanometres.
-Radio wave|1||Radio;Radio waves|The longest waves, from millimetres to kilometres or more.
-Microwave|1||Microwaves|Microwave ovens use about 2.45 GHz to jiggle water molecules.
-X-ray|1||X-rays;Xray;X rays;Röntgen rays|Discovered by Wilhelm Röntgen in 1895.
-Infrared|2||IR;Infrared radiation|Discovered by William Herschel in 1800 with a prism and thermometers.
-Ultraviolet|2||UV;Ultraviolet light;UVA;UVB;UVC|UV-B lets your skin make vitamin D — and causes sunburn.
-Gamma ray|2||Gamma;Gamma rays;Gamma radiation|The highest-energy light, from nuclear decay and cosmic explosions.
-Blackbody radiation|7||Black body radiation;Thermal radiation|The glow of every warm object; explaining it launched quantum physics.
-Terahertz radiation|7||Terahertz;THz;T-rays|Sits between microwaves and infrared and can see through paper and clothing.
-Cosmic microwave background|6||CMB;CMBR;Cosmic background radiation|Leftover light from about 380,000 years after the Big Bang.
-Cherenkov radiation|8|C|Cherenkov;Cerenkov radiation;Čerenkov radiation|The blue glow when particles outrun light in water, seen in nuclear reactors.
-Synchrotron radiation|8||Synchrotron|Given off by charged particles curving at nearly light speed.
-Bremsstrahlung|10|R|Braking radiation|German for “braking radiation”: X-rays given off as electrons swerve past atomic nuclei.`},
-  {cat:'Earth Science',prompt:'Name a gemstone.',a:`Diamond|1||Diamonds|Pure carbon, the hardest natural material.
-Ruby|1||Rubies|Red corundum — chromium gives it its colour.
-Emerald|1||Emeralds|A green beryl coloured by chromium or vanadium.
-Sapphire|2||Sapphires|Corundum in any colour but red; blue comes from iron and titanium.
-Amethyst|2|||Purple quartz; its Greek name means “not drunk.”
-Opal|3||Opals|Flashes colour from tiny stacked spheres of silica.
-Topaz|3|||Number 8 on the Mohs hardness scale.
-Jade|4|||Two different minerals share the name: jadeite and nephrite.
-Garnet|4||Garnets|A whole group of minerals, most famously deep red.
-Turquoise|4|||A copper mineral prized for thousands of years.
-Aquamarine|5|||Blue-green beryl — the same mineral as emerald.
-Peridot|5|||Gem-quality olivine, also found inside some meteorites.
-Tourmaline|6|||Becomes electrically charged when heated or squeezed.
-Lapis lazuli|6||Lapis|Ground up to make ultramarine, once one of the priciest paints.
-Tanzanite|7|||Mined commercially in only one place: near Mount Kilimanjaro in Tanzania.
-Alexandrite|8|||Shifts from green in daylight to red under lamplight.
-Painite|9|C||Once listed as the rarest mineral on Earth, with only a few crystals known.
-Benitoite|10|R||California’s state gem — it glows bright blue under ultraviolet light.`}]},
- {slot:3, questions:[
-  {cat:'Chemistry',prompt:'Name an acid.',a:`Hydrochloric acid|1||HCl;Muriatic acid;Hydrochloric|Your stomach makes it to digest food and kill microbes.
-Sulfuric acid|1||H2SO4;Sulphuric acid;Sulfuric|Made in larger amounts than almost any other industrial chemical.
-Citric acid|1||Citric|Gives lemons and limes their sour taste.
-Acetic acid|2||Ethanoic acid;Vinegar;Acetic|The acid in vinegar, usually about 4–8%.
-Nitric acid|2||HNO3;Nitric|Used to make fertilisers and explosives.
-Lactic acid|3||Lactic|Builds up in hard-working muscles, but doesn’t cause next-day soreness.
-Ascorbic acid|3||Vitamin C;Ascorbic|Vitamin C — sailors got scurvy without it.
-Carbonic acid|4||Carbonic|Forms when CO₂ dissolves in water, giving fizzy drinks their bite.
-Phosphoric acid|4||H3PO4;Phosphoric|Gives colas their tang.
-Formic acid|5||Methanoic acid;Formic|Ants and nettles use it; the name comes from the Latin for ant.
-Hydrofluoric acid|5||HF;Hydrofluoric|Technically a weak acid, yet it can dissolve glass.
-Malic acid|6||Malic|The sour taste in green apples.
-Tartaric acid|6||Tartaric|Forms the little crystals sometimes found in wine.
-Hyaluronic acid|6||Hyaluronic|A natural lubricant in joints and eyes, now common in skincare.
-Oxalic acid|7||Oxalic|Found in rhubarb leaves, which are toxic to eat.
-Uric acid|7||Uric|Crystals of it in joints cause gout.
-Deoxyribonucleic acid|9|C|DNA|DNA really is an acid — its phosphate backbone gives up hydrogen ions.
-Fluoroantimonic acid|10|R|Fluoroantimonic|The strongest known superacid, vastly stronger than pure sulfuric acid.`},
-  {cat:'Human Biology',prompt:'Name a muscle in the human body.',a:`Biceps|1||Bicep;Biceps brachii|Its name means “two-headed muscle of the arm.”
-Gluteus maximus|2||Glutes;Glute;Gluteus|The largest muscle in the body.
-Triceps|2||Tricep;Triceps brachii|Makes up about two-thirds of your upper arm.
-Quadriceps|2||Quads;Quadricep|Four muscles that straighten the knee.
-Hamstrings|2||Hamstring|Three muscles at the back of the thigh.
-Rectus abdominis|3||Abs;Six pack;Abdominals|The “six-pack,” crossed by bands of tendon.
-Pectoralis major|3||Pecs;Pectorals;Pec;Pectoralis|The big chest muscle that pulls your arm across your body.
-Deltoid|3||Delts;Deltoids|Named for its triangle shape, like the Greek letter delta.
-Gastrocnemius|4||Calf;Calf muscle|The calf muscle, which joins the Achilles tendon.
-Diaphragm|4|||Powers each breath — hiccups are its spasms.
-Latissimus dorsi|4||Lats;Lat|The widest muscle of the back.
-Trapezius|4||Traps|A diamond-shaped muscle that shrugs your shoulders.
-Psoas|7||Iliopsoas;Hip flexor|A deep hip flexor connecting your spine to your thigh.
-Masseter|7|C||The jaw muscle — for its size, it can bite remarkably hard.
-Sartorius|7|||The longest muscle in the body.
-Orbicularis oculi|8|||Closes your eyelids and makes you squint.
-Platysma|8|||A thin sheet in the neck that tenses when you grimace.
-Stapedius|10|R||The smallest skeletal muscle, about 1 mm long, damping loud sounds in the ear.`},
-  {cat:'Ecology',prompt:'Name a decomposer or detritivore.',a:`Earthworm|1||Worm;Earthworms;Worms|Darwin spent decades studying how worms turn over soil.
-Fungus|1||Fungi;Mushroom;Mushrooms;Mould;Mold|Fungi are among the few organisms that can break down wood’s tough lignin.
-Bacteria|1||Bacterium|A teaspoon of healthy soil can hold hundreds of millions of them.
-Dung beetle|2||Dung beetles;Scarab|Some species steer by the Milky Way.
-Millipede|3||Millipedes|Shreds dead leaves so fungi and bacteria can finish the job.
-Woodlouse|3||Woodlice;Pill bug;Pillbug;Slater;Roly poly|A land crustacean — a cousin of crabs.
-Slug|3||Slugs|Eats dead plants and fungi as well as your lettuces.
-Snail|4||Snails|Its tongue-like radula carries thousands of tiny teeth.
-Termite|4||Termites|Microbes in their guts let termites digest wood.
-Maggot|5||Maggots;Blowfly;Fly larvae;Blowfly larvae|Blowfly larvae help forensic scientists estimate time of death.
-Carrion beetle|6||Burying beetle;Sexton beetle|Burying beetles bury small carcasses to feed their young.
-Springtail|7||Springtails|Tiny soil animals that flick into the air with a tail-like spring.
-Sea cucumber|7||Sea cucumbers|Vacuums up seafloor sediment, digesting the organic bits.
-Slime mould|8|C|Slime mold|A single-celled blob that can solve mazes to reach food.
-Black soldier fly|8||BSF|Its larvae are farmed to turn food waste into animal feed.
-Osedax|10|R|Bone-eating worm;Zombie worm|Mouthless, gutless worms that dissolve whale bones on the seafloor.`},
-  {cat:'Astronomy',prompt:'Name a space telescope (one launched into space).',a:`Hubble|1||Hubble Space Telescope;HST|Launched in 1990 with a flawed mirror, fixed by astronauts in 1993.
-James Webb|1||JWST;Webb;James Webb Space Telescope|Its 6.5 m gold-coated mirror sees in infrared from 1.5 million km away.
-Kepler|3||Kepler space telescope|Found thousands of exoplanets by watching stars dim.
-Spitzer|4||Spitzer Space Telescope|An infrared telescope that confirmed seven planets around TRAPPIST-1.
-Chandra|4||Chandra X-ray Observatory|NASA’s flagship X-ray observatory, launched in 1999.
-TESS|5||Transiting Exoplanet Survey Satellite|Scans almost the whole sky for planets around nearby stars.
-Gaia|6|||Has mapped the positions and motions of over a billion stars.
-Fermi|6||Fermi Gamma-ray Space Telescope|Watches the gamma-ray sky for distant cosmic explosions.
-Herschel|7||Herschel Space Observatory|Its 3.5 m mirror was the largest in space before Webb.
-Planck|7|||Mapped the cosmic microwave background in fine detail.
-Euclid|7|||Launched in 2023 to map dark matter and dark energy.
-WISE|8||NEOWISE;Wide-field Infrared Survey Explorer|Mapped the whole sky in infrared, then hunted asteroids as NEOWISE.
-Compton|8||Compton Gamma Ray Observatory;CGRO|A 17-tonne gamma-ray observatory, one of the heaviest science satellites.
-COBE|9|C|Cosmic Background Explorer|Its measurements of the Big Bang’s afterglow won a Nobel Prize in 2006.
-Hipparcos|10|R||ESA’s 1989 satellite, the first built to measure star positions precisely from space.`},
-  {cat:'Cell Biology',prompt:'Name an enzyme.',a:`Amylase|1||Salivary amylase;Ptyalin|Starts digesting starch in your mouth — bread tastes sweeter if you chew it long.
-Pepsin|2|||Works in stomach acid, snipping proteins into pieces.
-Lipase|2||Lipases|Breaks fats into fatty acids and glycerol.
-Lactase|2|||Many adults make little of it, so milk sugar goes undigested.
-Protease|3||Proteases;Peptidase|Any enzyme that cuts proteins — some laundry detergents use them.
-DNA polymerase|3||Polymerase;DNA pol|Copies DNA, proofreading as it goes.
-Catalase|4|||One of the fastest enzymes, splitting millions of hydrogen peroxide molecules a second.
-Trypsin|4|||Made by the pancreas and active in the small intestine.
-Helicase|5||DNA helicase|Unzips the DNA double helix before copying.
-RNA polymerase|5||RNA pol|Reads DNA to make RNA; the death cap mushroom’s toxin blocks it.
-ATP synthase|5|||A tiny rotating motor that makes ATP.
-DNA ligase|6||Ligase|Glues DNA fragments together.
-Lysozyme|6|||Found in tears and saliva; it breaks open bacterial cell walls.
-Luciferase|7|||Makes fireflies glow.
-Rubisco|7|C|RuBisCO;Ribulose bisphosphate carboxylase|Fixes carbon in photosynthesis — possibly the most abundant protein on Earth.
-Telomerase|8|||Rebuilds chromosome tips; it’s overactive in most cancers.
-Cas9|8||CRISPR-Cas9;CRISPR|The DNA-cutting enzyme behind CRISPR gene editing.
-Nitrogenase|10|R||Lets bacteria turn nitrogen gas into ammonia — a reaction nearly all life ultimately depends on.`},
-  {cat:'Physics',prompt:'Name a famous physicist.',a:`Isaac Newton|1||Newton;Sir Isaac Newton|Worked out the laws of motion and universal gravitation.
-Albert Einstein|1||Einstein|His 1905 “miracle year” papers covered relativity, light quanta and E = mc².
-Marie Curie|2||Curie;Marie Skłodowska-Curie;Madame Curie|The first person to win Nobel Prizes in two sciences.
-Stephen Hawking|2||Hawking|Predicted that black holes should slowly give off radiation.
-Galileo|2||Galileo Galilei;Galilei|Turned a telescope to the sky and found Jupiter’s four big moons.
-Nikola Tesla|3||Tesla|Pioneered the alternating-current systems that power the grid.
-Richard Feynman|4||Feynman|Invented Feynman diagrams — and played the bongos.
-Niels Bohr|4||Bohr|Modelled the atom with electrons in fixed shells.
-Michael Faraday|4||Faraday|Discovered electromagnetic induction with little formal schooling.
-Max Planck|5||Planck|Started quantum theory by proposing that energy comes in packets.
-Erwin Schrödinger|5||Schrödinger;Schrodinger;Erwin Schrodinger|Wrote quantum mechanics’ wave equation — and the cat thought experiment.
-Werner Heisenberg|5||Heisenberg|Showed you can’t know a particle’s position and momentum exactly at once.
-James Clerk Maxwell|6||Maxwell;James Maxwell|Unified electricity, magnetism and light in four equations.
-Paul Dirac|7||Dirac|Predicted antimatter in 1928.
-Lise Meitner|8||Meitner|Helped explain nuclear fission; element 109 is named after her.
-Emmy Noether|8|C|Noether|Proved that every symmetry in physics comes with a conservation law.
-Chien-Shiung Wu|9||Wu;C.S. Wu;Madame Wu|Showed in 1956–57 that nature can tell left from right.
-Satyendra Nath Bose|10|R|Bose;S.N. Bose|Bosons are named after him; he worked out the statistics of light particles in 1924.`},
-  {cat:'Earth Science',prompt:'Name a type of cloud.',a:`Cumulus|1||Cumulus cloud|Puffy fair-weather clouds — a big one holds hundreds of tonnes of water.
-Cirrus|2||Cirrus cloud|Wispy ice-crystal clouds high in the sky.
-Stratus|2||Stratus cloud|Flat grey layers that bring drizzle.
-Cumulonimbus|2||Thunderhead;Thundercloud;Thunder cloud|Thunderstorm clouds that can tower above 12 km.
-Fog|3|C||A stratus cloud touching the ground.
-Nimbostratus|4|||Thick grey layers that bring steady rain or snow.
-Stratocumulus|5|||The most common cloud type on Earth.
-Altostratus|5|||A grey veil that makes the Sun look like it’s behind frosted glass.
-Altocumulus|5|||Mid-level puffs that can form a “mackerel sky.”
-Cirrostratus|6|||Thin ice sheets that make halos around the Sun or Moon.
-Cirrocumulus|6|||Tiny high ripples of ice.
-Lenticular|6||Lenticular cloud;Altocumulus lenticularis|Lens-shaped clouds over mountains, often mistaken for UFOs.
-Mammatus|7||Mammatus clouds;Mammatocumulus|Pouch-like bulges hanging beneath storm clouds.
-Shelf cloud|7||Arcus|A low wedge on the leading edge of a thunderstorm.
-Noctilucent|8||Noctilucent cloud;Noctilucent clouds|The highest clouds, about 80 km up, glowing after sunset.
-Kelvin–Helmholtz|8||Kelvin-Helmholtz;Fluctus;Wave cloud|Clouds that curl like breaking ocean waves.
-Nacreous|9||Polar stratospheric cloud;Mother of pearl cloud|Iridescent polar clouds in the stratosphere that help destroy ozone.
-Asperitas|10|R|Undulatus asperatus|Added to the WMO cloud atlas in 2017 — rough, wave-like undersides like a stormy sea.`}]},
- {slot:4, questions:[
-  {cat:'Chemistry',prompt:'Name a gas found in Earth’s atmosphere.',a:`Nitrogen|1||N2|Lightning and bacteria are the main ways it gets pulled out of the air into living things.
-Oxygen|1||O2|Almost all of it was made by photosynthesis.
-Carbon dioxide|1||CO2|Now above 420 parts per million, up from about 280 before industry.
-Argon|3||Ar|Made inside rocks by the radioactive decay of potassium-40.
-Water vapour|3||Water vapor;Steam;H2O|The most abundant greenhouse gas.
-Methane|3||CH4|Around 80 times stronger than CO₂ as a greenhouse gas over 20 years.
-Ozone|3||O3|Protective high up, a pollutant near the ground.
-Helium|5||He|So light it leaks away into space.
-Hydrogen|5||H2|Only about half a part per million of air, because it escapes to space.
-Carbon monoxide|5||CO|Colourless, odourless and poisonous — it blocks haemoglobin.
-Sulfur dioxide|6||SO2;Sulphur dioxide|Big volcanic eruptions inject it high up, cooling the planet.
-Neon|6||Ne|About 18 parts per million of air — that’s where commercial neon comes from.
-Nitrous oxide|6||N2O;Laughing gas|Laughing gas — also a greenhouse gas and ozone destroyer.
-Krypton|8||Kr|About 1 part per million of air, extracted by liquefying air.
-Radon|8||Rn|A radioactive gas that seeps up from rocks containing uranium.
-Xenon|10|R|Xe|About 0.09 parts per million of air — and Earth seems to be “missing” xenon, a long-standing puzzle.`},
-  {cat:'Human Biology',prompt:'Name a part of the human eye.',a:`Retina|1|||Holds about 120 million rods and 6 million cones.
-Pupil|1||Pupils|Just a hole — it looks black because light goes in and doesn’t come back.
-Iris|1||Irises|Its patterns are unique enough for ID scanners.
-Lens|2||Crystalline lens|Changes shape to focus; it stiffens with age, hence reading glasses.
-Cornea|2|||Has no blood vessels — it gets oxygen straight from the air.
-Optic nerve|3|||Carries signals from about a million nerve fibres to the brain.
-Rod|4||Rods;Rod cells;Rod cell|Works in dim light but can’t see colour.
-Cone|4||Cones;Cone cells;Cone cell|Three types of cone let you see colour.
-Sclera|4||White of the eye|The tough white outer coat of the eye.
-Blind spot|5|C|Optic disc;Optic disk|Where the optic nerve leaves the retina, there are no light receptors.
-Macula|5|||The central retina, responsible for sharp detail.
-Fovea|6|||A tiny pit packed with cones where vision is sharpest.
-Conjunctiva|6|||The thin membrane that turns red in pink eye.
-Vitreous humour|6||Vitreous;Vitreous humor;Vitreous body|The clear gel filling most of the eyeball.
-Aqueous humour|7||Aqueous;Aqueous humor|Watery fluid that feeds the lens and cornea.
-Choroid|7|||A layer of blood vessels that feeds the retina.
-Ciliary body|8||Ciliary muscle|Its muscles reshape the lens, and it makes aqueous humour.
-Schlemm’s canal|10|R|Schlemms canal;Canal of Schlemm|A tiny ring-shaped channel that drains fluid from the front of the eye — when it clogs, glaucoma can follow.`},
-  {cat:'Ecology',prompt:'Name an invasive species.',a:`Cane toad|1||Cane toads|Released in Australia in 1935 to eat beetles; now spread across the north.
-Rabbit|2||Rabbits;European rabbit|About two dozen released in Australia in 1859 became hundreds of millions.
-Kudzu|3||Kudzu vine|“The vine that ate the South,” growing up to about 30 cm a day.
-Zebra mussel|3||Zebra mussels|Arrived in the Great Lakes in ships’ ballast water and clogs pipes.
-Japanese knotweed|3||Knotweed|Exploits cracks in walls and paving and is notoriously hard to kill.
-Burmese python|3||Python;Pythons|Has wiped out most small mammals in parts of the Everglades.
-Grey squirrel|4||Gray squirrel;Eastern gray squirrel|Brought to Britain from North America, it pushed out red squirrels.
-Lionfish|4||Red lionfish|Venomous Pacific fish now spread across the Caribbean.
-Asian carp|4||Silver carp;Bighead carp|Silver carp leap out of the water when startled by boats.
-Fire ant|5||Fire ants;Red imported fire ant|Red imported fire ants reached the US in the 1930s and sting painfully.
-Asian hornet|5||Yellow-legged hornet|Hunts honeybees outside their hives in Europe.
-Spotted lanternfly|5||Lanternfly|Spread across the eastern US after arriving around 2014.
-European starling|6||Starling;Starlings;Common starling|About 100 released in New York’s Central Park in 1890–91 became millions.
-Water hyacinth|6|||A floating plant that can double its mat in a couple of weeks.
-Brown tree snake|6||Brown treesnake|Wiped out most of Guam’s native forest birds.
-Emerald ash borer|7||EAB|Has killed hundreds of millions of ash trees in North America.
-Signal crayfish|8|C||Carries a plague that kills native European crayfish.
-Rosy wolfsnail|10|R|Rosy wolf snail;Cannibal snail|Released to control giant African snails, it ate Hawaii’s native snails instead.`},
-  {cat:'Astronomy',prompt:'Name a star other than the Sun.',a:`Sirius|1||Dog Star|The brightest star in the night sky, 8.6 light-years away.
-Polaris|1||North Star;Pole Star|Sits almost exactly above Earth’s North Pole.
-Betelgeuse|2||Betelgeuze|A red supergiant that dimmed dramatically in 2019–2020.
-Proxima Centauri|3||Proxima|The closest star to the Sun, about 4.24 light-years away.
-Alpha Centauri|3||Rigil Kentaurus;Alpha Cen|Our nearest star system, easy to see from the southern hemisphere.
-Vega|3|||One of the first stars ever photographed, in 1850.
-Rigel|3|||A blue supergiant marking Orion’s foot.
-Antares|4|||So big it would swallow Mars’s orbit if it replaced the Sun.
-Aldebaran|4|||The red eye of Taurus the bull.
-Arcturus|4|||The brightest star in the northern celestial hemisphere.
-Altair|5|||Spins so fast it bulges at the equator.
-Deneb|5|||One of the most luminous stars visible to the naked eye.
-Canopus|6|||The second-brightest star; spacecraft use it to navigate.
-Spica|6|||Actually two stars orbiting each other every four days.
-Fomalhaut|7|||Ringed by a dusty debris belt imaged by Hubble and Webb.
-Barnard’s Star|8||Barnards Star;Barnard's Star|Moves across our sky faster than any other star.
-Eta Carinae|9|C||Its “Great Eruption” in the 1840s made it briefly one of the brightest stars.
-Methuselah star|10|R|Methuselah;HD 140283|One of the oldest known stars, around 12 billion years old or more.`},
-  {cat:'Cell Biology',prompt:'Name a scientist famous for cell biology or genetics.',a:`Gregor Mendel|1||Mendel|Bred thousands of pea plants to find the rules of heredity.
-Robert Hooke|2||Hooke|Coined the word “cell” in 1665 after looking at cork.
-James Watson|2||Watson|Co-discovered DNA’s double helix in 1953.
-Francis Crick|2||Crick|Co-discovered the double helix and proposed the “central dogma.”
-Rosalind Franklin|2||Franklin|Her X-ray image “Photo 51” revealed DNA’s helical shape.
-Antonie van Leeuwenhoek|3||Leeuwenhoek;Van Leeuwenhoek|First to see bacteria, through his own handmade microscopes.
-Louis Pasteur|4||Pasteur|Disproved spontaneous generation with swan-necked flasks.
-Jennifer Doudna|5||Doudna|Shared the 2020 Nobel Prize for CRISPR gene editing.
-Emmanuelle Charpentier|6||Charpentier|Shared the 2020 Nobel Prize for CRISPR with Doudna.
-Barbara McClintock|6||McClintock|Discovered “jumping genes” in maize.
-Theodor Schwann|6||Schwann|Co-founded cell theory by showing animals are made of cells.
-Matthias Schleiden|6||Schleiden|Co-founded cell theory by showing plants are made of cells.
-Rudolf Virchow|7||Virchow|Argued that every cell comes from another cell.
-Lynn Margulis|7||Margulis|Championed the idea that mitochondria were once free-living bacteria.
-Thomas Hunt Morgan|7||Morgan;T. H. Morgan|Used fruit flies to show that genes sit on chromosomes.
-Camillo Golgi|8|C|Golgi|The Golgi apparatus is named after him.
-Walther Flemming|10|R|Flemming|Described chromosomes in dividing cells and coined the word “mitosis” in the 1880s.`},
-  {cat:'Physics',prompt:'Name a form of energy.',a:`Kinetic energy|1||Kinetic|Double your speed and your kinetic energy quadruples.
-Potential energy|1||Potential|Stored energy waiting to be released.
-Thermal energy|1||Thermal;Heat;Heat energy|The jiggling of atoms and molecules.
-Light energy|2||Light;Radiant energy;Radiant|Sunlight delivers roughly 1,000 watts per square metre at midday.
-Sound energy|2||Sound;Acoustic energy|Waves of pressure travelling through a material.
-Electrical energy|2||Electric;Electricity;Electrical|A typical lightning bolt carries about a billion joules.
-Chemical energy|2||Chemical|Stored in bonds — food, fuel and batteries.
-Nuclear energy|3||Nuclear;Atomic energy|The Sun turns about 4 million tonnes of mass into energy every second.
-Mechanical energy|3||Mechanical|The total kinetic plus potential energy of an object.
-Gravitational potential energy|4||Gravitational;GPE;Gravitational energy|Hydroelectric dams turn it into electricity.
-Elastic potential energy|4||Elastic;Elastic energy;Strain energy;Spring energy|Stored in stretched springs, bows and rubber bands.
-Magnetic energy|5||Magnetic|Stored in magnetic fields; MRI magnets hold a lot of it.
-Dark energy|8|C||Makes up about 68% of the universe and speeds up its expansion.
-Zero-point energy|9||Zero point energy;Vacuum energy|Even at absolute zero, quantum systems keep a little energy.
-Rest energy|10|R|Rest mass energy;Mass energy;Mass-energy|E = mc²: even matter at rest holds energy — one gram is worth about 90 trillion joules.`},
-  {cat:'Earth Science',prompt:'Name a type of natural disaster.',a:`Earthquake|1||Earthquakes;Quake|The biggest ever recorded was magnitude 9.5, in Chile in 1960.
-Hurricane|1||Hurricanes;Typhoon;Cyclone;Tropical cyclone|Called typhoons in the northwest Pacific and cyclones in the Indian Ocean.
-Tornado|1||Tornadoes;Twister|The US gets more tornadoes than any other country.
-Flood|1||Floods;Flooding|The most common natural disaster worldwide.
-Tsunami|2||Tsunamis;Tidal wave|Can cross an ocean at the speed of a jet plane.
-Volcanic eruption|2||Volcano;Eruption;Volcanoes|Tambora’s 1815 eruption caused 1816’s “Year Without a Summer.”
-Wildfire|2||Wildfires;Bushfire;Forest fire|Some pine cones only open in the heat of a fire.
-Drought|3||Droughts|The 1930s Dust Bowl drought drove hundreds of thousands from the US plains.
-Avalanche|3||Avalanches|Powder avalanches can reach around 300 km/h.
-Landslide|3||Landslides;Mudslide;Rockslide|Often set off by heavy rain or earthquakes.
-Blizzard|4||Blizzards;Snowstorm|Defined by strong wind and blowing snow, not just heavy snowfall.
-Heatwave|4||Heat wave;Heatwaves|Often the deadliest weather disaster, though the least visible.
-Sinkhole|5||Sinkholes|Forms when water dissolves rock such as limestone underground.
-Dust storm|6||Dust storms;Sandstorm;Haboob|Saharan dust blows across the Atlantic and fertilises the Amazon.
-Lahar|7||Lahars|A volcanic mudflow; one buried Armero, Colombia, in 1985.
-Pyroclastic flow|7||Pyroclastic surge|A scorching avalanche of ash and gas — the killer at Pompeii.
-Solar storm|8|C|Geomagnetic storm;Carrington event|The 1859 Carrington Event set telegraph offices on fire.
-Limnic eruption|10|R|Lake overturn|A lake suddenly releases dissolved CO₂; Lake Nyos in Cameroon killed about 1,700 people in 1986.`}]},
- {slot:5, questions:[
-  {cat:'Chemistry',prompt:'Name a form (allotrope) of carbon.',a:`Diamond|1||Diamonds|Each carbon bonds to four others in a rigid 3D lattice.
-Graphite|1||Pencil lead|Pencil “lead” is graphite mixed with clay.
-Graphene|2|||A single layer of carbon atoms, first isolated with sticky tape in 2004.
-Carbon nanotube|3||Nanotube;Nanotubes;Carbon nanotubes;CNT|Rolled-up graphene, stronger than steel for its weight.
-Buckminsterfullerene|4||Buckyball;Buckyballs;C60|C60, a football-shaped molecule named after architect Buckminster Fuller.
-Fullerene|4||Fullerenes|A family of hollow carbon cages and tubes, discovered in 1985.
-Charcoal|3|||Made by heating wood without oxygen.
-Soot|5||Lampblack;Carbon black|Fine carbon particles from incomplete burning.
-Amorphous carbon|5|||Carbon with no long-range crystal order.
-Activated carbon|6||Activated charcoal|So porous that one gram can have over 1,000 m² of surface.
-Glassy carbon|7||Vitreous carbon|A hard, glass-like carbon used for electrodes.
-Lonsdaleite|8|C|Hexagonal diamond|“Hexagonal diamond,” found where meteorites have struck.
-Carbon nanofoam|9||Nanofoam|An ultralight carbon foam that can be magnetic.
-Graphyne|9|||A cousin of graphene long predicted on paper, with bulk samples first made in 2022.
-Q-carbon|9||Q carbon|Made by zapping carbon with a laser; reported to glow and be magnetic.
-Cyclocarbon|10|R|C18;Cyclo[18]carbon|A ring of 18 carbon atoms, first made and imaged in 2019.`},
-  {cat:'Human Biology',prompt:'Name a vitamin or mineral your body needs.',a:`Vitamin C|1||C;Vit C|Humans are among the few animals that can’t make it.
-Vitamin D|1||D;Vit D;Sunshine vitamin|Your skin makes it in sunlight, and it acts like a hormone.
-Iron|1||Fe|The core of haemoglobin, which carries oxygen in blood.
-Calcium|1||Ca|About 99% of your body’s calcium is in bones and teeth.
-Vitamin A|2||A;Vit A;Retinol|Needed to make the light-sensing pigment in your eyes.
-Vitamin B12|3||B12;Cobalamin|Made only by microbes; it contains the metal cobalt.
-Potassium|3||K|Keeps nerves firing and the heart beating steadily.
-Zinc|3||Zn|Used by hundreds of enzymes.
-Magnesium|3||Mg|Involved in hundreds of reactions, including making ATP usable.
-Vitamin E|4||E;Vit E;Tocopherol|An antioxidant that protects cell membranes.
-Vitamin K|4||Vit K|Needed for blood to clot; the K is from the German “Koagulation.”
-Sodium|4||Na;Salt|Most people eat far more than they need, mainly from salt.
-Folate|5||Folic acid;B9;Vitamin B9|Vital for growing cells — especially early in pregnancy.
-Iodine|5||I|Too little causes goitre, a swollen thyroid.
-Selenium|6||Se|Needed in tiny amounts but toxic in excess — Brazil nuts are full of it.
-Thiamine|6|C|Vitamin B1;B1;Thiamin|Vitamin B1, the first vitamin discovered; lack of it causes beriberi.
-Biotin|7||Vitamin B7;B7|Vitamin B7, found in eggs — though raw egg white can block it.
-Molybdenum|10|R|Mo|A trace metal your body needs for just a handful of enzymes — you hold only a few milligrams.`},
-  {cat:'Ecology',prompt:'Name an animal that migrates.',a:`Salmon|1||Pacific salmon;Atlantic salmon|Returns from the ocean to the very stream where it hatched.
-Wildebeest|2||Gnu;Wildebeests|About 1.5 million circle the Serengeti and Masai Mara each year.
-Monarch butterfly|2||Monarch;Monarchs;Monarch butterflies|No single monarch makes the whole round trip — it takes several generations.
-Goose|2||Geese;Canada goose|Flies in a V to save energy on each other’s wingtip air currents.
-Humpback whale|3||Humpback;Whale;Whales;Humpbacks|Some swim over 8,000 km between feeding and breeding grounds.
-Arctic tern|3||Tern;Arctic terns|Flies from the Arctic to the Antarctic and back every year — the longest migration of any animal.
-Caribou|3||Reindeer|Some herds travel thousands of kilometres a year.
-Swallow|3||Barn swallow;Swallows|European barn swallows winter in southern Africa.
-Sea turtle|3||Turtle;Sea turtles;Leatherback;Loggerhead;Green turtle|Navigates by sensing Earth’s magnetic field.
-Zebra|5||Zebras|Zebras in Botswana make one of Africa’s longest land migrations.
-Gray whale|5||Grey whale;Gray whales|Swims up to about 20,000 km a year along North America’s west coast.
-European eel|7||Eel;Eels|Swims to the Sargasso Sea to spawn — a journey only confirmed by tracking in 2022.
-Christmas Island red crab|7||Red crab;Red crabs|Tens of millions march to the sea to spawn each year.
-Bar-tailed godwit|8||Godwit|Flies nonstop from Alaska to New Zealand — over 11,000 km without landing.
-Bogong moth|9||Bogong|Navigates by the stars to reach cool caves in the Australian Alps.
-Globe skimmer|9|C|Wandering glider|A dragonfly that crosses the Indian Ocean — the longest insect migration known.
-Zooplankton|10|R|Plankton;Copepods|Every night, countless tiny ocean animals rise from the deep to feed — the biggest migration on Earth.`},
-  {cat:'Astronomy',prompt:'Name a crewed space mission or space station.',a:`Apollo 11|1||Apollo XI;Moon landing|The first Moon landing, on 20 July 1969.
-International Space Station|1||ISS;Space station|Continuously crewed since November 2000.
-Apollo 13|2||Apollo XIII|“Houston, we’ve had a problem” — the crew looped the Moon and made it home.
-Space Shuttle|2||Shuttle;Columbia;Challenger;Discovery;Atlantis;Endeavour|Flew 135 missions between 1981 and 2011.
-Vostok 1|3||Vostok|Yuri Gagarin became the first human in space in 1961.
-Mercury|4||Project Mercury|America’s first human spaceflight programme; Alan Shepard flew in 1961.
-Gemini|4||Project Gemini|Practised the docking and spacewalks Apollo would need.
-Mir|4||Mir space station|Valeri Polyakov spent a record 437 days in a row aboard it.
-Apollo 8|5||Apollo VIII|The first crew to orbit the Moon — they took the Earthrise photo.
-Skylab|5|||America’s first space station, launched in 1973.
-Apollo 17|6||Apollo XVII|The last crewed Moon landing, in December 1972.
-Tiangong|6||Tiangong space station;Chinese space station|China’s modular space station, completed in 2022.
-Shenzhou 5|6||Shenzhou|Yang Liwei became China’s first astronaut in 2003.
-Inspiration4|8||Inspiration 4|The first all-civilian crew to orbit Earth, in 2021.
-Polaris Dawn|8||Polaris|Made the first commercial spacewalk, in 2024.
-Apollo–Soyuz|9|C|Apollo-Soyuz;Apollo Soyuz;ASTP|In 1975, US and Soviet crews docked and shook hands in orbit.
-Voskhod 2|9||Voskhod|Alexei Leonov made the first spacewalk in 1965.
-Vostok 6|10|R|Vostok VI;Tereshkova|Valentina Tereshkova became the first woman in space in 1963 — and flew solo for nearly three days.`},
-  {cat:'Cell Biology',prompt:'Name a part of a neuron or a cell of the nervous system.',a:`Neuron|1||Neurons;Nerve cell|Your brain has about 86 billion of them.
-Axon|1||Axons|The longest run from your spine to your toes, about a metre.
-Dendrite|2||Dendrites|Branching inputs — one neuron can receive thousands of connections.
-Myelin sheath|2||Myelin|Fatty insulation that lets signals race at up to about 120 m/s.
-Synapse|2||Synapses;Synaptic cleft|The tiny gap where neurons pass chemical messages.
-Cell body|3||Soma|Holds the nucleus and keeps the neuron alive.
-Axon terminal|4||Axon terminals;Synaptic terminal;Terminal button;Synaptic knob|Releases neurotransmitters into the synapse.
-Node of Ranvier|5||Nodes of Ranvier|Gaps in the myelin where the signal is boosted.
-Synaptic vesicle|6||Vesicle;Synaptic vesicles|Tiny bubbles packed with neurotransmitter.
-Schwann cell|6||Schwann cells|Wraps nerves outside the brain and spinal cord in myelin.
-Axon hillock|7||Hillock|Where the decision to fire is made.
-Astrocyte|7||Astrocytes|Star-shaped glial cells that feed neurons and help form the blood–brain barrier.
-Oligodendrocyte|8||Oligodendrocytes|Insulates many axons at once inside the brain and spinal cord.
-Microglia|8||Microglial cell|The brain’s own immune cells.
-Dendritic spine|8||Dendritic spines;Spine|Tiny bumps that change shape as you learn.
-Purkinje cell|9|C|Purkinje cells;Purkinje neuron|Huge, fan-shaped neurons in the cerebellum that coordinate movement.
-Von Economo neuron|10|R|Spindle neuron;Von Economo neurons;VEN|Large spindle cells found in only a few brain areas — in humans, great apes, whales and elephants.`},
-  {cat:'Physics',prompt:'Name a unit of length or distance.',a:`Metre|1||Meter;m;Metres;Meters|Defined since 1983 by how far light travels in 1/299,792,458 of a second.
-Kilometre|1||Kilometer;km;Kilometres;Kilometers|A marathon is 42.195 km.
-Centimetre|1||Centimeter;cm|A hundredth of a metre — about a fingernail’s width.
-Inch|1||in;Inches|Exactly 2.54 cm since 1959.
-Foot|1||ft;Feet|Exactly 0.3048 metres.
-Mile|1||Miles|5,280 feet, from the Roman “mille passus,” a thousand paces.
-Millimetre|2||Millimeter;mm|About the thickness of a credit card.
-Yard|2||Yards;yd|Exactly 0.9144 metres.
-Light-year|2||Lightyear;Light year;ly|About 9.46 trillion km — a distance, not a time.
-Nanometre|3||Nanometer;nm|Your fingernails grow roughly one nanometre a second.
-Micrometre|4||Micrometer;Micron|A human hair is roughly 50–100 micrometres wide.
-Astronomical unit|4||AU|The average Earth–Sun distance, about 150 million km.
-Parsec|5||pc|About 3.26 light-years; short for “parallax second.”
-Nautical mile|5||Nautical miles;nmi|1,852 metres, based on one minute of latitude.
-Ångström|6||Angstrom;Å|0.1 nanometres — about the size of an atom.
-Femtometre|8|C|Femtometer;Fermi;fm|About the size of a proton, also called a fermi.
-Planck length|9||Planck|About 1.6 × 10⁻³⁵ m, where physics as we know it may break down.
-Smoot|10|R|Smoots|A joke unit of 1.70 m — MIT student Oliver Smoot’s height, used to measure a Boston bridge in 1958.`},
-  {cat:'Earth Science',prompt:'Name a volcano.',a:`Vesuvius|1||Mount Vesuvius;Vesuvio|Buried Pompeii and Herculaneum in 79 CE.
-Mount St. Helens|1||Mt St Helens;St Helens;Mount Saint Helens;Mount St Helens|Its 1980 eruption blew away the north side of the mountain.
-Mount Fuji|1||Fuji;Mt Fuji;Fujiyama|Japan’s highest mountain, last erupted in 1707.
-Krakatoa|2||Krakatau|Its 1883 explosion was heard about 4,800 km away.
-Etna|2||Mount Etna|Europe’s tallest active volcano, in Sicily.
-Kilauea|3||Kīlauea|One of the most active volcanoes on Earth, on Hawaiʻi.
-Mauna Loa|3|||The largest active volcano on Earth by volume.
-Yellowstone|3||Yellowstone caldera;Yellowstone supervolcano|A supervolcano whose heat powers Old Faithful.
-Eyjafjallajökull|4||Eyjafjallajokull|Its 2010 ash cloud grounded flights across Europe.
-Kilimanjaro|4||Mount Kilimanjaro|Africa’s highest peak is a dormant volcano.
-Pinatubo|5||Mount Pinatubo|Its 1991 eruption cooled the planet by about 0.5 °C.
-Tambora|5||Mount Tambora|The largest eruption in recorded history, in 1815.
-Stromboli|5|||Erupts so often it’s called the Lighthouse of the Mediterranean.
-Mount Pelée|6||Pelee;Mont Pelée;Mount Pelee|Its 1902 eruption destroyed the town of Saint-Pierre on Martinique.
-Popocatépetl|6||Popocatepetl;Popo|An active volcano visible from Mexico City.
-Olympus Mons|7|C||On Mars — the largest volcano in the solar system.
-Ojos del Salado|9|||The highest active volcano on Earth, on the Chile–Argentina border.
-Ol Doinyo Lengai|10|R|Lengai;Oldoinyo Lengai|The only active volcano erupting carbonatite lava, which flows black and turns white as it cools.`}]},
- {slot:6, questions:[
-  {cat:'Chemistry',prompt:'Name a type of chemical bond or intermolecular force.',a:`Covalent bond|1||Covalent|Atoms share pairs of electrons.
-Ionic bond|1||Ionic|One atom hands electrons to another — table salt is held together this way.
-Metallic bond|2||Metallic|A sea of shared electrons, which is why metals conduct electricity.
-Hydrogen bond|2||Hydrogen bonding;H-bond;H bond|Holds DNA’s two strands together and makes water unusual.
-Van der Waals force|3||Van der Waals;Van der Waals forces;VdW|Weak attractions that help geckos stick to walls.
-Polar covalent bond|3||Polar bond;Polar covalent|Shared unevenly — water’s oxygen hogs the electrons.
-Double bond|4||Double|Two shared pairs; atoms can’t rotate around it.
-Triple bond|5||Triple|Nitrogen gas’s triple bond makes it very hard to react.
-Dipole–dipole|5||Dipole-dipole;Dipole dipole;Dipole|Attraction between the charged ends of polar molecules.
-London dispersion force|5||London forces;Dispersion force;London dispersion;Dispersion|Fleeting attractions that exist between all molecules.
-Peptide bond|5||Peptide|Links amino acids into proteins.
-Sigma bond|6||Sigma|Head-on overlap — every single bond is one.
-Pi bond|6||Pi|Side-by-side overlap that forms the second part of a double bond.
-Coordinate bond|6||Dative bond;Coordinate covalent bond;Dative covalent bond|Both shared electrons come from the same atom, as in metal complexes.
-Disulfide bond|7||Disulfide;Disulphide bond;Disulfide bridge|Sulfur bridges that shape proteins — perms rearrange them in hair.
-Phosphodiester bond|8||Phosphodiester|Links nucleotides into the backbone of DNA and RNA.
-Quadruple bond|9|C|Quadruple|Found between some metal atoms; first recognised in 1964.
-Banana bond|10|R|Bent bond;Banana bonds;Bent bonds|Curved “banana bonds” describe the strained bonds in tiny rings like cyclopropane.`},
-  {cat:'Human Biology',prompt:'Name a disease caused by a virus.',a:`Influenza|1||Flu;Influenza A|Its surface proteins H and N give strains names like H1N1.
-COVID-19|1||Covid;Coronavirus;SARS-CoV-2;Covid 19|Caused by the coronavirus SARS-CoV-2, first identified in 2019.
-Common cold|1||Cold;Head cold;Rhinovirus|Mostly rhinoviruses — over 100 types, so no single vaccine.
-Chickenpox|2||Chicken pox;Varicella|The virus hides in nerves and can return decades later as shingles.
-Measles|2||Rubeola|One of the most contagious diseases known.
-HIV|2||AIDS;HIV/AIDS|Attacks the immune system’s CD4 T cells; untreated, it leads to AIDS.
-Mumps|3|||Swells the salivary glands beside the jaw.
-Rabies|3|||Almost always fatal once symptoms start, but preventable with prompt vaccination.
-Ebola|3||Ebola virus disease;EVD|Spread through bodily fluids; first identified in 1976.
-Polio|4||Poliomyelitis|Cases have fallen by over 99% since 1988 thanks to vaccines.
-Smallpox|4||Variola|The first human disease ever eradicated, declared in 1980.
-Hepatitis B|4||Hep B;HBV|Its vaccine was the first to help prevent a cancer — liver cancer.
-Rubella|5||German measles|Mild in children but dangerous to unborn babies.
-Shingles|5|C|Herpes zoster|The chickenpox virus waking up again, often decades later.
-Dengue|6||Dengue fever|Spread by Aedes mosquitoes; a second infection can be worse than the first.
-Zika|6||Zika virus|Linked to birth defects after the 2015–16 outbreak in the Americas.
-Yellow fever|7|||Named for the jaundice it can cause; one vaccine dose usually lasts for life.
-Hepatitis D|10|R|Hep D;Hepatitis delta;HDV|Can only infect people who already have hepatitis B — it borrows that virus’s coat.`},
-  {cat:'Ecology',prompt:'Name a pollinator.',a:`Honeybee|1||Bee;Bees;Honey bee;Honeybees|Bees visit around two million flowers to make one pound of honey.
-Butterfly|1||Butterflies|Tastes flowers with sensors on its feet.
-Bumblebee|2||Bumblebees;Bumble bee|Buzz-pollinates, shaking pollen loose from flowers like tomatoes.
-Hummingbird|2||Hummingbirds|Its heart can beat over 1,200 times a minute.
-Moth|3||Moths;Hawk moth;Sphinx moth|Some hawk moths have tongues longer than their bodies.
-Bat|3||Bats|Bats pollinate agave — no bats, no tequila.
-Hoverfly|4||Hoverflies;Flower fly;Fly;Flies|Wasp look-alike flies that pollinate many crops.
-Wasp|4||Wasps|Most wasps pollinate by accident while hunting or sipping nectar.
-Beetle|5||Beetles|Among the oldest pollinators, visiting flowers since the age of dinosaurs.
-Ant|6||Ants|Usually poor pollinators — many make antibiotics that damage pollen.
-Sunbird|7||Sunbirds|The Old World’s nectar-sipping answer to hummingbirds.
-Fig wasp|7||Fig wasps|Most fig species depend on their own tiny wasp partner.
-Mosquito|7|C|Mosquitoes;Mosquitos|Male mosquitoes drink nectar — and some pollinate orchids.
-Gecko|8||Geckos|Some island geckos lap nectar and carry pollen between flowers.
-Black-and-white ruffed lemur|9||Ruffed lemur;Lemur|Possibly the largest pollinator on Earth, sipping traveller’s palm flowers.
-Honey possum|10|R|Noolbenger|A tiny Australian marsupial that lives almost entirely on nectar and pollen.`},
-  {cat:'Astronomy',prompt:'Name a comet or a meteor shower.',a:`Halley’s Comet|1||Halley;Halleys comet;Halley's Comet;Comet Halley|Returns about every 76 years — next due in 2061.
-Perseids|2||Perseid|Peaks each August, from the debris of Comet Swift–Tuttle.
-Leonids|3||Leonid|Produced spectacular meteor storms in 1833 and 1966.
-Geminids|3|C|Geminid|Comes from an asteroid, 3200 Phaethon, not a comet.
-Hale–Bopp|4||Hale-Bopp;Comet Hale-Bopp;Hale Bopp|Visible to the naked eye for a record 18 months in 1996–97.
-Shoemaker–Levy 9|5||Shoemaker-Levy 9;Shoemaker Levy 9;SL9;Shoemaker-Levy|Broke apart and smashed into Jupiter in 1994.
-Orionids|5||Orionid|Debris from Halley’s Comet, peaking in October.
-Quadrantids|6||Quadrantid|Named after an obsolete constellation, Quadrans Muralis.
-Lyrids|6||Lyrid|Recorded by Chinese observers over 2,600 years ago.
-NEOWISE|6||Comet NEOWISE|A bright naked-eye comet in July 2020.
-Hyakutake|7||Comet Hyakutake|Passed close to Earth in 1996; its tail is the longest ever measured.
-Draconids|7||Draconid;Giacobinids|Debris from Comet Giacobini–Zinner, best seen in early evening.
-Eta Aquariids|7||Eta Aquarids;Eta Aquariid|Halley’s other shower, peaking in May.
-67P/Churyumov–Gerasimenko|8||67P;Churyumov-Gerasimenko;Comet 67P|Where Rosetta’s Philae lander touched down in 2014.
-Tempel 1|8||Tempel|NASA’s Deep Impact fired a probe into it in 2005.
-Encke|9||Comet Encke;Encke's comet|Has the shortest orbit of any known major comet, about 3.3 years.
-2I/Borisov|10|R|Borisov;Comet Borisov|The first confirmed interstellar comet, found in 2019 by amateur astronomer Gennadiy Borisov.`},
-  {cat:'Cell Biology',prompt:'Name a type of microorganism (microbe).',a:`Bacteria|1||Bacterium|You carry roughly as many bacterial cells as human cells.
-Virus|1||Viruses|Not cells at all — they hijack cells to copy themselves.
-Fungi|2||Fungus;Mould;Mold|Microscopic fungi gave us penicillin.
-Yeast|2||Yeasts|Single-celled fungi that make bread rise and beer ferment.
-E. coli|2||E coli;Escherichia coli;Ecoli|Most strains are harmless gut residents; a few cause food poisoning.
-Salmonella|3|||Named after vet Daniel Salmon — not the fish.
-Amoeba|3||Amoebae;Amoebas;Ameba|Moves by flowing its body into “false feet.”
-Algae|3||Alga;Microalgae;Phytoplankton|Microscopic algae make a large share of the oxygen we breathe.
-Protozoa|4||Protozoan;Protist;Protists|Single-celled eukaryotes that often hunt other microbes.
-Paramecium|4||Paramecia|Swims with thousands of beating cilia.
-Streptococcus|4||Strep|Causes strep throat — and a harmless cousin helps make yoghurt.
-Plasmodium|5||Malaria parasite|The parasite behind malaria, spread by mosquitoes.
-Euglena|5|||Can photosynthesise like a plant or eat like an animal.
-Diatom|6||Diatoms|Single-celled algae living in glass shells of silica.
-Archaea|6||Archaeon;Archaebacteria|Look like bacteria but form a separate domain of life.
-Penicillium|6|||The mould Fleming saw killing bacteria in 1928.
-Tardigrade|7|C|Water bear;Tardigrades|A micro-animal that survived exposure to open space in 2007.
-Prochlorococcus|10|R||Tiny ocean cyanobacteria — probably the most abundant photosynthetic organism on Earth.`},
-  {cat:'Physics',prompt:'Name a law, principle or effect in physics.',a:`Newton’s laws|1||Newton's laws;Newtons laws;Laws of motion;Newton's first law;Newton's second law;Newton's third law;F=ma|Three laws of motion published in 1687.
-Law of gravity|2||Gravity;Universal gravitation;Newton's law of gravitation;Law of universal gravitation|Every mass pulls on every other mass.
-Conservation of energy|2||Law of conservation of energy;First law of thermodynamics|Energy is never created or destroyed, only changed.
-Ohm’s law|2||Ohm's law;Ohms law;V=IR|Voltage equals current times resistance.
-Doppler effect|3||Doppler|Why an ambulance siren drops in pitch as it passes.
-Archimedes’ principle|3||Archimedes principle;Archimedes' principle;Buoyancy|An object is pushed up by the weight of fluid it displaces.
-Hooke’s law|4||Hooke's law;Hookes law|A spring stretches in proportion to the force on it.
-Bernoulli’s principle|4||Bernoulli's principle;Bernoulli principle;Bernoulli|Faster-moving fluid has lower pressure.
-Boyle’s law|4||Boyle's law;Boyles law|Squeeze a gas and its pressure rises in proportion.
-Uncertainty principle|5||Heisenberg uncertainty principle;Heisenberg's uncertainty principle|You can’t know a particle’s position and momentum exactly at once.
-Pascal’s principle|5||Pascal's principle;Pascal's law|Pressure spreads equally through a fluid — the idea behind hydraulic brakes.
-Photoelectric effect|5||Photoelectric|Light knocks electrons out of metal; explaining it won Einstein his Nobel Prize.
-Coriolis effect|5||Coriolis;Coriolis force|Earth’s spin curves winds and ocean currents.
-Snell’s law|6||Snell's law;Snells law|Describes how light bends between materials.
-Pauli exclusion principle|6||Pauli principle;Exclusion principle|No two electrons in an atom can share the same quantum state.
-Hall effect|7|||A magnetic field pushes current sideways — used in phone compasses.
-Mpemba effect|8|C|Mpemba|The claim that hot water can sometimes freeze faster than cold — still debated.
-Casimir effect|10|R|Casimir force|Two metal plates in a vacuum get pushed together by quantum fluctuations.`},
-  {cat:'Earth Science',prompt:'Name an ocean or sea.',a:`Pacific Ocean|1||Pacific|Bigger than all of Earth’s land put together.
-Atlantic Ocean|1||Atlantic|Widening by a few centimetres a year at the Mid-Atlantic Ridge.
-Indian Ocean|2||Indian|The warmest ocean.
-Arctic Ocean|2||Arctic|The smallest and shallowest ocean.
-Mediterranean Sea|2||Mediterranean;Med|Nearly dried up completely around 5.5 million years ago.
-Southern Ocean|3||Southern;Antarctic Ocean|Encircles Antarctica, driven by the world’s strongest current.
-Caribbean Sea|3||Caribbean|Holds the Cayman Trench, over 7 km deep.
-Red Sea|3|||One of the saltiest seas, slowly widening into a future ocean.
-Dead Sea|3|C||Despite the name, it’s a landlocked salt lake — the lowest land on Earth.
-Black Sea|4|||Its deep water has almost no oxygen, preserving ancient shipwrecks.
-North Sea|4|||Doggerland, now under its waves, was dry land about 10,000 years ago.
-Baltic Sea|5||Baltic|Brackish and much less salty than the open ocean.
-Caspian Sea|5||Caspian|The largest inland body of water — a sea or a lake, depending who you ask.
-South China Sea|5|||One of the busiest shipping routes on Earth.
-Bering Sea|6||Bering|Its shallow neighbour was once a land bridge between Asia and North America.
-Arabian Sea|6||Arabian|Carries the summer monsoon winds toward South Asia.
-Weddell Sea|8||Weddell|Where Shackleton’s ship Endurance sank; its wreck was found in 2022.
-Sargasso Sea|10|R|Sargasso|The only sea with no coastline — it’s bounded by ocean currents in the Atlantic.`}]}
-];
-
+/* SEED (the daily question bank) is loaded from questions.js, which is cached separately. */
 
 const TAGS = {R:'Rare Earth', C:'Too Clever'};
 const daily_dives = [], dive_answers = [];
@@ -1067,23 +298,65 @@ SEED.forEach(d => d.questions.forEach((q, i) => {
   });
 }));
 
+/* THEME_PACKS (the themed pack questions) lives in questions.js with SEED. */
+
+/* ================= THEMED PACK: SKELETON EXCAVATION ================= */
+const pack_dives = [];
+THEME_PACKS.forEach(P => P.questions.forEach((q, i) => {
+  const id = `pack-${P.id}-${i + 1}`;
+  pack_dives.push({id, pack:P.id, position:i + 1, category:q.cat || P.bankCat, prompt:q.prompt});
+  q.a.trim().split('\n').forEach(line => {
+    const [answer, tier, tag, al, ...rest] = line.split('|');
+    dive_answers.push({dive_id:id, answer:answer.trim(), rarity_tier:+tier, tag:TAGS[tag] || null, aliases:(al || '').split(';').map(s => s.trim()).filter(Boolean), note:rest.join('|').trim()});
+  });
+}));
+
+const REMIX_FROM = '2026-12-05';
+const dayCache = {};
+const dayTheme = {};
+async function loadDayFile(dateKey){
+  if (dateKey in dayCache) return dayCache[dateKey];
+  let out = null;
+  try {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(`days/${dateKey}.json`, {cache:'no-cache', signal:ctl.signal}); clearTimeout(to);
+    if (r.ok){
+      const j = await r.json();
+      if (j && Array.isArray(j.questions) && j.questions.length === DIGQ && j.questions.every(q => q.prompt && Array.isArray(q.answers) && q.answers.length >= 8))
+        out = j.questions.map((q, i) => ({id:`day-${dateKey}-${i + 1}`, dive_date:dateKey, position:i + 1, category:String(q.category || 'Science'), prompt:String(q.prompt),
+          answers:q.answers.map(a => ({answer:String(a.answer), rarity_tier:Math.max(1, Math.min(10, a.tier | 0)), tag:a.tag === 'R' ? 'Rare Earth' : a.tag === 'C' ? 'Too Clever' : null,
+            aliases:Array.isArray(a.aliases) ? a.aliases.map(String) : [], note:String(a.note || '')}))}));
+      if (out && j.theme) dayTheme[dateKey] = String(j.theme).slice(0, 40);
+    }
+  } catch(e){}
+  return dayCache[dateKey] = out;
+}
 const DataSource = {
   // Swap this body for Supabase:
   //   const {data:qs} = await supabase.from('daily_dives').select('*').eq('dive_date', dateKey).order('position');
   //   const {data:as} = await supabase.from('dive_answers').select('*').in('dive_id', qs.map(q => q.id));
+  // 1) A day file written by the nightly question task: days/YYYY-MM-DD.json (see GENERATING.md)
+  // 2) Otherwise a built-in mix: one question per subject, a different combination every day
   async getDive(dateKey){
+    const day = await loadDayFile(dateKey);
+    if (day) return day;
     let qs = daily_dives.filter(q => q.dive_date === dateKey);
-    if (qs.length !== QCOUNT){
-      const slots = [...new Set(daily_dives.map(q => q.slot))];
-      const slot = slots[dayNum(dateKey) % slots.length];
-      qs = daily_dives.filter(q => q.slot === slot);
+    if (qs.length !== DIGQ){
+      if (dayNum(dateKey) < dayNum(REMIX_FROM)){
+        const slots = [...new Set(daily_dives.map(q => q.slot))];
+        const slot = slots[dayNum(dateKey) % slots.length];
+        qs = daily_dives.filter(q => q.slot === slot);
+      } else {
+        const cats = [...new Set(daily_dives.map(q => q.category))];
+        qs = cats.map((c, ci) => { const pool = daily_dives.filter(q => q.category === c); return {...pool[(dayNum(dateKey) * (ci % 2 ? 3 : 1) + ci * 2) % pool.length], position:ci + 1}; });
+      }
     }
     qs = qs.slice().sort((a, b) => a.position - b.position);
     return qs.map(q => ({...q, answers:dive_answers.filter(a => a.dive_id === q.id)}));
   },
   // Every Rare Earth answer = one collectible specimen
   specimens(){
-    const byId = Object.fromEntries(daily_dives.map(q => [q.id, q]));
+    const byId = Object.fromEntries(daily_dives.concat(pack_dives).map(q => [q.id, q]));
     return dive_answers.filter(a => a.tag === 'Rare Earth').map(a => ({name:a.answer, note:a.note, cat:byId[a.dive_id].category}));
   }
 };
@@ -1107,9 +380,9 @@ const store = {
 };
 const DIVE_KEY = `labrare:dive:${today}`, STREAK_KEY = 'labrare:streak', SPEC_KEY = 'labrare:specimens';
 const ZONES = [
-  {max:0, name:'Surface', c:'var(--z0)', hex:'#9a9087', e:'⬜'}, {max:200, name:'Topsoil', c:'var(--z1)', hex:'#8a5a2b', e:'🟫'},
+  {max:0, name:'Surface', c:'var(--z0)', hex:'#9a9087', e:'⬜', t:'#1a120d'}, {max:200, name:'Topsoil', c:'var(--z1)', hex:'#8a5a2b', e:'🟫'},
   {max:400, name:'Bedrock', c:'var(--z2)', hex:'#8d8681', e:'⬛'}, {max:600, name:'Deep Crust', c:'var(--z3)', hex:'#b0421f', e:'🟥'},
-  {max:800, name:'Mantle', c:'var(--z4)', hex:'#e0561a', e:'🟧'}, {max:900, name:'Outer Core', c:'var(--z5)', hex:'#f39a1f', e:'🟨', t:'#1a120d'},
+  {max:800, name:'Mantle', c:'var(--z4)', hex:'#e0561a', e:'🟧', t:'#1a120d'}, {max:900, name:'Outer Core', c:'var(--z5)', hex:'#f39a1f', e:'🟨', t:'#1a120d'},
   {max:1000, name:'Inner Core', c:'var(--z6)', hex:'#ffc928', e:'💎', t:'#1a120d'}];
 const zoneOf = m => ZONES.find(z => m <= z.max);
 const RANKS = [[6500,'Core Legend'],[5500,'Mantle Specialist'],[4000,'Crust Driller'],[2000,'Bedrock Researcher'],[0,'Surface Surveyor']];
@@ -1139,14 +412,14 @@ const shade = (h, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.
 function genWorld(TW){
   const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
   const g = cv.getContext('2d'), img = g.createImageData(TW, TH), px = new Uint32Array(img.data.buffer);
-  const P = LAYERS.map(L => L.p.map(u32)), SKY = ['#6fbfe3','#82c9e8','#96d3ed','#aadcf1','#bde5f5'].map(u32);
+  const P = LAYERS.map(L => L.p.map(u32)), SKY = ['#5fb4df','#75c2e7','#8fcfee','#a9dcf3','#c4e8f7'].map(u32);
   const G = ['#6cbd4c','#4f9a3a','#3d7a2c'].map(u32), BAY = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   for (let y = 0; y < TH; y++){
     const rowR = h2(7, y);
     for (let x = 0; x < TW; x++){
       let c; const r = h2(x, y);
       if (y < SURF){
-        c = SKY[Math.min(4, (y / (SURF / 5)) | 0)];
+        const f = y / SURF * 4, fi = f | 0; c = SKY[Math.min(4, fi + (BAY[(y & 3) * 4 + (x & 3)] / 16 < f - fi ? 1 : 0))];
         if (y === SURF - 1 && h2(x, 3) < .4 || y === SURF - 2 && h2(x, 3) < .12) c = G[h2(x, 5) < .5 ? 0 : 1];
       } else if (y < SURF + 3 && !(y === SURF + 2 && (x + y) & 1)){
         c = G[y - SURF];
@@ -1166,9 +439,31 @@ function genWorld(TW){
   const dot = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
   const stamp = (pat, x0, y0, cols) => pat.forEach((row, y) => [...row].forEach((ch, x) => { if (cols[ch]) dot(x0 + x, y0 + y, cols[ch]); }));
   const bandRows = i => [SURF + (i ? LAYERS[i - 1].to : 0) / MPR + 6, SURF + LAYERS[i].to / MPR - 8];
-  // clouds
-  const CLOUD = ['...wwww.....','..wwwwwww.ww','wwwwwwwwwwww','.ssssssssss.'];
-  for (let i = 0; i < Math.ceil(TW / 80); i++) stamp(CLOUD, I(0, TW - 12), I(4, 24), {w:'#ffffff', s:'#dff1f9'});
+  cv.magma = []; cv.gems = []; cv.caves = [];
+  // wavy bedding lines give the strata depth and flow
+  LAYERS.forEach((L, li) => {
+    const [a, b0] = bandRows(li), b = Math.min(b0, TH - 4), n = Math.max(2, (b - a) / 11 | 0);
+    for (let k = 0; k < n; k++){
+      const base = a + (b - a) * (k + rnd() * .6) / n, amp = R(.8, 3.2), fr = R(.015, .05), ph = R(0, 6.3), dark = shade(L.p[1], .92), lite = shade(L.p[2], 1.05);
+      for (let x = 0; x < TW; x++){ const y = Math.round(base + amp * Math.sin(x * fr + ph) + Math.sin(x * fr * 3.1 + ph) * .6); if (h2(x, y + 7) < .86) dot(x, y, dark); if (h2(x, y + 9) < .35) dot(x, y + 1, lite); }
+    }
+  });
+  // quartz veins in bedrock and crust
+  for (let i = 0; i < TW / 26; i++){
+    const li = rnd() < .55 ? 1 : 2, [a, b] = bandRows(li); let x = I(0, TW), y = I(a, b); const n = I(10, 34), dx = rnd() < .5 ? 1 : -1;
+    for (let k = 0; k < n; k++){ dot(x, y, k % 5 ? '#d9d2c8' : '#f4efe6'); x += rnd() < .7 ? dx : 0; y += rnd() < .55 ? 1 : 0; }
+  }
+  // small caves with stalactites and puddles
+  for (let i = 0; i < Math.max(3, TW / 140); i++){
+    const li = rnd() < .6 ? 1 : 2, [a, b] = bandRows(li), cx = I(20, TW - 20), cy = I(a + 8, b - 8), rx = I(9, 17), ry = I(4, 7), p = LAYERS[li].p;
+    for (let yy = -ry - 1; yy <= ry + 1; yy++) for (let xx = -rx - 1; xx <= rx + 1; xx++){
+      const e = xx * xx / (rx * rx) + yy * yy / (ry * ry);
+      if (e <= 1) dot(cx + xx, cy + yy, yy > ry * .45 ? '#1b130e' : '#140e0a'); else if (e <= 1.3) dot(cx + xx, cy + yy, shade(p[1], .75));
+    }
+    for (let xx = -rx + 2; xx < rx - 1; xx++) if (h2(xx, cy) < .35){ const n = 1 + (h2(cy, xx) * 3 | 0), top = cy - Math.round(ry * Math.sqrt(Math.max(0, 1 - xx * xx / (rx * rx)))); for (let k = 0; k < n; k++) dot(cx + xx, top + 1 + k, k === n - 1 ? shade(p[2], 1.1) : p[2]); }
+    for (let xx = -rx + 3; xx < rx - 2; xx++) dot(cx + xx, cy + ry - 1, h2(xx, 5) < .2 ? '#8fd0ea' : '#2f5f7c');
+    cv.caves.push({x:cx, y:cy, rx, ry});
+  }
   // roots and worms in topsoil
   for (let i = 0; i < TW / 9; i++){ let x = I(0, TW), y = SURF + 3; const n = I(4, 14); for (let k = 0; k < n; k++){ dot(x, y, '#4a2c14'); y++; x += rnd() < .3 ? -1 : rnd() > .7 ? 1 : 0; } }
   for (let i = 0; i < TW / 70; i++) stamp(['pp..p','..pp.'], I(0, TW - 5), I(SURF + 14, SURF + 100), {p:'#e88a9a'});
@@ -1190,15 +485,15 @@ function genWorld(TW){
   const GEM = ['..h..','.hcs.','hccss','hccss','hccss','.ccs.','..s..'];
   for (let i = 0; i < Math.max(6, TW / 50); i++){
     const li = rnd() < .5 ? 1 : 2, [a, b] = bandRows(li), v = rnd() < .5;
-    stamp(GEM, I(2, TW - 7), I(a, b), v ? {h:'#e0f8ff', c:'#5cc8e0', s:'#2f8fd0'} : {h:'#efe0ff', c:'#9b6bd6', s:'#6a42c2'});
+    const gx = I(2, TW - 7), gy = I(a, b); stamp(GEM, gx, gy, v ? {h:'#e0f8ff', c:'#5cc8e0', s:'#2f8fd0'} : {h:'#efe0ff', c:'#9b6bd6', s:'#6a42c2'}); cv.gems.push({x:gx + 2, y:gy + 2, c:v ? '#bff3ff' : '#e6d4ff', s:rnd()});
   }
   // magma pockets in mantle and outer core
   for (let i = 0; i < TW / 14; i++){
-    const li = rnd() < .65 ? 3 : 4, [a, b] = bandRows(li), cx = I(4, TW - 4), cy = I(a, b), r = I(2, 5);
+    const li = rnd() < .65 ? 3 : 4, [a, b] = bandRows(li), cx = I(4, TW - 4), cy = I(a, b), r = I(2, 5); cv.magma.push({x:cx, y:cy, r, s:rnd()});
     for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++){ const dd = xx * xx + yy * yy; if (dd <= r * r) dot(cx + xx, cy + yy, dd >= (r - 1) * (r - 1) ? '#ff7a1f' : dd <= 1 ? '#fff4c2' : '#ffd23f'); }
   }
   // diamonds near the core
-  for (let i = 0; i < Math.max(3, TW / 90); i++){ const [a, b] = bandRows(4); stamp(GEM, I(2, TW - 7), I(a, b), {h:'#ffffff', c:'#e8fbff', s:'#9fdcec'}); }
+  for (let i = 0; i < Math.max(3, TW / 90); i++){ const [a, b] = bandRows(4), gx = I(2, TW - 7), gy = I(a, b); stamp(GEM, gx, gy, {h:'#ffffff', c:'#e8fbff', s:'#9fdcec'}); cv.gems.push({x:gx + 2, y:gy + 2, c:'#ffffff', s:rnd()}); }
   return cv;
 }
 
@@ -1262,11 +557,13 @@ function drawShaftScene(g, w, h, camY, cx, drillRow, ox, oy, t, drilling){
 }
 function drawDig(t){
   if (!world) return;
+  if (run && run.twist){ drawFossil(t); return; }
   const w = dig.width, h = dig.height, cx = w >> 1, drillRow = rowOf(view.depth);
   const camY = Math.max(0, Math.min(TH - h, drillRow - Math.round(h * .66)));
   const ox = view.shake ? (Math.random() * 3 | 0) - 1 : 0, oy = view.shake ? (Math.random() * 3 | 0) - 1 : 0;
   dctx.fillStyle = '#120b07'; dctx.fillRect(0, 0, w, h);
   dctx.drawImage(world, (world.width - w) >> 1, camY, w, h, ox, oy, w, h);
+  if (!REDUCED){ drawSkyLife(dctx, camY - oy, w, t, ox); worldFx(dctx, (world.width - w) >> 1, ox, camY - oy, w, h, t); } else drawSkyLife(dctx, camY - oy, w, 0, ox);
   // depth ruler every 500 m
   dctx.fillStyle = 'rgba(0,0,0,.45)';
   for (let m = 500; m <= 7000; m += 500){ const yy = rowOf(m) - camY + oy; if (yy >= 0 && yy < h) dctx.fillRect(w - (m % 1000 ? 3 : 6), yy, m % 1000 ? 3 : 6, 1); }
@@ -1276,14 +573,90 @@ function drawDig(t){
   const nm = view.depth < 1 ? 'Surface' : LAYERS[layerAt(view.depth)].name + ' · ' + fmt(Math.round(view.depth / 10) * 10) + 'm';
   if ($('chip').textContent !== nm) $('chip').textContent = nm;
 }
-function drawBg(){
-  if (!world) return;
-  const w = bg.width, h = bg.height, camY = Math.max(0, Math.min(TH - h, rowOf(view.depth) - Math.round(h * .42)));
-  if (camY === view.lastBgCam) return; view.lastBgCam = camY;
-  for (let x0 = 0; x0 < w; x0 += world.width){ const cw = Math.min(world.width, w - x0); bctx.drawImage(world, 0, camY, cw, Math.min(h, TH), x0, 0, cw, Math.min(h, TH)); }
-  bctx.fillStyle = 'rgba(18,11,7,.32)'; bctx.fillRect(0, 0, w, h);
+/* ================= LIVING BACKGROUND =================
+   The world texture is static; everything that moves is drawn on top each frame (30 fps, off with reduced motion). */
+const CLOUDS = [[0, 6, .006, 1], [140, 15, .004, 0], [300, 9, .005, 1], [470, 21, .003, 0], [620, 4, .0045, 1], [800, 13, .0035, 0]];
+const CLOUD_BIG = ['....wwww......','..wwwwwwww.ww.','.wwwwwwwwwwwww','wwwwwwwwwwwwww','.ssssssssssss.'], CLOUD_SM = ['..www...','.wwwwww.','wwwwwwww','.ssssss.'];
+const GLOW = (() => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ const d = Math.hypot(x - 7.5, y - 7.5) / 8; if (d < 1){ g.fillStyle = d < .3 ? 'rgba(255,214,90,.9)' : d < .55 ? 'rgba(255,140,40,.55)' : d < .8 ? 'rgba(255,100,30,.28)' : 'rgba(255,80,20,.12)'; g.fillRect(x, y, 1, 1); } }
+  return c; })();
+function drawSkyLife(g, camY, w, t, ox = 0){
+  if (camY > SURF + 4) return;
+  const Y = r => r - camY;
+  // sun with turning rays
+  const sx = Math.round(w * .82) + ox, sy = Y(11), ray = (t / 600 | 0) & 1;
+  g.fillStyle = 'rgba(255,240,170,.35)'; g.fillRect(sx - 8, sy - 8, 17, 17);
+  g.fillStyle = '#fff3b0'; g.fillRect(sx - 4, sy - 3, 9, 7); g.fillRect(sx - 3, sy - 4, 7, 9);
+  g.fillStyle = '#ffe27a'; for (let k = 0; k < 8; k++){ const a = k * Math.PI / 4 + (ray ? Math.PI / 8 : 0), r1 = 7, r2 = 9; g.fillRect(Math.round(sx + Math.cos(a) * r1), Math.round(sy + Math.sin(a) * r1), 1, 1); g.fillRect(Math.round(sx + Math.cos(a) * r2), Math.round(sy + Math.sin(a) * r2), 1, 1); }
+  // drifting clouds
+  CLOUDS.forEach(([bx, by, sp, big]) => {
+    const pat = big ? CLOUD_BIG : CLOUD_SM, cw = pat[0].length, span = w + cw * 2, x = Math.round(((bx + t * sp) % span + span) % span) - cw + ox, y = Y(by);
+    pat.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.'){ g.fillStyle = ch === 'w' ? '#ffffff' : '#d8eef8'; g.fillRect(x + xx, y + yy, 1, 1); } }));
+  });
+  // two birds flapping across
+  for (let k = 0; k < 2; k++){
+    const span = w + 40, x = Math.round(((t * (.018 + k * .006) + k * 170) % span + span) % span) - 20 + ox, y = Y(20 + k * 7) + Math.round(Math.sin(t / 900 + k) * 2), up = ((t / 220 | 0) + k) & 1;
+    g.fillStyle = '#2b3a4a'; g.fillRect(x, y, 1, 1); g.fillRect(x - 1, y - up, 1, 1); g.fillRect(x + 1, y - up, 1, 1); g.fillRect(x - 2, y - 1 + up, 1, 1); g.fillRect(x + 2, y - 1 + up, 1, 1);
+  }
+  // swaying grass tufts
+  for (let x = 0; x < w; x += 3){ const hgt = 1 + (h2(x, 77) * 3 | 0), sway = Math.round(Math.sin(t / 700 + x * .25) * .9); g.fillStyle = h2(x, 78) < .5 ? '#6cbd4c' : '#4f9a3a'; for (let k = 1; k <= hgt; k++) g.fillRect(x + (k === hgt ? sway : 0) + ox, Y(SURF) - k, 1, 1); }
 }
-const drawAll = t => { drawDig(t); drawBg(); };
+const bgFx = {parts:[], drips:[], last:0, cam:null};
+function worldFx(g, srcX, dstX, camY, w, h, t){
+  // magma pockets breathe; crystals twinkle; the core glitters
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const m of world.magma){ const x = m.x - srcX + dstX, y = m.y - camY; if (x < -20 || x > w + 20 || y < -20 || y > h + 20) continue;
+    g.globalAlpha = .35 + .3 * Math.sin(t / 700 + m.s * 20); const s = m.r * 5; g.drawImage(GLOW, x - s / 2, y - s / 2, s, s); }
+  g.restore();
+  for (const gm of world.gems){ const x = gm.x - srcX + dstX, y = gm.y - camY; if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue;
+    const ph = (t / 1000 + gm.s * 9) % 4; if (ph < .45){ const k = ph < .15 || ph > .3 ? 1 : 2; g.fillStyle = '#ffffff'; g.fillRect(x, y, 1, 1); g.fillStyle = gm.c; g.fillRect(x - k, y, 1, 1); g.fillRect(x + k, y, 1, 1); g.fillRect(x, y - k, 1, 1); g.fillRect(x, y + k, 1, 1); } }
+  const core = rowOf(6300) - camY; if (core < h){ for (let k = 0; k < 6; k++){ const x = Math.random() * w | 0, y = Math.max(core, 0) + (Math.random() * (h - Math.max(core, 0)) | 0); g.fillStyle = 'rgba(255,251,230,.9)'; g.fillRect(x, y, 1, 1); } }
+}
+function drawBg(t = performance.now(), force){
+  if (!world) return;
+  const w = bg.width, h = bg.height, camY = Math.max(0, Math.min(TH - h, rowOf(view.depth) - Math.round(h * .42))), TW = world.width;
+  if (REDUCED && !force && camY === view.lastBgCam) return;
+  view.lastBgCam = camY;
+  const blit = (sy, dy, hh, off) => { for (let x0 = (off % TW) - TW; x0 < w; x0 += TW) bctx.drawImage(world, 0, sy, TW, hh, x0, dy, TW, hh); };
+  // base rock, with heat shimmer below the crust
+  const hz = rowOf(3500) - camY, deep = Math.max(0, Math.min(h, hz));
+  bctx.fillStyle = '#120b07'; bctx.fillRect(0, 0, w, h);
+  if (deep > 0) blit(camY, 0, deep, 0);
+  if (!REDUCED) for (let y = deep; y < h; y += 2){ const k = Math.min(1, (y - hz) / 220) * 1.6 + .4; blit(camY + y, y, 2, Math.round(Math.sin((camY + y) * .17 + t / 260) * k)); }
+  else if (deep < h) blit(camY + deep, deep, h - deep, 0);
+  drawSkyLife(bctx, camY, w, REDUCED ? 0 : t);
+  if (!REDUCED){
+    for (let x0 = 0; x0 < w; x0 += TW) worldFx(bctx, 0, x0, camY, w, h, t);
+    // water drips in caves
+    if (Math.random() < .05 && world.caves.length){ const c = world.caves[Math.random() * world.caves.length | 0], x = c.x + (Math.random() * c.rx * 1.2 - c.rx * .6 | 0); bgFx.drips.push({x, y:c.y - c.ry * .7, floor:c.y + c.ry - 2, v:0, splash:0}); }
+    bgFx.drips = bgFx.drips.filter(d => { if (d.splash){ d.splash--; } else { d.v += .08; d.y += d.v; if (d.y >= d.floor){ d.y = d.floor; d.splash = 6; } }
+      for (let x0 = 0; x0 < w; x0 += TW){ const x = d.x + x0, y = Math.round(d.y - camY); bctx.fillStyle = '#9fdcf2'; if (d.splash){ bctx.fillRect(x - 1 - (6 - d.splash > 3 ? 1 : 0), y - 1, 1, 1); bctx.fillRect(x + 1 + (6 - d.splash > 3 ? 1 : 0), y - 1, 1, 1); } else bctx.fillRect(x, y, 1, 2); }
+      return d.splash !== 1; });
+    // floating dust near the surface, embers rising in the deep
+    const want = Math.round(w * h / 1700);
+    if (bgFx.cam !== null && bgFx.cam !== camY){ const d = (bgFx.cam - camY) * .6; bgFx.parts.forEach(p => { p.y += d; }); }
+    bgFx.cam = camY;
+    while (bgFx.parts.length < want) bgFx.parts.push({x:Math.random() * w, y:Math.random() * h, vx:(Math.random() - .5) * .08, vy:-(.03 + Math.random() * .12), ph:Math.random() * 6.3, s:Math.random() < .2 ? 2 : 1});
+    bgFx.parts.length = Math.min(bgFx.parts.length, want);
+    for (const p of bgFx.parts){
+      const row = camY + p.y, m = (row - SURF) * MPR, li = m < 0 ? -1 : layerAt(m), hot = li >= 3;
+      p.x += p.vx + Math.sin(t / 1300 + p.ph) * .05; p.y += p.vy * (hot ? 2.4 : 1);
+      if (p.y < -2 || p.y > h + 2 || p.x < -2 || p.x > w + 2){ p.y = p.y < -2 ? h + 1 : p.y > h + 2 ? -1 : p.y; p.x = (p.x + w) % w; }
+      if (li < 0) continue;
+      const a = (hot ? .55 : .35) + Math.sin(t / 380 + p.ph * 5) * .25;
+      bctx.fillStyle = li === 0 ? `rgba(245,228,196,${a})` : li === 1 ? `rgba(226,232,240,${a})` : li === 2 ? `rgba(255,196,150,${a})` : li === 3 ? `rgba(255,170,70,${a})` : `rgba(255,236,150,${a})`;
+      bctx.fillRect(p.x | 0, p.y | 0, p.s, p.s);
+    }
+  }
+  // gentle depth tint + vignette keep the cards readable
+  bctx.fillStyle = 'rgba(18,11,7,.16)'; bctx.fillRect(0, 0, w, h);
+  if (!bgFx.vig || bgFx.vig.width !== w || bgFx.vig.height !== h){
+    const v = document.createElement('canvas'); v.width = w; v.height = h; const vg = v.getContext('2d'), gr = vg.createRadialGradient(w / 2, h * .45, Math.min(w, h) * .25, w / 2, h * .5, Math.max(w, h) * .75);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,6,4,.55)'); vg.fillStyle = gr; vg.fillRect(0, 0, w, h); bgFx.vig = v;
+  }
+  bctx.drawImage(bgFx.vig, 0, 0);
+}
+const drawAll = t => { drawDig(t); drawBg(t, true); };
 function spawnDebris(n, stall){
   const cx = dig.width >> 1, row = rowOf(view.depth), li = Math.max(0, layerAt(Math.max(1, view.depth))), p = LAYERS[li].p;
   for (let i = 0; i < n; i++) view.parts.push({x:cx + (Math.random() * 12 - 6), y:row - 1, vx:Math.random() * 2.4 - 1.2, vy:-(Math.random() * 1.8 + .5),
@@ -1307,7 +680,7 @@ function loop(t){
     const k = Math.min(1, (t - A.t0) / A.dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
     if (!A.stall) view.depth = A.from + (A.to - A.from) * e;
     view.frame++; view.shake = view.frame & 1;
-    if (A.stall){ if (view.frame % 4 === 0) spawnDebris(1, true); } else spawnDebris(3);
+    if (A.stall){ if (view.frame % 4 === 0) spawnDebris(1, true); } else { spawnDebris(3); if (view.frame % 5 === 0) sfx.drill(); }
     if (k >= 1){ view.anim = null; view.shake = 0; if (!A.stall) view.depth = A.to; if (A.gem) gemBurst(); }
     busy = true;
   }
@@ -1315,10 +688,409 @@ function loop(t){
     view.parts = view.parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vy += p.g; return --p.life > 0; }); busy = true;
   }
   if (view.flash > 0){ view.flash = Math.max(0, view.flash - .06); busy = true; }
-  if (busy || t - lastIdle > 150){ if (!busy) lastIdle = t; drawAll(t); }
+  if (run && run.twist){ const tg = fossilTarget(); if (view.fossil < tg){ if (view.frame++ % 3 === 0) sfx.chip(); view.fossil = Math.min(tg, view.fossil + Math.max(1, Math.ceil((tg - view.fossil) / 24))); busy = true; } else if (view.fossil > tg) view.fossil = tg; if (view.fossilFlash > 0){ view.fossilFlash = Math.max(0, view.fossilFlash - .03); busy = true; } }
+  if (busy || t - lastIdle > 66){ if (!busy) lastIdle = t; drawDig(t); }
+  if (!document.hidden && t - bgFx.last > 33){ bgFx.last = t; drawBg(t); }
   requestAnimationFrame(loop);
 }
 const hctx = $('hero').getContext('2d'); hctx.drawImage(SPR.idle, 0, 0);
+
+/* ================= NAMED TIERS + PIXEL ICONS ================= */
+const TIERN = [
+  {name:'Pebble',     range:'100–300m', c:'#9a9087'},
+  {name:'Fossil',     range:'400–600m', c:'#c8a26a'},
+  {name:'Crystal',    range:'700–900m', c:'#8b6be0'},
+  {name:'Rare Earth', range:'1,000m',   c:'#ffc928'}];
+const ansTier = a => (a.m + (a.h && a.a ? 100 : 0)) / 100;
+const tierOf = t => t >= 10 ? TIERN[3] : t >= 7 ? TIERN[2] : t >= 4 ? TIERN[1] : t >= 1 ? TIERN[0] : null;
+const ICON = {
+  'Pebble':{p:{k:'#3b3430', l:'#ddd6cf', g:'#a39a91', d:'#756c64'}, m:['............','............','....kkkk....','..kkllggkk..','.klllgggggk.','.klggggggdk.','kgggggggggdk','kggggggggddk','.kgggggdddk.','..kkddddkk..','....kkkk....','............']},
+  'Fossil':{p:{k:'#4a3520', b:'#e9d9b3', s:'#a8865a'}, m:['....kkkk....','..kkbbbbkk..','.kbbsssbbbk.','.kbsbbbsbbk.','kbsbsssbsbbk','kbsbsbbsbsbk','kbsbsbsbbsbk','kbsbbsbbsbbk','.kbsbbbsbbk.','.kbbsssbbbk.','..kkbbbbkk..','....kkkk....']},
+  'Crystal':{p:{k:'#2a1a40', h:'#efe0ff', c:'#9b6bd6', d:'#6a42c2', r:'#7a746f'}, m:['.....k......','....khk.....','...khcck....','..khccdck...','..khccdck.k.','.khcccddkhk.','.khccdddkck.','khcccdddkcdk','khccddddkcdk','kkkkkkkkkkkk','.krrrrrrrrk.','..kkkkkkkk..']},
+  'Rare Earth':{p:{k:'#5e381c', w:'#fffbe6', y:'#ffc928', o:'#e08a12'}, m:['.....kk.....','....kwyk....','...kwyyyk...','..kwyyyyok..','.kwyyyyyook.','kwyyyyyyoook','kyyyyyyooook','.kyyyyyoook.','..kyyyyook..','...kyyook...','....kyok....','.....kk.....']}};
+const iconSvg = (name, px) => { const I = ICON[name]; if (!I) return '';
+  return `<svg class="ico" width="${px}" height="${px}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${I.m.map((row, y) => [...row].map((ch, x) => I.p[ch] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${I.p[ch]}"/>` : '').join('')).join('')}</svg>`; };
+const drawIcon = (g, name, x0, y0) => { const I = ICON[name]; if (!I) return; I.m.forEach((row, y) => [...row].forEach((ch, x) => { if (I.p[ch]){ g.fillStyle = I.p[ch]; g.fillRect(x0 + x, y0 + y, 1, 1); } })); };
+const tierBadge = (t, px = 18) => { const T = tierOf(t); return T ? `<span class="tierb" style="--tc:${T.c}">${iconSvg(T.name, px)}${T.name}</span>` : ''; };
+
+/* ================= SOUND (synthesised in the browser — no audio files) =================
+   Sound effects are ON by default; music is OFF by default. Flip MUSIC_DEFAULT to true to start music on. */
+const MUSIC_DEFAULT = false;
+const SND = {on:store.get('labrare:sound') !== false, music:(store.get('labrare:music') ?? MUSIC_DEFAULT) === true, ctx:null, master:null, noise:null};
+function actx(){
+  if (!SND.ctx){
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = .9; SND.master.connect(SND.ctx.destination);
+    const len = SND.ctx.sampleRate * .5, buf = SND.ctx.createBuffer(1, len, SND.ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    SND.noise = buf;
+  }
+  if (SND.ctx.state === 'suspended') SND.ctx.resume().catch(() => {});
+  return SND.ctx;
+}
+// Browsers only allow audio after a tap: unlock on the first one (and start music if it's on)
+addEventListener('pointerdown', () => { if (!SND.on && !SND.music) return; const c = actx(); if (!c) return; try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch(e){} if (SND.music) music.start(); }, {passive:true});
+function tone(f, d, type = 'square', vol = .045, when = 0, slide = 0){
+  if (!SND.on) return;
+  try {
+    const c = actx(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + when;
+    o.type = type; o.frequency.setValueAtTime(f, t0); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f * slide), t0 + d);
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + d + .02);
+  } catch(e){}
+}
+function noise(d, vol = .05, freq = 400, when = 0){
+  if (!SND.on) return;
+  try {
+    const c = actx(); if (!c) return;
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t0 = c.currentTime + when;
+    s.buffer = SND.noise; f.type = 'lowpass'; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+    s.connect(f); f.connect(g); g.connect(SND.master); s.start(t0, Math.random() * .3); s.stop(t0 + d + .02);
+  } catch(e){}
+}
+const sfx = {
+  click:() => tone(740, .03, 'square', .018),
+  tick:() => tone(1046, .045, 'square', .03),
+  fuse:k => tone(500 + k * 60, .04, 'square', .028),
+  lock:() => { tone(523, .06); tone(784, .07, 'square', .035, .05); },
+  tier:t => { const n = t >= 10 ? 6 : t >= 7 ? 4 : t >= 4 ? 3 : 2; for (let i = 0; i < n; i++) tone(392 * Math.pow(1.19, i + (t >= 7 ? 3 : 0)), .11, 'square', .04, .12 + i * .065); },
+  gem:() => { [0, 1, 2, 3, 4, 5, 6].forEach(i => tone(784 * Math.pow(1.122, i), .18, 'triangle', .05, .55 + i * .06)); tone(2093, .5, 'triangle', .03, 1.0); },
+  drill:() => { noise(.07, .045, 260 + Math.random() * 160); tone(70 + Math.random() * 20, .05, 'sawtooth', .02); },
+  chip:() => { noise(.03, .03, 1800); tone(1200 + Math.random() * 600, .03, 'square', .012); },
+  stall:() => { tone(220, .25, 'sawtooth', .035, 0, .4); noise(.25, .03, 300, .05); },
+  bad:() => tone(140, .22, 'sawtooth', .035),
+  pop:() => { noise(.7, .12, 900); tone(110, .5, 'sawtooth', .08, 0, .3); tone(55, .7, 'square', .07, .04); },
+  pass:() => { tone(660, .06); tone(880, .08, 'square', .04, .06); },
+  spec:() => [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .14, 'triangle', .04, 1.4 + i * .08)),
+  fanfare:() => [[523, 0], [659, .12], [784, .24], [1046, .36], [784, .54], [1046, .66]].forEach(([f, w]) => tone(f, .16, 'square', .04, w)),
+  type:() => tone(1500 + Math.random() * 300, .012, 'square', .008)
+};
+// Tiny chiptune loop: lead + bass, scheduled ahead with the Web Audio clock
+const music = {
+  timer:0, next:0, step:0,
+  lead:[72,0,76,79,77,76,74,0,72,0,74,76,79,0,77,76,74,0,72,74,76,79,81,0,79,77,76,74,72,0,0,0, 69,0,72,76,74,72,71,0,69,0,71,72,76,0,74,72,71,0,69,71,72,74,76,0,74,72,71,67,72,0,0,0],
+  bass:[48,55,48,55,45,52,45,52,41,48,41,48,43,50,43,50],
+  start(){
+    if (this.timer || !SND.music) return; const c = actx(); if (!c) return;
+    this.next = c.currentTime + .05;
+    this.timer = setInterval(() => {
+      const c2 = SND.ctx; if (!c2 || document.hidden) return;
+      while (this.next < c2.currentTime + .3){
+        const s = this.step, e = .27, n = this.lead[s % this.lead.length], mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+        const play = (f, d, type, vol) => { const o = c2.createOscillator(), g = c2.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, this.next); g.gain.exponentialRampToValueAtTime(.0001, this.next + d); o.connect(g); g.connect(SND.master); o.start(this.next); o.stop(this.next + d + .02); };
+        if (n) play(mtof(n), e * .85, 'square', .016);
+        if (s % 2 === 0) play(mtof(this.bass[(s >> 1) % this.bass.length]), e * 1.6, 'triangle', .05);
+        if (s % 4 === 2) { const src = c2.createBufferSource(), gg = c2.createGain(), ff = c2.createBiquadFilter(); src.buffer = SND.noise; ff.type = 'highpass'; ff.frequency.value = 6000; gg.gain.setValueAtTime(.012, this.next); gg.gain.exponentialRampToValueAtTime(.0001, this.next + .05); src.connect(ff); ff.connect(gg); gg.connect(SND.master); src.start(this.next); src.stop(this.next + .06); }
+        this.next += e; this.step++;
+      }
+    }, 90);
+  },
+  stop(){ clearInterval(this.timer); this.timer = 0; }
+};
+const SPK = on => `<svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="2" height="3" fill="#fff"/><rect x="3" y="3" width="1" height="5" fill="#fff"/><rect x="4" y="2" width="1" height="7" fill="#fff"/><rect x="5" y="1" width="1" height="9" fill="#fff"/>${on ? '<rect x="7" y="4" width="1" height="3" fill="#ffc928"/><rect x="9" y="2" width="1" height="7" fill="#ffc928"/><rect x="8" y="3" width="1" height="1" fill="#ffc928"/><rect x="8" y="7" width="1" height="1" fill="#ffc928"/>' : '<rect x="7" y="3" width="1" height="1" fill="#ff5a1f"/><rect x="8" y="4" width="1" height="1" fill="#ff5a1f"/><rect x="9" y="5" width="1" height="1" fill="#ff5a1f"/><rect x="8" y="6" width="1" height="1" fill="#ff5a1f"/><rect x="7" y="7" width="1" height="1" fill="#ff5a1f"/><rect x="9" y="3" width="1" height="1" fill="#ff5a1f"/><rect x="9" y="7" width="1" height="1" fill="#ff5a1f"/><rect x="7" y="5" width="1" height="1" fill="#ff5a1f"/>'}</svg>`;
+const NOTE = on => `<svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="1" height="7" fill="${on ? '#ffc928' : '#fff'}"/><rect x="5" y="1" width="3" height="1" fill="${on ? '#ffc928' : '#fff'}"/><rect x="7" y="2" width="1" height="5" fill="${on ? '#ffc928' : '#fff'}"/><rect x="2" y="7" width="3" height="2" fill="${on ? '#ffc928' : '#fff'}"/><rect x="5" y="6" width="3" height="2" fill="${on ? '#ffc928' : '#fff'}"/>${on ? '' : '<rect x="1" y="1" width="1" height="1" fill="#ff5a1f"/><rect x="2" y="2" width="1" height="1" fill="#ff5a1f"/><rect x="3" y="3" width="1" height="1" fill="#ff5a1f"/><rect x="5" y="5" width="1" height="1" fill="#ff5a1f"/><rect x="8" y="8" width="1" height="1" fill="#ff5a1f"/><rect x="9" y="9" width="1" height="1" fill="#ff5a1f"/><rect x="6" y="6" width="1" height="1" fill="#ff5a1f"/>'}</svg>`;
+function paintSnd(){
+  const b = $('sndBtn'), m = $('musBtn'); if (!b) return;
+  b.setAttribute('aria-pressed', SND.on); b.setAttribute('aria-label', SND.on ? 'Sound effects on — tap to mute' : 'Sound effects off — tap to turn on'); b.innerHTML = SPK(SND.on);
+  if (m){ m.setAttribute('aria-pressed', SND.music); m.setAttribute('aria-label', SND.music ? 'Music on — tap to stop' : 'Music off — tap to play'); m.innerHTML = NOTE(SND.music); }
+}
+
+/* ================= HOW TO PLAY ================= */
+function showHelp(back){
+  stopTimer();
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:#2f8fd0">How to play</span>
+    <h2>Dig deep with rare answers</h2>
+    <p>Each prompt has many right answers. Obvious ones barely move your drill; rare ones send it deep. Seven prompts a day, the same for everyone — 25 seconds each.</p>
+    <ul class="tiers">${TIERN.map(T => `<li style="--tc:${T.c}">${iconSvg(T.name, 36)}<div><b>${T.name}</b><span>${T.range}${T.name === 'Rare Earth' ? ' · the single deepest answer, and a specimen for your case' : T.name === 'Pebble' ? ' · the answers most people think of' : T.name === 'Fossil' ? ' · less common, nicely done' : ' · deep cuts few people find'}</span></div></li>`).join('')}</ul>
+    <p class="mute" style="font-size:15px">Type your answer — small typos are forgiven. Answers marked <b class="tcb">Too Clever</b> are especially sly picks. After the dig you can see every answer that counted.</p>
+    <h3 class="h3">More ways to play</h3>
+    <ul class="rules" style="padding-left:20px">
+      <li><b>Archive</b> — replay days you missed.</li>
+      <li><b>Practice packs</b> — unlimited digs by subject, plus themed packs like <i>The Human Body</i>, <i>The Periodic Table</i> and <i>Deep Space</i>.</li>
+      <li><b>Party mode</b> — pass one phone around; answer before the magma bomb blows.</li>
+      <li><b>Stats</b> — your streaks, best digs and tier breakdown.</li>
+    </ul>
+    <button class="primary" id="helpOk" type="button">Got it — let’s dig</button>`;
+  $('helpOk').onclick = () => { store.set('labrare:seenHelp', true); (back || goHome)(); };
+}
+
+/* ================= STATS ================= */
+function allSaved(){
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i), m = k && k.match(/^labrare:(dive|archive):(\d{4}-\d{2}-\d{2})$/);
+    if (m){ const s = store.get(k); if (s && s.done && s.answers) out.push({kind:m[1], date:m[2], total:s.answers.reduce((a, b) => a + b.m, 0), answers:s.answers}); } } } catch(e){}
+  return out.sort((a, b) => a.date < b.date ? -1 : 1);
+}
+function showStats(){
+  stopTimer();
+  const all = allSaved(), daily = all.filter(x => x.kind === 'dive');
+  const played = daily.length, avg = played ? Math.round(daily.reduce((s, d) => s + d.total, 0) / played) : 0, best = played ? Math.max(...daily.map(d => d.total)) : 0;
+  let bestStreak = 0, rs = 0, prev = null;
+  daily.forEach(d => { rs = prev && dayNum(d.date) - dayNum(prev) === 1 ? rs + 1 : 1; bestStreak = Math.max(bestStreak, rs); prev = d.date; });
+  const counts = {Pebble:0, Fossil:0, Crystal:0, 'Rare Earth':0, miss:0};
+  all.forEach(d => d.answers.forEach(a => { const T = tierOf(ansTier(a)); if (T) counts[T.name]++; else counts.miss++; }));
+  const tot = Object.values(counts).reduce((a, b) => a + b, 0) || 1, maxBar = Math.max(1, ...Object.values(counts));
+  const recent = daily.slice(-14), tps = THEME_PACKS.map(P => ({P, s:store.get(`labrare:tpack:${P.id}`)})).filter(x => x.s && x.s.answers && x.s.answers.length);
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:#2f9e6a">Stats</span>
+    <h2>Your field record</h2>
+    <div class="kpis">
+      <div><b>${played}</b><span>daily digs</span></div><div><b>${fmt(avg)}m</b><span>average depth</span></div>
+      <div><b>${fmt(best)}m</b><span>best dig</span></div><div><b>${streakNow()}</b><span>current streak</span></div>
+      <div><b>${bestStreak}</b><span>best streak</span></div><div><b>${specCount()}/${allSpecimens().length}</b><span>specimens</span></div>
+    </div>
+    <h3 class="h3">Answers by tier</h3>
+    <ul class="bars">${TIERN.map(T => `<li>${iconSvg(T.name, 20)}<span>${T.name}</span><i style="--w:${counts[T.name] / maxBar * 100}%;--tc:${T.c}"></i><b>${counts[T.name]} <small>${Math.round(counts[T.name] / tot * 100)}%</small></b></li>`).join('')}
+      <li><span class="noico"></span><span>Time’s up</span><i style="--w:${counts.miss / maxBar * 100}%;--tc:var(--z0)"></i><b>${counts.miss} <small>${Math.round(counts.miss / tot * 100)}%</small></b></li></ul>
+    <h3 class="h3">Recent daily digs</h3>
+    ${recent.length ? `<ul class="bars days">${recent.reverse().map(d => `<li><span>${d.date.slice(5)}</span><i style="--w:${d.total / 70}%;--tc:${zoneOf(Math.min(1000, Math.round(d.total / 7 / 100) * 100)).hex}"></i><b>${fmt(d.total)}m</b></li>`).join('')}</ul>` : '<p class="mute">Finish a daily dig to start your record.</p>'}
+    ${tps.map(({P, s}) => { const T = TWISTS[P.twist], n = Math.min(T.total, s.answers.reduce((a, b) => a + Math.round(b.m / 100), 0)); return `<p class="mute" style="font-size:15px;margin:0 0 6px">${esc(P.name)}: ${n}/${T.total} ${T.noun}${s.done ? ' · complete' : ''}.</p>`; }).join('')}
+    <p class="tiny" style="text-align:left">Stats are saved on this device only.</p>
+    <button class="primary" type="button" data-go="home">Back to today’s dig</button>`;
+  bindHub();
+}
+
+/* ================= PARTY MODE (pass the phone) ================= */
+let party = null;
+function showPartySetup(){
+  stopTimer();
+  const names = store.get('labrare:partyNames') || ['', '', ''];
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:var(--coral)">Party mode</span>
+    <h2>Pass the magma bomb</h2>
+    <p class="mute">For 2–10 players on one phone. Everyone answers the same prompt in turn — no repeats. Each pass shortens the fuse. Run out of time and the bomb blows: you lose a life. Three Crystal or Rare Earth answers earn a life back. Last digger standing wins.</p>
+    <div id="pl">${names.map((n, i) => `<div class="inline pl"><label class="sr" for="pn${i}">Player ${i + 1}</label><input type="text" id="pn${i}" maxlength="16" placeholder="Player ${i + 1}" value="${esc(n)}"></div>`).join('')}</div>
+    <div class="two" style="margin-top:10px"><button class="ghost" id="addP" type="button">+ Add player</button><button class="ghost" id="rmP" type="button">− Remove</button></div>
+    <label class="lbl" for="lives">Lives each</label>
+    <select id="lives"><option>2</option><option selected>3</option><option>5</option></select>
+    <p class="hint" id="pMsg" role="status"></p>
+    <button class="primary" id="pGo" type="button">Start party</button>
+    <button class="ghost" type="button" data-go="home">Back to today’s dig</button>`;
+  const rows = () => $('pl').querySelectorAll('input');
+  $('addP').onclick = () => { const n = rows().length; if (n >= 10) return; $('pl').insertAdjacentHTML('beforeend', `<div class="inline pl"><label class="sr" for="pn${n}">Player ${n + 1}</label><input type="text" id="pn${n}" maxlength="16" placeholder="Player ${n + 1}"></div>`); $('pn' + n).focus(); };
+  $('rmP').onclick = () => { const r = rows(); if (r.length > 2) r[r.length - 1].parentElement.remove(); };
+  $('pGo').onclick = () => {
+    const ns = [...rows()].map((x, i) => x.value.trim() || `Player ${i + 1}`);
+    if (ns.length < 2){ $('pMsg').textContent = 'You need at least two players.'; return; }
+    store.set('labrare:partyNames', ns);
+    const lives = +$('lives').value;
+    party = {lives, players:ns.map(name => ({name, lives, charge:0})), turn:0, round:0, pass:0, used:[], q:null, seen:new Set()};
+    partyRound();
+  };
+  bindHub();
+}
+const alive = () => party.players.filter(p => p.lives > 0);
+function partyHud(){
+  $('hQ').innerHTML = `${party.round} <span>round</span>`;
+  $('hD').innerHTML = `${alive().length} <span>left of ${party.players.length}</span>`;
+  $('track').innerHTML = '';
+}
+function partyRound(){
+  party.round++; party.pass = 0; party.used = [];
+  const pool = daily_dives.filter(q => !party.seen.has(q.id)); if (!pool.length) party.seen.clear();
+  const q = shuffle(pool.length ? pool : daily_dives)[0]; party.seen.add(q.id); party.q = bankQ(q.id);
+  partyPassScreen();
+}
+const strip = () => `<ul class="pstrip">${party.players.map((p, i) => `<li class="${p.lives <= 0 ? 'out' : ''}${i === party.turn ? ' now' : ''}"><b>${esc(p.name)}</b><span>${p.lives > 0 ? '♥'.repeat(p.lives) : 'out'}</span><em>${'◆'.repeat(p.charge)}${'◇'.repeat(3 - p.charge)}</em></li>`).join('')}</ul>`;
+function partyPassScreen(){
+  partyHud(); resetTimerUI(true);
+  while (party.players[party.turn].lives <= 0) party.turn = (party.turn + 1) % party.players.length;
+  const p = party.players[party.turn];
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:var(--coral)">Party · round ${party.round}</span>
+    <h2>Pass the phone to <span class="hl">${esc(p.name)}</span></h2>
+    ${strip()}
+    <p class="mute">Prompt: <b>${esc(party.q.prompt)}</b></p>
+    ${party.used.length ? `<p class="mute" style="font-size:15px">Already said: ${party.used.map(esc).join(', ')}</p>` : ''}
+    <button class="primary" id="ready" type="button">I’m ${esc(p.name)} — light the fuse</button>
+    <button class="ghost" id="pQuit" type="button">End party</button>`;
+  $('ready').onclick = partyTurn; $('pQuit').onclick = goHome;
+  $('ready').focus({preventScroll:true});
+}
+function partyTurn(){
+  const p = party.players[party.turn], fuse = Math.max(5, 14 - party.pass * 1.5 - (party.round - 1) * .5);
+  const q = party.q, index = [];
+  q.answers.forEach(a => { index.push({k:norm(a.answer), a}); a.aliases.forEach(al => index.push({k:norm(al), a})); });
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(p.name)}’s turn · ${esc(q.category)}</span>
+    <h2>${esc(q.prompt)}</h2>
+    ${party.used.length ? `<p class="chips">${party.used.map(u => `<span>${esc(u)}</span>`).join('')}</p>` : ''}
+    <form id="f" autocomplete="off">
+      <label class="sr" for="in">Your answer</label>
+      <input type="text" id="in" placeholder="Quick — type an answer…" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="hint" id="hint" role="status"></p>
+      <button class="primary" id="sub" type="submit">Pass the bomb</button>
+    </form>`;
+  const inp = $('in'), hint = $('hint');
+  $('f').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const a = match(index, inp.value);
+    if (!a){ hint.textContent = 'Not on the list — try another!'; sfx.bad(); inp.select(); return; }
+    if (party.used.includes(a.answer)){ hint.textContent = `${a.answer} was already said!`; sfx.bad(); inp.select(); return; }
+    stopTimer(); party.used.push(a.answer); party.pass++;
+    let bonus = '';
+    if (a.rarity_tier >= 7){ p.charge++; if (p.charge >= 3){ p.charge = 0; p.lives++; bonus = ' +1 life!'; } }
+    sfx.pass(); if (a.rarity_tier >= 7) sfx.tier(a.rarity_tier);
+    if (party.used.length >= q.answers.length){ partyRound(); return; }
+    party.turn = (party.turn + 1) % party.players.length;
+    const T = tierOf(a.rarity_tier);
+    $('stage').innerHTML = `<span class="badge" style="--cat:var(--coral)">Party · round ${party.round}</span><h2>${esc(a.answer)}</h2>
+      <p>${tierBadge(a.rarity_tier, 22)}${bonus ? ` <b class="hl">${esc(p.name)}${bonus}</b>` : ''}</p>${strip()}<button class="primary" id="nextP" type="button">Next player</button>`;
+    $('nextP').onclick = partyPassScreen; $('nextP').focus({preventScroll:true});
+    if (T && T.name !== 'Pebble') { view.flash = .25; }
+  });
+  inp.focus({preventScroll:true});
+  const boom = () => partyBoom(p); boom.party = true;
+  startTimer(fuse, boom);
+}
+function partyBoom(p){
+  p.lives--; sfx.pop();
+  view.flash = .9; for (let i = 0; i < 40; i++) view.parts.push({x:(dig.width >> 1) + (Math.random() * 30 - 15), y:rowOf(view.depth) - 10, vx:Math.random() * 4 - 2, vy:-(Math.random() * 3 + .5), g:.12, life:30 + Math.random() * 20, c:['#ff5a1f','#ffd23f','#ff7a1f','#3a2a20'][i % 4], s:2});
+  const hc = $('hudCard'); hc.classList.remove('jolt'); void hc.offsetWidth; hc.classList.add('jolt');
+  const top = topOf(party.q), left = alive();
+  const unused = party.q.answers.filter(a => !party.used.includes(a.answer)).sort((x, y) => y.rarity_tier - x.rarity_tier).slice(0, 4).map(a => a.answer);
+  if (left.length <= 1){
+    const w = left[0];
+    store.set('labrare:partyWins', (store.get('labrare:partyWins') || 0) + 1);
+    $('stage').innerHTML = `<span class="badge" style="--cat:var(--coral)">Party over</span><h1 style="margin:12px 0">${w ? `${esc(w.name)} wins!` : 'Everyone’s out!'}</h1>
+      <p class="mute">The last bomb went off on ${esc(p.name)}. Deepest answer to the final prompt: <b>${esc(top.answer)}</b>.</p>${strip()}
+      <button class="primary" id="pAgain" type="button">Play again</button><button class="ghost" type="button" data-go="home">Back to today’s dig</button>`;
+    $('pAgain').onclick = () => { party.players.forEach(x => { x.lives = party.lives; x.charge = 0; }); party.round = 0; party.turn = 0; party.seen.clear(); partyRound(); };
+    bindHub(); return;
+  }
+  $('stage').innerHTML = `<span class="badge" style="--cat:var(--coral)">Boom!</span><h1 style="margin:12px 0">${esc(p.name)} ${p.lives > 0 ? 'loses a life' : 'is out'}</h1>
+    <p class="mute">Still up for grabs: ${unused.map(esc).join(', ') || '—'}. The deepest answer was <b>${esc(top.answer)}</b>.</p>${strip()}
+    <button class="primary" id="pNext" type="button">New prompt</button>`;
+  party.turn = (party.turn + 1) % party.players.length;
+  $('pNext').onclick = partyRound;
+}
+
+/* ================= THEMED PACK: SKELETON EXCAVATION ================= */
+function themeRun(P){
+  const own = pack_dives.filter(q => q.pack === P.id).map(q => ({...q, answers:dive_answers.filter(a => a.dive_id === q.id)}));
+  const bank = daily_dives.filter(q => q.category === P.bankCat).map(q => bankQ(q.id));
+  const r = mulberry(99), all = own.concat(bank).map(q => ({q, k:r()})).sort((a, b) => a.k - b.k).map(x => x.q);
+  return {mode:'theme', key:`labrare:tpack:${P.id}`, twist:P.twist, pack:P, label:P.name, title:P.name, desc:P.blurb, questions:all};
+}
+// 30×40 skeleton drawn with simple shapes; 15×20 = 300 rock tiles hide it (one per 100m)
+let FOSSIL = null;
+function fossilArt(){
+  if (FOSSIL) return FOSSIL;
+  const c = document.createElement('canvas'); c.width = 30; c.height = 40; const g = c.getContext('2d');
+  g.fillStyle = '#a8865a'; g.fillRect(0, 0, 30, 40);
+  for (let i = 0; i < 90; i++){ g.fillStyle = i % 2 ? '#977650' : '#b8956a'; g.fillRect(h2(i, 9) * 30 | 0, h2(i, 11) * 40 | 0, 1, 1); }
+  const B = '#fbf6ea', S = '#d9ccb0', D = '#3a2a1e';
+  const px = (x, y, col = B) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
+  const ln = (x0, y0, x1, y1, col = B) => line(g, x0, y0, x1, y1, col);
+  for (let y = 1; y <= 9; y++) for (let x = 10; x <= 19; x++){ const dx = (x - 14.5) / 4.6, dy = (y - 5) / 4.2; if (dx * dx + dy * dy <= 1) px(x, y, y > 7 ? S : B); }
+  px(12, 5, D); px(13, 5, D); px(16, 5, D); px(17, 5, D); px(12, 4, D); px(17, 4, D); px(14, 7, D); px(15, 7, D);
+  for (let x = 12; x <= 17; x++) px(x, 10, x % 2 ? B : S);
+  for (let y = 11; y <= 27; y++) px(14, y, y % 2 ? B : S), px(15, y, y % 2 ? S : B);
+  ln(8, 12, 13, 12); ln(16, 12, 21, 12);
+  [14, 16, 18, 20, 22].forEach((y, i) => { const w = 7 - (i > 2 ? i - 2 : 0); ln(13, y, 13 - w, y + 1); ln(16, y, 16 + w, y + 1); ln(13 - w, y + 1, 13 - w + 1, y + 2, S); ln(16 + w, y + 1, 16 + w - 1, y + 2, S); });
+  ln(8, 12, 6, 21); ln(21, 12, 23, 21); ln(6, 21, 4, 29); ln(7, 21, 5, 29, S); ln(23, 21, 25, 29); ln(22, 21, 24, 29, S);
+  [[3, 30], [4, 31], [5, 31], [6, 30], [3, 31], [4, 32], [6, 32]].forEach(([x, y]) => { px(x, y); px(29 - x, y); });
+  for (let x = 10; x <= 19; x++) px(x, 27, B); for (let x = 9; x <= 20; x++) px(x, 28, x > 12 && x < 17 ? S : B); px(9, 29, B); px(20, 29, B); px(10, 29, S); px(19, 29, S);
+  ln(11, 30, 10, 34); ln(12, 30, 11, 34, S); ln(18, 30, 19, 34); ln(17, 30, 18, 34, S);
+  px(10, 35, S); px(19, 35, S);
+  ln(10, 36, 10, 38); ln(11, 36, 11, 38, S); ln(19, 36, 19, 38); ln(18, 36, 18, 38, S);
+  ln(8, 39, 11, 39); ln(18, 39, 21, 39);
+  const order = Array.from({length:300}, (_, i) => i), rr = mulberry(1234);
+  for (let i = 299; i > 0; i--){ const j = Math.floor(rr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return FOSSIL = {c, order};
+}
+const twistPts = () => st ? st.answers.reduce((s, a) => s + Math.round(a.m / 100), 0) : 0;
+const fossilTarget = () => run && run.twist ? Math.min(TWISTS[run.twist].total, twistPts()) : twistPts();
+function drawFossil(t){
+  if (run.twist !== 'fossil'){ TWISTS[run.twist].draw(t); return; }
+  const w = dig.width, h = dig.height, F = fossilArt(), sc = Math.max(1, Math.floor(Math.min((w - 8) / 30, (h - 4) / 40)));
+  const ox = (w - 30 * sc) >> 1, oy = (h - 40 * sc) >> 1;
+  dctx.fillStyle = '#3a2a1e'; dctx.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) for (let x = (y / 3 & 1) * 3; x < w; x += 6){ dctx.fillStyle = h2(x, y) < .5 ? '#46342a' : '#33241a'; dctx.fillRect(x, y, 3, 3); }
+  dctx.fillStyle = '#1a120d'; dctx.fillRect(ox - 2, oy - 2, 30 * sc + 4, 40 * sc + 4);
+  dctx.imageSmoothingEnabled = false; dctx.drawImage(F.c, ox, oy, 30 * sc, 40 * sc);
+  const shown = Math.min(300, view.fossil), open = new Set(F.order.slice(0, shown));
+  for (let i = 0; i < 300; i++){
+    if (open.has(i)) continue;
+    const tx = i % 15, ty = i / 15 | 0, x = ox + tx * 2 * sc, y = oy + ty * 2 * sc, r = h2(tx, ty);
+    dctx.fillStyle = r < .33 ? '#7a746f' : r < .66 ? '#6b6460' : '#5f5a57'; dctx.fillRect(x, y, 2 * sc, 2 * sc);
+    dctx.fillStyle = 'rgba(255,255,255,.12)'; dctx.fillRect(x, y, 2 * sc, 1);
+    dctx.fillStyle = 'rgba(0,0,0,.22)'; dctx.fillRect(x, y + 2 * sc - 1, 2 * sc, 1);
+  }
+  const fresh = F.order.slice(Math.max(0, shown - 6), shown);
+  if (view.fossilFlash > 0) fresh.forEach(i => { dctx.fillStyle = `rgba(255,236,170,${view.fossilFlash.toFixed(2)})`; dctx.fillRect(ox + (i % 15) * 2 * sc, oy + (i / 15 | 0) * 2 * sc, 2 * sc, 2 * sc); });
+  for (const p of view.parts){ dctx.fillStyle = p.c; dctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
+  if (view.flash > 0){ dctx.fillStyle = `rgba(255,250,220,${view.flash.toFixed(2)})`; dctx.fillRect(0, 0, w, h); }
+  if ($('chip').textContent) $('chip').textContent = '';
+}
+/* ---- Twist registry: each themed pack reveals its own picture, one unit per 100m ---- */
+const ELCAT = z => [1,6,7,8,15,16,34].includes(z) ? '#5cc8e0' : [2,10,18,36,54,86,118].includes(z) ? '#e88ad6' : [9,17,35,53,85,117].includes(z) ? '#b07cff'
+  : [5,14,32,33,51,52].includes(z) ? '#4fd1a5' : [3,11,19,37,55,87].includes(z) ? '#ff6b4a' : [4,12,20,38,56,88].includes(z) ? '#ffa24a'
+  : z >= 57 && z <= 71 ? '#ffd5a0' : z >= 89 && z <= 103 ? '#f2b8d8' : [13,31,49,50,81,82,83,84,113,114,115,116].includes(z) ? '#9fd36b' : '#ffd23f';
+const ELPOS = (() => { const p = {}; let z = 1; const put = (zz, c, r) => { p[zz] = [c, r]; };
+  put(1, 0, 0); put(2, 17, 0);
+  [3, 11].forEach((s, k) => { put(s, 0, k + 1); put(s + 1, 1, k + 1); for (let c = 12; c < 18; c++) put(s + 2 + c - 12, c, k + 1); });
+  [19, 37].forEach((s, k) => { for (let c = 0; c < 18; c++) put(s + c, c, k + 3); });
+  [55, 87].forEach((s, k) => { put(s, 0, k + 5); put(s + 1, 1, k + 5); for (let f = 0; f < 15; f++) put(s + 2 + f, f + 2, k + 7.5); for (let c = 3; c < 18; c++) put(s + 17 + c - 3, c, k + 5); });
+  return p; })();
+const STARMAP = (() => { const rr = mulberry(777), S = [], W = 60, H = 40;
+  const centres = Array.from({length:12}, (_, i) => [6 + (i % 4) * 15 + rr() * 6, 6 + (i / 4 | 0) * 13 + rr() * 5]);
+  centres.forEach((c, ci) => { const n = 5 + (rr() * 4 | 0); for (let k = 0; k < n; k++) S.push({x:Math.max(1, Math.min(W - 2, Math.round(c[0] + (rr() - .5) * 11))), y:Math.max(1, Math.min(H - 2, Math.round(c[1] + (rr() - .5) * 9))), g:ci, b:rr()}); });
+  while (S.length < 150) S.push({x:1 + (rr() * (W - 2) | 0), y:1 + (rr() * (H - 2) | 0), g:-1, b:rr()});
+  const order = S.map((_, i) => i); for (let i = order.length - 1; i > 0; i--){ const j = rr() * (i + 1) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+  const lines = centres.map((_, ci) => { const ids = S.map((s, i) => s.g === ci ? i : -1).filter(i => i >= 0), path = [ids.shift()]; while (ids.length){ const l = S[path[path.length - 1]]; ids.sort((a, b) => Math.hypot(S[a].x - l.x, S[a].y - l.y) - Math.hypot(S[b].x - l.x, S[b].y - l.y)); path.push(ids.shift()); } return path; });
+  return {S, order, lines}; })();
+function twistFrame(cw, ch, bgA, bgB){
+  const w = dig.width, h = dig.height, sc = Math.max(1, Math.floor(Math.min((w - 8) / cw, (h - 4) / ch))), ox = (w - cw * sc) >> 1, oy = (h - ch * sc) >> 1;
+  dctx.fillStyle = bgA; dctx.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) for (let x = (y / 3 & 1) * 3; x < w; x += 6){ dctx.fillStyle = h2(x, y) < .5 ? bgB : bgA; dctx.fillRect(x, y, 3, 3); }
+  return {w, h, sc, ox, oy};
+}
+function twistOverlay(w, h){
+  for (const p of view.parts){ dctx.fillStyle = p.c; dctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
+  if (view.flash > 0){ dctx.fillStyle = `rgba(255,250,220,${view.flash.toFixed(2)})`; dctx.fillRect(0, 0, w, h); }
+  if ($('chip').textContent) $('chip').textContent = '';
+}
+const TWISTS = {
+  fossil:{total:300, unit:'tiles', verb:'Excavated', noun:'skeleton tiles excavated', emoji:'🦴', line:'excavate a skeleton', ask:'Can you dig up the whole skeleton?',
+    ranks:[[300,'Full Skeleton!'],[225,'Chief Palaeontologist'],[150,'Lead Excavator'],[75,'Fossil Hunter'],[0,'Field Assistant']]},
+  ptable:{total:118, unit:'elements', verb:'Lit up', noun:'elements lit on the periodic table', emoji:'⚗️', line:'light up the periodic table', ask:'Can you light all 118 elements?',
+    ranks:[[118,'Full Table!'],[90,'Chief Chemist'],[60,'Lab Leader'],[30,'Lab Technician'],[0,'Apprentice']],
+    draw(t){
+      const {w, h, sc, ox, oy} = twistFrame(72, 39, '#1c2230', '#222a3a'), shown = Math.min(118, view.fossil);
+      dctx.fillStyle = '#0e121b'; dctx.fillRect(ox - 2, oy - 2, 72 * sc + 4, 39 * sc + 4);
+      for (let z = 1; z <= 118; z++){
+        const [c, r] = ELPOS[z], x = ox + c * 4 * sc, y = oy + Math.round(r * 4 * sc), on = z <= shown;
+        dctx.fillStyle = on ? ELCAT(z) : '#343c4d'; dctx.fillRect(x, y, 3 * sc, 3 * sc);
+        if (on){ dctx.fillStyle = 'rgba(255,255,255,.55)'; dctx.fillRect(x, y, sc, sc); if (view.fossilFlash > 0 && z > shown - 5){ dctx.fillStyle = `rgba(255,255,255,${view.fossilFlash.toFixed(2)})`; dctx.fillRect(x, y, 3 * sc, 3 * sc); } }
+        else { dctx.fillStyle = '#2a3140'; dctx.fillRect(x, y + 2 * sc, 3 * sc, sc); }
+      }
+      twistOverlay(w, h);
+    }},
+  stars:{total:150, unit:'stars', verb:'Charted', noun:'stars charted', emoji:'✨', line:'chart the night sky', ask:'Can you chart the whole sky?',
+    ranks:[[150,'Full Sky!'],[110,'Master Navigator'],[70,'Star Charter'],[35,'Stargazer'],[0,'Night Watcher']],
+    draw(t){
+      const {w, h, sc, ox, oy} = twistFrame(60, 40, '#070b1c', '#0a1026'), shown = Math.min(150, view.fossil), M = STARMAP, on = new Set(M.order.slice(0, shown));
+      dctx.fillStyle = '#04060f'; dctx.fillRect(ox - 2, oy - 2, 60 * sc + 4, 40 * sc + 4);
+      dctx.fillStyle = '#0c1430'; dctx.fillRect(ox, oy, 60 * sc, 40 * sc);
+      for (let x = 0; x < 60; x++){ const y = Math.round(20 + Math.sin(x / 9) * 8); dctx.fillStyle = 'rgba(120,140,220,.12)'; dctx.fillRect(ox + x * sc, oy + (y - 4) * sc, sc, 8 * sc); }
+      for (let i = 0; i < 90; i++){ dctx.fillStyle = 'rgba(200,210,255,.18)'; dctx.fillRect(ox + (h2(i, 3) * 60 | 0) * sc, oy + (h2(i, 4) * 40 | 0) * sc, 1, 1); }
+      M.lines.forEach(path => { if (!path.every(i => on.has(i))) return; for (let k = 1; k < path.length; k++){ const a = M.S[path[k - 1]], b = M.S[path[k]];
+        line(dctx, ox + a.x * sc + (sc >> 1), oy + a.y * sc + (sc >> 1), ox + b.x * sc + (sc >> 1), oy + b.y * sc + (sc >> 1), '#4a6fb5'); } });
+      M.S.forEach((s, i) => { const x = ox + s.x * sc, y = oy + s.y * sc;
+        if (!on.has(i)){ dctx.fillStyle = '#1b2547'; dctx.fillRect(x, y, sc, sc); return; }
+        const tw = REDUCED ? 1 : .75 + .25 * Math.sin(t / 400 + s.b * 30), big = s.b > .8 || s.g >= 0;
+        dctx.fillStyle = `rgba(255,248,220,${tw.toFixed(2)})`; dctx.fillRect(x, y, sc, sc);
+        if (big){ dctx.fillStyle = `rgba(180,210,255,${(tw * .6).toFixed(2)})`; dctx.fillRect(x - 1, y, 1, sc); dctx.fillRect(x + sc, y, 1, sc); dctx.fillRect(x, y - 1, sc, 1); dctx.fillRect(x, y + sc, sc, 1); } });
+      if (view.fossilFlash > 0) M.order.slice(Math.max(0, shown - 6), shown).forEach(i => { const s = M.S[i]; dctx.fillStyle = `rgba(255,236,170,${view.fossilFlash.toFixed(2)})`; dctx.fillRect(ox + s.x * sc - sc, oy + s.y * sc - sc, 3 * sc, 3 * sc); });
+      twistOverlay(w, h);
+    }}
+};
+const twistOf = () => TWISTS[run && run.twist] || TWISTS.fossil;
+const fossilRank = n => twistOf().ranks.find(r => n >= r[0])[1];
 
 /* ================= OPTIONAL ONLINE FEATURES (Supabase) =================
    Leave these blank and everything works offline. Fill them in (see SETUP-SUPABASE.md) to turn on:
@@ -1362,31 +1134,44 @@ async function copyText(text, el){
    One engine plays every mode: daily, archive, pack (practice), random, class. */
 let run = null, dailyRun = null, dive = [], st, qi = 0, timer = {raf:0, end:0, on:false};
 const total = () => st.answers.reduce((s, a) => s + a.m, 0);
-const streakNow = () => { const s = store.get(STREAK_KEY); return s && (s.last === today || s.last === yesterday) ? s.count : 0; };
+const twoDaysAgo = (() => { const d = new Date(); d.setDate(d.getDate() - 2); return keyOf(d); })();
+// A streak freeze (earned every 7-day streak, max 2) covers one missed day
+const streakNow = () => { const s = store.get(STREAK_KEY); if (!s) return 0; if (s.last === today || s.last === yesterday) return s.count; return s.last === twoDaysAgo && (s.freezes || 0) > 0 ? s.count : 0; };
+const freezesNow = () => { const s = store.get(STREAK_KEY); return s ? s.freezes || 0 : 0; };
 const topOf = q => q.answers.filter(a => a.tag === 'Rare Earth').sort((a, b) => b.rarity_tier - a.rarity_tier)[0]
                 || q.answers.slice().sort((a, b) => b.rarity_tier - a.rarity_tier)[0];
 const saveSt = () => { if (run.key) store.set(run.key, st); };
 const specs = () => store.get(SPEC_KEY) || {};
-const specCount = () => { const s = specs(); return SPECIMENS.filter(x => s[x.name]).length; };
+const allSpecimens = () => { const s = specs(), known = new Set(SPECIMENS.map(x => x.name)); return SPECIMENS.concat(Object.entries(s).filter(([n, v]) => !known.has(n) && v && v.cat).map(([n, v]) => ({name:n, note:v.note || '', cat:v.cat}))); };
+const specCount = () => { const s = specs(); return allSpecimens().filter(x => s[x.name]).length; };
 function startRun(r){
-  stopTimer(); run = r; dive = r.questions;
+  stopTimer(); run = r; dive = r.questions; QCOUNT = dive.length;
   const ids = dive.map(q => q.id).join();
   st = (r.key && store.get(r.key)) || null;
   if (!st || st.ids !== ids) st = {ids, answers:[], active:-1, done:false};
   // Leaving mid-question forfeits it (prevents refresh-to-reroll)
   if (r.key && !st.done && st.active >= 0 && st.active === st.answers.length){ st.answers.push({q:dive[st.active].id, a:null, m:0}); st.active = -1; saveSt(); }
-  view.anim = null; view.parts = []; view.depth = total(); view.lastBgCam = -1; drawAll(performance.now());
+  view.anim = null; view.parts = []; view.depth = r.twist ? 0 : total(); view.fossil = fossilTarget(); view.fossilFlash = 0; view.lastBgCam = -1; drawAll(performance.now());
   hud();
   if (st.done) summary(); else if (st.answers.length >= QCOUNT) finish(); else intro();
   scrollTo({top:0, behavior:'auto'});
 }
 function goHome(){ if (/^#(class|classdata|join)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); startRun(dailyRun); }
 
+function digLabel(t){
+  if (run && run.twist){ const T = twistOf(); return `Picture: ${T.verb.toLowerCase()} ${fossilTarget()} of ${T.total} ${T.unit} in ${run.label}.`; }
+    const layer = t <= 0 ? 'at the surface, ready to drill' : `${fmt(t)} metres down`;
+  return `Cross-section of Earth: your scientist is ${layer}. ${st && st.answers.length ? `${st.answers.length} of ${QCOUNT} answers locked in.` : ''}`.trim();
+}
 function hud(){
   const t = total(), cur = Math.min(st.answers.length + (st.active >= 0 ? 1 : 0), QCOUNT);
+  $('hQl').textContent = 'Question';
   $('hQ').innerHTML = `${cur} <span>/ ${QCOUNT}</span>`;
-  $('hD').innerHTML = `${fmt(t)}m <span>/ 7,000</span>`;
+  if (run && run.twist){ const T = twistOf(); $('hDl').textContent = T.verb; $('hD').innerHTML = `${fossilTarget()} <span>/ ${T.total} ${T.unit}</span>`; }
+  else { $('hDl').textContent = 'Depth'; $('hD').innerHTML = `${fmt(t)}m <span>/ ${fmt(QCOUNT * 1000)}</span>`; }
+  $('track').style.gridTemplateColumns = `repeat(${QCOUNT},minmax(0,1fr))`; $('track').style.gap = QCOUNT > 10 ? '2px' : '';
   $('hS').textContent = streakNow();
+  $('dig').setAttribute('aria-label', digLabel(t));
   $('track').innerHTML = Array.from({length:QCOUNT}, (_, i) => {
     const a = st.answers[i], z = a ? zoneOf(a.m) : null;
     return `<div class="seg${i === st.answers.length && st.active === i ? ' now' : ''}"><i style="width:calc(${a ? Math.max(a.m / 10, 8) : 0}% - 4px);background:${z ? z.c : 'transparent'}"></i></div>`;
@@ -1394,16 +1179,17 @@ function hud(){
 }
 
 /* ================= TIMER ================= */
-function startTimer(){
-  timer.end = performance.now() + SECONDS * 1000; timer.on = true;
+function startTimer(secs = SECONDS, onEnd = () => record(null)){
+  timer.end = performance.now() + secs * 1000; timer.on = true; let lastS = Math.ceil(secs);
   const tick = () => {
     if (!timer.on) return;
     const left = Math.max(0, timer.end - performance.now());
-    $('timerBar').style.transform = `scaleX(${Math.ceil(left / 1000) / SECONDS})`;
+    const sNow = Math.ceil(left / 1000); if (sNow !== lastS){ lastS = sNow; if (onEnd.party) sfx.fuse(Math.max(0, 10 - sNow)); else if (sNow <= 5 && sNow > 0) sfx.tick(); }
+    $('timerBar').style.transform = `scaleX(${Math.min(1, left / 1000 / secs)})`;
     $('hT').textContent = Math.ceil(left / 1000) + 's';
-    $('timer').classList.toggle('low', left < 8000);
+    $('timer').classList.toggle('low', left < Math.min(8000, secs * 400));
     $('timer').setAttribute('aria-valuenow', Math.ceil(left / 1000));
-    if (left <= 0){ timer.on = false; record(null); return; }
+    if (left <= 0){ timer.on = false; onEnd(); return; }
     timer.raf = requestAnimationFrame(tick);
   };
   tick();
@@ -1428,29 +1214,64 @@ function match(index, v){
   return best.every(a => a === best[0]) ? best[0] : null;
 }
 
+/* ================= MISSING-ANSWER SUGGESTIONS ================= */
+function suggestAnswer(q, v){
+  st.suggest = (st.suggest || []).concat({q:q.id, prompt:q.prompt, v}); saveSt(); track('suggest-answer');
+  if (LIVE) api('suggestions', {method:'POST', prefer:'return=minimal', body:{qid:q.id, prompt:q.prompt, answer:v, day:today, player:PLAYER}}).catch(() => {});
+}
+const suggestText = () => (st.suggest || []).map(s => `• ${s.prompt} → ${s.v}`).join('\n');
+
+/* ================= VISIT COUNTS (GoatCounter, optional) ================= */
+function track(name){ try { if (GOATCOUNTER && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'event/' + name, title:name, event:true}); } catch(e){} }
+if (GOATCOUNTER && /^[a-z0-9-]+$/.test(GOATCOUNTER) && !/claude|usercontent/.test(location.hostname)){
+  const gs = document.createElement('script'); gs.async = true; gs.src = 'https://gc.zgo.at/count.js'; gs.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.appendChild(gs);
+}
+
+/* ================= INSTALL PROMPT ================= */
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function installCard(){
+  if (isStandalone() || store.get('labrare:installDismissed')) return '';
+  const digs = allSaved().filter(d => d.kind === 'dive').length; if (digs < 2) return '';
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<div class="install" id="install"><b>Make Element a daily habit</b><p>${deferredInstall ? 'Add Element to your home screen so tomorrow’s dig is one tap away.' : ios ? 'Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, so tomorrow’s dig is one tap away.' : 'Use your browser menu’s <b>Install</b> or <b>Add to Home screen</b> option so tomorrow’s dig is one tap away.'}</p>
+    <div class="two">${deferredInstall ? '<button class="primary" id="instGo" type="button">Add to home screen</button>' : '<span></span>'}<button class="ghost" id="instNo" type="button">Not now</button></div></div>`;
+}
+function bindInstall(){
+  if ($('instNo')) $('instNo').onclick = () => { store.set('labrare:installDismissed', true); $('install').remove(); };
+  if ($('instGo')) $('instGo').onclick = async () => { try { deferredInstall.prompt(); const r = await deferredInstall.userChoice; track('install-' + r.outcome); } catch(e){} deferredInstall = null; $('install').remove(); };
+}
+
 /* ================= HUB + SCREENS ================= */
 const hub = () => `<div class="hub">
+  <button class="ghost" type="button" data-go="packs">Packs</button>
+  <button class="ghost" type="button" data-go="party">Party mode</button>
   <button class="ghost" type="button" data-go="archive">Archive</button>
-  <button class="ghost" type="button" data-go="packs">Practice packs</button>
-  <button class="ghost" type="button" data-go="case">Specimens ${specCount()}/${SPECIMENS.length}</button>
+  <button class="ghost" type="button" data-go="stats">Stats</button>
+  <button class="ghost" type="button" data-go="case">Specimens ${specCount()}/${allSpecimens().length}</button>
   ${LIVE ? `<button class="ghost" type="button" data-go="friends">Friends</button>` : `<button class="ghost" type="button" data-go="teach">Class dig</button>`}
+  <button class="ghost wide" type="button" data-go="help">How to play</button>
 </div>`;
 function bindHub(back){
   $('stage').querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
     const go = b.dataset.go;
     if (go === 'archive') showArchive(); else if (go === 'packs') showPacks(); else if (go === 'case') showCase(back || goHome);
-    else if (go === 'friends') showFriends(); else if (go === 'teach') showBuilder(); else goHome();
+    else if (go === 'friends') showFriends(); else if (go === 'teach') showBuilder(); else if (go === 'party') showPartySetup();
+    else if (go === 'stats') showStats(); else if (go === 'help') showHelp(back || goHome); else goHome();
   });
 }
 const RULES = `<ol class="rules">
   <li>25 seconds per question. Type your answer — small typos are forgiven.</li>
   <li>Every answer is scored from tier 1 (100m) to tier 10 (1,000m)${LIVE ? ', based on how few players think of it' : ''}.</li>
-  <li>Strike a 1,000m <b>Rare Earth</b> answer to add a specimen to your case.</li></ol>`;
+  <li>Strike a 1,000m <b>Rare Earth</b> answer to add a specimen to your case.</li>
+  <li>Stuck? A hint costs 100m. Keyboard: Enter locks in, N goes to the next question.</li></ol>`;
 function intro(){
+  if (run.mode === 'daily' && !st.answers.length && !store.get('labrare:seenHelp')){ showHelp(intro); return; }
   const resume = st.answers.length, daily = run.mode === 'daily', needName = run.mode === 'class' && LIVE;
   resetTimerUI(true);
   $('stage').innerHTML = `
-    <span class="badge" style="--cat:var(--coral)">${esc(run.label)}</span>
+    <span class="badge" style="--cat:var(--coral)">${esc(run.label)}</span>${run.theme ? ` <span class="badge themeb">★ ${esc(run.theme)}</span>` : ''}
     <h1 style="margin:12px 0 10px">${esc(run.title)}</h1>
     <p class="mute">${esc(run.desc)}</p>
     ${daily || run.mode === 'class' ? RULES : ''}
@@ -1477,31 +1298,48 @@ function ask(i){
       <label class="sr" for="in">Your answer</label>
       <input type="text" id="in" placeholder="Type your answer…" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false">
       <p class="hint" id="hint" role="status"></p>
+      <button class="linkbtn suggest" id="sugBtn" type="button" hidden></button>
       <button class="primary" id="sub" type="submit" disabled>Lock in answer</button>
+      <button class="ghost sm hintbtn" id="hintBtn" type="button" aria-describedby="hintOut">${st.hint === i ? 'Hint used' : 'Need a hint? (−100m)'}</button>
+      <p class="hintout" id="hintOut" aria-live="polite">${st.hint === i ? hintText(q) : ''}</p>
     </form>`;
-  const inp = $('in'), hint = $('hint'), sub = $('sub');
-  inp.addEventListener('input', () => { sub.disabled = !inp.value.trim(); hint.textContent = ''; });
+  const inp = $('in'), hint = $('hint'), sub = $('sub'), sb = $('sugBtn'), hb = $('hintBtn');
+  hb.disabled = st.hint === i;
+  hb.onclick = () => { st.hint = i; saveSt(); hb.disabled = true; hb.textContent = 'Hint used'; $('hintOut').textContent = hintText(q); sfx.chip && sfx.chip(); inp.focus(); };
+  inp.addEventListener('input', () => { sub.disabled = !inp.value.trim(); hint.textContent = ''; sb.hidden = true; });
+  sb.onclick = () => { const v = sb.dataset.v; suggestAnswer(q, v); sb.textContent = `Thanks — “${v}” sent for review. Keep digging!`; sb.disabled = true; inp.select(); };
   $('f').addEventListener('submit', ev => {
     ev.preventDefault();
     if (!inp.value.trim()){ hint.textContent = 'Type an answer first.'; inp.focus(); return; }
     const a = match(index, inp.value);
-    if (!a){ hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; inp.select(); return; }
+    if (!a){ hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; sfx.bad();
+      const v = inp.value.trim().slice(0, 60), already = (st.suggest || []).some(s => s.q === q.id && norm(s.v) === norm(v));
+      sb.dataset.v = v; sb.disabled = already; sb.textContent = already ? `“${v}” already suggested — try another answer.` : `Sure it’s right? Suggest “${v}” as a missing answer`; sb.hidden = false;
+      inp.select(); return; }
     record(a);
   });
   inp.focus({preventScroll:true});
   startTimer();
 }
 
+/* Hint: the answer count plus the first letter of a mid-rarity answer (deterministic per question). Costs 100m. */
+function hintText(q){
+  const pool = q.answers.filter(a => a.rarity_tier >= 4 && a.rarity_tier <= 7 && a.tag !== 'Rare Earth'), pick = (pool.length ? pool : q.answers)[parseInt(hashStr(q.id), 36) % (pool.length || q.answers.length)];
+  const L = pick.answer.replace(/^the\s+/i, '').charAt(0).toUpperCase();
+  return `There are ${q.answers.length} answers on the list. One of the rarer ones starts with “${L}” and is ${pick.answer.replace(/^the\s+/i, '').length} letters long.`;
+}
 function record(a){
   if (st.answers.length > qi) return;
   stopTimer();
-  const q = dive[qi], idx = qi, m = a ? a.rarity_tier * 100 : 0;
-  st.answers.push({q:q.id, a:a ? a.answer : null, m});
+  const q = dive[qi], idx = qi, h = st.hint === qi, m = a ? Math.max(0, a.rarity_tier * 100 - (h ? 100 : 0)) : 0;
+  st.answers.push(h ? {q:q.id, a:a ? a.answer : null, m, h:1} : {q:q.id, a:a ? a.answer : null, m});
   st.active = -1; saveSt(); hud();
   if (!a) $('hT').textContent = '0s';
   let fresh = false;
-  if (a && a.tag === 'Rare Earth'){ const s = specs(); if (!s[a.answer]){ s[a.answer] = {date:today}; store.set(SPEC_KEY, s); fresh = true; } }
-  drillTo(total(), {gem:m === 1000, stall:!a});
+  if (a && a.tag === 'Rare Earth'){ const s = specs(); if (!s[a.answer]){ s[a.answer] = {date:today, cat:q.category, note:a.note}; store.set(SPEC_KEY, s); fresh = true; sfx.spec(); } }
+  if (a){ sfx.lock(); sfx.tier(a.rarity_tier); if (m === 1000) sfx.gem(); } else sfx.stall();
+  if (run.twist){ view.fossilFlash = .9; if (m === 1000){ view.flash = .6; const hc = $('hudCard'); hc.classList.remove('jolt'); void hc.offsetWidth; hc.classList.add('jolt'); } }
+  else drillTo(total(), {gem:m === 1000, stall:!a});
   const liveOn = LIVE && run.mode === 'daily';
   reveal(q, a, m, fresh, liveOn ? {pending:true} : null);
   const hc = $('hudCard'), r = hc.getBoundingClientRect();
@@ -1518,7 +1356,7 @@ async function liveRarity(q, a, idx, fresh){
     if (qi !== idx || !st.answers[idx]) return;
     const pct = n ? mine / n * 100 : 0, info = {n, pct};
     if (a && n >= LIVE_MIN){
-      const tier = tierFromPct(pct), m2 = tier * 100;
+      const tier = tierFromPct(pct), m2 = Math.max(0, tier * 100 - (st.answers[idx].h ? 100 : 0));
       if (m2 !== st.answers[idx].m){ st.answers[idx].m = m2; st.answers[idx].live = true; saveSt(); hud(); drillTo(total(), {gem:m2 === 1000}); info.changed = true; }
       if ($('stage').querySelector('#nx')) reveal(q, a, st.answers[idx].m, fresh, info);
     } else {
@@ -1529,9 +1367,14 @@ async function liveRarity(q, a, idx, fresh){
 const liveLine = (a, i) => !a ? '' : i.n < 1 ? 'You’re one of the first players to answer this one.'
   : `${i.pct < 1 ? 'Under 1%' : Math.round(i.pct) + '%'} of ${fmt(i.n)} players gave this answer.${i.n < LIVE_MIN ? ' Live scoring starts once more players have answered.' : ''}`;
 
+addEventListener('keydown', e => {
+  if (e.target.matches && e.target.matches('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const nx = document.getElementById('nx'); if (nx && (e.key === 'n' || e.key === 'N')){ e.preventDefault(); nx.click(); }
+});
 function reveal(q, a, m, fresh, live){
-  const z = zoneOf(m), top = topOf(q), last = qi === QCOUNT - 1, same = a && a.answer === top.answer, tier = m / 100;
-  const tagHtml = a && a.tag ? `<span class="tag${a.tag === 'Too Clever' ? ' clever' : ''}">${a.tag === 'Too Clever' ? 'Too Clever' : '◆ Rare Earth'}</span>` : '';
+  const hinted = st.answers[qi] && st.answers[qi].h, top = topOf(q), last = qi === QCOUNT - 1, same = a && a.answer === top.answer, tier = (m + (hinted && a ? 100 : 0)) / 100, z = zoneOf(tier * 100);
+  const missed = q.answers.filter(x => x.rarity_tier >= 7 && x !== top && (!a || x.answer !== a.answer)).sort((x, y) => y.rarity_tier - x.rarity_tier || (parseInt(hashStr(x.answer), 36) % 97) - (parseInt(hashStr(y.answer), 36) % 97)).slice(0, 3);
+  const tagHtml = a && a.tag === 'Too Clever' ? `<span class="tag clever">Too Clever</span>` : '';
   $('stage').innerHTML = `
     <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(q.category)}</span>
     <h2 style="font-size:19px;margin:10px 0 14px" class="mute">${esc(q.prompt)}</h2>
@@ -1539,8 +1382,9 @@ function reveal(q, a, m, fresh, live){
     <div class="result">
       <div class="mute" style="font-size:14px">You answered</div>
       <div style="font-size:22px;font-weight:700;margin-bottom:8px">${esc(a.answer)}</div>
-      <div class="m" style="--zc:${z.c}">+${fmt(m)}m</div>
-      <div class="row"><span class="zone" style="--zc:${z.c};--zt:${z.t || '#fff'}">${esc(z.name)}</span>${tagHtml}</div>
+      <div class="mrow">${iconSvg(tierOf(tier).name, 52)}<div class="m" style="--zc:${z.c}">+${fmt(m)}m</div></div>
+      ${hinted ? `<div class="mute" style="font-size:13px;margin:-4px 0 6px">−100m for the hint</div>` : ''}
+      <div class="row">${tierBadge(tier)}${tagHtml}${run.twist ? `<span class="zone" style="--zc:#c8a26a;--zt:#1a120d">+${tier} ${twistOf().unit.replace(/s$/, '')}${tier === 1 ? '' : 's'}</span>` : `<span class="zone" style="--zc:${z.c};--zt:${z.t || '#fff'}">${esc(z.name)}</span>`}</div>
       <div class="pips" aria-label="Rarity tier ${tier} of 10">${Array.from({length:10}, (_, j) => `<i style="${j < tier ? `background:${zoneOf((j + 1) * 100).c}` : ''}"></i>`).join('')}</div>
       <div class="mute" style="font-size:13px">Rarity tier ${tier} of 10${live && live.n >= LIVE_MIN ? ' · live score' : ''}</div>
       ${live ? `<p class="live" id="live">${live.pending ? 'Checking what other players said…' : esc(liveLine(a, live))}</p>` : ''}
@@ -1553,17 +1397,29 @@ function reveal(q, a, m, fresh, live){
       <b>${esc(top.answer)}</b>
       ${top.note ? `<p>${esc(top.note)}</p>` : ''}
     </div>
-    <button class="primary" id="nx" type="button">${last ? 'See Dig Summary' : 'Next Question'}</button>`;
+    ${missed.length ? `<div class="missed"><div class="mute" style="font-size:13px">Other deep answers you could have struck</div><ul>${missed.map(x => `<li>${iconSvg(tierOf(x.rarity_tier).name, 16)}<b>${esc(x.answer)}</b> <span class="mute">tier ${x.rarity_tier}</span></li>`).join('')}</ul></div>` : ''}
+    <button class="primary" id="nx" type="button">${last ? 'See Dig Summary' : 'Next Question'}</button>
+    ${run.mode === 'theme' && !last ? `<button class="ghost" type="button" data-go="home">Pause pack — progress is saved</button>` : ''}`;
+  bindHub();
   $('nx').onclick = () => last ? finish() : ask(qi + 1);
   $('nx').focus({preventScroll:true});
 }
 
 function finish(){
   if (!st.done){
+    sfx.fanfare();
     st.done = true; st.total = total();
     if (run.mode === 'daily'){
       const s = store.get(STREAK_KEY) || {count:0, last:null};
-      if (s.last !== today) store.set(STREAK_KEY, {count:s.last === yesterday ? s.count + 1 : 1, last:today, prev:{count:s.count, last:s.last}});
+      if (s.last !== today){
+        const prev = {count:s.count, last:s.last, freezes:s.freezes || 0}; let freezes = s.freezes || 0, count;
+        if (s.last === yesterday) count = s.count + 1;
+        else if (s.last === twoDaysAgo && freezes > 0){ count = s.count + 1; freezes--; st.usedFreeze = true; }
+        else count = 1;
+        if (count % 7 === 0 && freezes < 2){ freezes++; st.earnedFreeze = true; }
+        store.set(STREAK_KEY, {count, last:today, freezes, prev});
+      }
+      track('daily-complete');
       if (LIVE) submitScore('daily', today);
     }
     if (run.mode === 'class' && LIVE && run.code) submitScore('class:' + run.code, '2000-01-01');
@@ -1575,44 +1431,83 @@ function finish(){
 const submitScore = (room, day) => api('scores?on_conflict=room,day,player', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal',
   body:{room, day, player:PLAYER, name:myName() || 'Anonymous digger', depth:total(), zones:st.answers.map(a => zoneOf(a.m).e).join('')}}).catch(() => {});
 
+// Every accepted answer for each prompt, revealed once the dig is over
+function allAnswers(){
+  return dive.map((q, i) => {
+    const mine = (st.answers[i] || {}).a, list = q.answers.slice().sort((x, y) => y.rarity_tier - x.rarity_tier || x.answer.localeCompare(y.answer));
+    return `<details><summary><span class="qn">Q${i + 1}</span><span>${esc(q.prompt)}</span><span class="cnt">${list.length}</span></summary>
+      <ol>${list.map(a => { const z = zoneOf(a.rarity_tier * 100);
+        return `<li class="${a.answer === mine ? 'me' : ''}">${iconSvg(tierOf(a.rarity_tier).name, 16)}<span>${esc(a.answer)}${a.answer === mine ? ' <b>← you</b>' : ''}${a.tag === 'Too Clever' ? ` <em class="tc">Too Clever</em>` : a.tag ? ` <em class="re">Specimen</em>` : ''}${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><span class="n">${fmt(a.rarity_tier * 100)}m</span></li>`; }).join('')}</ol></details>`;
+  }).join('');
+}
 let shotUrl = null, shotBlob = null;
 function summary(){
   hud(); resetTimerUI(false);
   $('hQ').innerHTML = `${QCOUNT} <span>/ ${QCOUNT}</span>`;
-  const t = total(), rank = rankOf(t), daily = run.mode === 'daily', best = run.bestKey ? store.get(run.bestKey) || t : 0;
+  const t = total(), daily = run.mode === 'daily', best = run.bestKey ? store.get(run.bestKey) || t : 0, tw = !!run.twist, tiles = fossilTarget(), rank = tw ? fossilRank(tiles) : rankOf(t);
   const rows = dive.map((q, i) => {
     const a = st.answers[i] || {a:null, m:0}, z = zoneOf(a.m);
-    return `<tr><td>${i + 1}</td><td><span class="dot" style="background:${z.c}"></span>${a.a ? esc(a.a) : '<span class="mute">Time’s up</span>'}<small>Deepest: ${esc(topOf(q).answer)}</small></td><td class="n">${fmt(a.m)}m</td></tr>`;
+    return `<tr><td>${i + 1}</td><td>${a.a ? iconSvg(tierOf(ansTier(a)).name, 16) : '<span class="dot" style="background:var(--z0)"></span>'}${a.a ? esc(a.a) : '<span class="mute">Time’s up</span>'}${a.a === topOf(q).answer ? '' : `<small>Deepest: ${esc(topOf(q).answer)}</small>`}</td><td class="n">${fmt(a.m)}m</td></tr>`;
   }).join('');
   $('stage').innerHTML = `
     <span class="badge" style="--cat:var(--coral)">${esc(run.label)} · complete</span>
-    <div class="big" style="margin-top:12px">${fmt(t)}m <span>/ 7,000m</span></div>
+    <div class="big" style="margin-top:12px">${tw ? `${tiles} <span>/ ${twistOf().total} ${twistOf().noun}</span>` : `${fmt(t)}m <span>/ ${fmt(QCOUNT * 1000)}m</span>`}</div>
     <div class="rank">${rank}</div>
-    <p class="mute" style="margin:0">${daily ? `Streak: ${streakNow()} day${streakNow() === 1 ? '' : 's'}` : run.bestKey ? `Your best on this pack: ${fmt(best)}m` : run.mode === 'class' ? `Class dig: ${esc(run.title)}` : 'Practice dig — your streak isn’t affected.'}</p>
+    ${daily ? `<p class="countdown" id="nxt"></p>` : ''}
+    <p class="mute" style="margin:0">${daily ? `Streak: ${streakNow()} day${streakNow() === 1 ? '' : 's'}${freezesNow() ? ` · ${freezesNow()} streak freeze${freezesNow() === 1 ? '' : 's'}` : ''}${st.usedFreeze && st.earnedFreeze ? ' — a freeze saved your streak, and you earned a new one!' : st.usedFreeze ? ' — a freeze saved your streak!' : st.earnedFreeze ? ' — you earned a streak freeze!' : ''}` : run.bestKey ? `Your best on this pack: ${fmt(best)}m` : run.mode === 'class' ? `Class dig: ${esc(run.title)}` : 'Practice dig — your streak isn’t affected.'}</p>
     <table><thead><tr><th>Q</th><th>Your answer</th><th class="n">Depth</th></tr></thead><tbody>${rows}</tbody></table>
-    ${daily && LIVE ? `<div id="board"></div>` : ''}
-    <div class="shot"><img id="shot" alt="Pixel picture of this dig: ${fmt(t)}m, ${rank}"></div>
+    ${daily && LIVE ? `<p class="pct" id="pct" aria-live="polite"></p><div id="board"></div><div id="feed"></div>` : ''}
+    ${tw ? `<button class="ghost" id="cp" type="button">Copy result</button>` : `<div class="shot"><img id="shot" alt="Pixel picture of this dig: ${fmt(t)}m, ${rank}"></div>
     <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy Dig Card</button></div>
-    <p class="tiny">Or long-press / right-click the picture to save it.</p>
+    <p class="tiny">Or long-press / right-click the picture to save it.</p>`}
     <span class="copied" id="cpd" role="status"></span>
+    ${(st.suggest || []).length ? `<div class="made"><b>Your suggested answers</b><p class="mute" style="font-size:15px;margin:4px 0 8px">${(st.suggest || []).map(s => `${esc(s.v)} <small>(for “${esc(s.prompt)}”)</small>`).join('<br>')}</p>${LIVE ? '<p class="tiny" style="text-align:left;margin:0">Sent for review — thanks for helping improve Element.</p>' : '<button class="ghost" id="sendSug" type="button">Send them to the Element team</button><span class="copied" id="sugMsg" role="status"></span>'}</div>` : ''}
+    <h3 class="h3">All answers</h3>
+    <p class="mute" style="font-size:15px;margin:0 0 8px">Every answer that counted, deepest first. Tap a question to open it.</p>
+    <div class="allans">${allAnswers()}</div>
+    ${run.mode === 'theme' ? `<button class="primary" id="again" type="button" style="margin-top:8px">Restart this pack</button>` : ''}
     ${run.mode === 'pack' || run.mode === 'random' ? `<button class="primary" id="again" type="button" style="margin-top:8px">Play again</button>` : ''}
     ${daily ? hub() : `<button class="ghost" type="button" data-go="home">Back to today’s dig</button>`}
-    ${daily ? `<p class="next" id="nxt"></p>` : ''}`;
-  $('cp').onclick = () => copyText(shareText(), $('cpd'));
-  $('shareImg').onclick = shareImage;
-  if ($('again')) $('again').onclick = () => run.replay();
+    ${installCard()}`;
+  $('cp').onclick = () => { copyText(shareText(), $('cpd')); track('copy-card'); };
+  bindInstall();
+  if ($('sendSug')) $('sendSug').onclick = async () => { await copyText('Missing answers for Element:\n' + suggestText(), $('sugMsg')); $('sugMsg').textContent = 'Copied — paste them into the feedback form that just opened.'; open(FEEDBACK_URL, '_blank', 'noopener'); };
+  if ($('shareImg')) $('shareImg').onclick = shareImage;
+  if ($('again')) $('again').onclick = () => { if (run.mode === 'theme'){ store.del(run.key); startRun(themeRun(run.pack)); } else run.replay(); };
   bindHub(summary);
   shotBlob = null;
-  renderShare().then(b => { shotBlob = b; if (shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(b); const im = $('shot'); if (im) im.src = shotUrl; });
+  if (!tw) renderShare().then(b => { shotBlob = b; if (shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(b); const im = $('shot'); if (im) im.src = shotUrl; });
   if (daily){
     const tickNext = () => {
       const now = new Date(), mid = new Date(now); mid.setHours(24, 0, 0, 0);
       const ms = mid - now, h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-      const el = $('nxt'); if (el) el.textContent = `Next dig in ${h}h ${pad(m)}m.`;
+      const el = $('nxt'); if (el) el.textContent = `Next dig in ${h}h ${pad(m)}m`;
     };
     tickNext(); clearInterval(window.__lr); window.__lr = setInterval(tickNext, 30000);
-    if (LIVE) miniBoards();
+    if (LIVE){ miniBoards(); liveExtras(); }
   }
+}
+// Daily summary extras: your percentile among today's players, and the rarest answers anyone gave today
+const FEED_MIN = 20;
+async function liveExtras(){
+  const t = total();
+  try {
+    const [r] = await rpc('daily_rank', {p_day:today, p_depth:t, p_player:PLAYER}, 5000) || [], el = $('pct');
+    if (el && r){ const n = Number(r.players), b = Number(r.below);
+      el.innerHTML = n < 5 ? `You’re one of the first diggers today — check back later to see how you compare.`
+        : `You dug deeper than <b>${Math.round(b / n * 100)}%</b> of ${fmt(n)} players today.`; }
+  } catch(e){}
+  try {
+    const rows = await rpc('day_answers', {p_day:today}, 5000) || [], el = $('feed'); if (!el) return;
+    const byQ = {}; rows.forEach(r => { (byQ[r.qid] = byQ[r.qid] || {tot:0, list:[]}); byQ[r.qid].tot += Number(r.n); if (r.answer) byQ[r.qid].list.push(r); });
+    const picks = [];
+    dive.forEach((q, i) => { const g = byQ[q.id]; if (!g || g.tot < FEED_MIN) return;
+      g.list.forEach(r => picks.push({i, q, answer:r.answer, n:Number(r.n), pct:Number(r.n) / g.tot * 100})); });
+    picks.sort((a, b) => a.pct - b.pct || a.n - b.n);
+    const top = picks.slice(0, 5);
+    el.innerHTML = `<div class="feed"><b>Today’s rarest answers</b>${top.length ? `<ol>${top.map(p => `<li><span>${esc(p.answer)}</span><small>Q${p.i + 1} · ${p.pct < 1 ? 'under 1%' : Math.round(p.pct) + '%'} of players</small></li>`).join('')}</ol>`
+      : `<p class="mute" style="font-size:15px;margin:4px 0 0">Not enough players yet — the rarest answers show once ${FEED_MIN} people have answered a question.</p>`}</div>`;
+  } catch(e){}
 }
 // On the daily summary, show a compact leaderboard for each of your groups
 async function miniBoards(){
@@ -1660,21 +1555,26 @@ function showPacks(){
     <span class="badge" style="--cat:#2f9e6a">Practice packs</span>
     <h2>Dig as much as you like</h2>
     <p class="mute">Seven shuffled questions from one subject, or a random mix. Practice digs don’t change your streak — but Rare Earth specimens still count.</p>
+    <h3 class="h3">Themed packs</h3>
+    <ul class="list packs">${THEME_PACKS.map(P => { const s = store.get(`labrare:tpack:${P.id}`), n = pack_dives.filter(q => q.pack === P.id).length + daily_dives.filter(q => q.category === P.bankCat).length, done = s && s.answers ? s.answers.length : 0, tl = s && s.answers ? s.answers.reduce((a, b) => a + Math.round(b.m / 100), 0) : 0;
+      return `<li style="--cat:${CAT[P.bankCat]}"><div><b>${esc(P.name)}</b><span>${n} questions · ${TWISTS[P.twist].line}${done ? ` · ${s.done ? 'complete' : `${done}/${n} answered`}, ${Math.min(tl, TWISTS[P.twist].total)}/${TWISTS[P.twist].total} ${TWISTS[P.twist].unit}` : ''}</span></div><button class="ghost sm" type="button" data-theme="${P.id}">${done && !s.done ? 'Resume' : s && s.done ? 'View' : 'Play'}</button></li>`; }).join('')}</ul>
+    <h3 class="h3">Quick packs · 7 questions</h3>
     <ul class="list packs">
       <li style="--cat:var(--coral)"><div><b>Random dig</b><span>One question from every subject${rb ? ` · best ${fmt(rb)}m` : ''}</span></div><button class="ghost sm" type="button" data-pack="__random">Play</button></li>
       ${packs.map(p => `<li style="--cat:${CAT[p.id]}"><div><b>${esc(p.name)}</b><span>${p.n} questions${p.best ? ` · best ${fmt(p.best)}m` : ''}</span></div><button class="ghost sm" type="button" data-pack="${esc(p.id)}">Play</button></li>`).join('')}
     </ul>
     <button class="primary" type="button" data-go="home">Back to today’s dig</button>`;
   $('stage').querySelectorAll('[data-pack]').forEach(b => b.onclick = () => startPack(b.dataset.pack));
+  $('stage').querySelectorAll('[data-theme]').forEach(b => b.onclick = () => startRun(themeRun(THEME_PACKS.find(P => P.id === b.dataset.theme))));
   bindHub();
 }
 function startPack(id){
   let qs, name;
   if (id === '__random'){ name = 'Random dig'; qs = shuffle(CATS).map(c => shuffle(daily_dives.filter(q => q.category === c))[0]); }
-  else { name = `${id} pack`; const pool = shuffle(daily_dives.filter(q => q.category === id)); qs = pool.slice(0, QCOUNT); if (qs.length < QCOUNT) qs = qs.concat(shuffle(daily_dives.filter(q => !qs.includes(q))).slice(0, QCOUNT - qs.length)); }
+  else { name = `${id} pack`; const pool = shuffle(daily_dives.filter(q => q.category === id)); qs = pool.slice(0, DIGQ); if (qs.length < DIGQ) qs = qs.concat(shuffle(daily_dives.filter(q => !qs.includes(q))).slice(0, DIGQ - qs.length)); }
   startRun({mode:id === '__random' ? 'random' : 'pack', key:null, bestKey:`labrare:pack:${id === '__random' ? 'random' : id}`, label:name, title:name,
     desc:id === '__random' ? 'One question from every subject, shuffled fresh each time.' : `Seven ${id} questions, shuffled.`,
-    questions:qs.slice(0, QCOUNT).map(q => bankQ(q.id)), replay:() => startPack(id)});
+    questions:qs.slice(0, DIGQ).map(q => bankQ(q.id)), replay:() => startPack(id)});
 }
 
 /* ----- Specimen case ----- */
@@ -1683,16 +1583,16 @@ function showCase(back){
   const s = specs(), found = specCount();
   $('stage').innerHTML = `
     <span class="badge" style="--cat:#ffc928">Specimen case</span>
-    <h2>${found} of ${SPECIMENS.length} Rare Earth specimens</h2>
+    <h2>${found} of ${allSpecimens().length} Rare Earth specimens</h2>
     <p class="mute">Strike a 1,000m answer to collect its specimen. Tap one you’ve found to read its label.</p>
-    <div class="case">${SPECIMENS.map((x, i) => s[x.name]
+    <div class="case">${allSpecimens().map((x, i) => s[x.name]
       ? `<button class="tile" type="button" data-i="${i}" aria-pressed="false" style="--cat:${CAT[x.cat]}"><small>${i + 1}</small><b>${esc(sym(x.name))}</b><span>${esc(x.name)}</span></button>`
       : `<div class="tile locked" style="--cat:${CAT[x.cat]}" aria-label="Undiscovered ${esc(x.cat)} specimen"><small>${i + 1}</small><b>?</b><span>${esc(x.cat)}</span></div>`).join('')}</div>
     <div class="spec" id="spec" aria-live="polite"></div>
     <button class="primary" id="back" type="button">Back</button>`;
   $('stage').querySelectorAll('button.tile').forEach(b => b.onclick = () => {
     $('stage').querySelectorAll('button.tile').forEach(o => o.setAttribute('aria-pressed', o === b));
-    const x = SPECIMENS[+b.dataset.i];
+    const x = allSpecimens()[+b.dataset.i];
     $('spec').innerHTML = `<div><b>${esc(x.name)}</b> · ${esc(x.cat)}<br><span class="mute">Found ${esc(s[x.name].date)}</span><p style="margin:6px 0 0">${esc(x.note)}</p></div>`;
   });
   $('back').onclick = back;
@@ -1779,8 +1679,8 @@ function showJoin(code){
 function classRun(dig, code, idKey){
   const qs = (dig.q || []).map((x, i) => x.bank ? bankQ(x.bank)
     : {id:`c${i}`, category:x.cat || 'Earth Science', prompt:x.prompt, answers:(x.a || []).map(([answer, tier, al]) => ({answer, rarity_tier:tier, tag:null, aliases:al || [], note:''}))})
-    .filter(q => q && q.answers && q.answers.length).slice(0, QCOUNT);
-  if (qs.length < QCOUNT) return null;
+    .filter(q => q && q.answers && q.answers.length).slice(0, DIGQ);
+  if (qs.length < DIGQ) return null;
   return {mode:'class', key:`labrare:class:${idKey}`, code, label:'Class dig', title:dig.name || 'Class dig',
     desc:'Your teacher made this dig. You get one attempt — think of the rarest correct answers you can.', questions:qs};
 }
@@ -1793,7 +1693,7 @@ function showBuilder(){
     <h2>Make a class dig</h2>
     <p class="mute">Pick seven questions from the bank or write your own, then share one link with your class. ${LIVE ? 'You’ll get a short code and can see every student’s depth.' : 'Students play in their browser — no accounts.'}</p>
     <label class="lbl" for="cName">Class or dig name</label><input type="text" id="cName" maxlength="40" placeholder="e.g. Year 9 · Cells unit">
-    ${Array.from({length:QCOUNT}, (_, i) => `
+    ${Array.from({length:DIGQ}, (_, i) => `
       <fieldset class="slot"><legend>Question ${i + 1}</legend>
         <select id="s${i}" aria-label="Question ${i + 1} source">${opts.replace(`value="${pre[i]}"`, `value="${pre[i]}" selected`)}<option value="own">✎ Write my own question</option></select>
         <div class="own" id="o${i}" hidden>
@@ -1809,11 +1709,11 @@ function showBuilder(){
     <div id="cOut"></div>
     ${LIVE ? `<h3 class="h3">See results for a class</h3><div class="inline"><input type="text" id="rCode" maxlength="8" placeholder="Class code" autocapitalize="characters"><button class="ghost sm" id="rGo" type="button">View</button></div>` : ''}
     <button class="ghost" type="button" data-go="home">Back to today’s dig</button>`;
-  for (let i = 0; i < QCOUNT; i++) $('s' + i).onchange = e => { $('o' + i).hidden = e.target.value !== 'own'; };
+  for (let i = 0; i < DIGQ; i++) $('s' + i).onchange = e => { $('o' + i).hidden = e.target.value !== 'own'; };
   const msg = t => { $('cMsg').textContent = t; };
   $('cMake').onclick = async () => {
     const name = $('cName').value.trim() || 'Class dig', q = [];
-    for (let i = 0; i < QCOUNT; i++){
+    for (let i = 0; i < DIGQ; i++){
       const v = $('s' + i).value;
       if (v !== 'own'){ q.push({bank:v}); continue; }
       const prompt = $('p' + i).value.trim(), lines = $('a' + i).value.split('\n').map(s => s.trim()).filter(Boolean);
@@ -1894,7 +1794,7 @@ function renderShare(){
   g.fillStyle = 'rgba(26,18,13,.88)'; g.fillRect(bx, by, bw, bh);
   g.fillStyle = '#000'; g.fillRect(bx - 1, by, 1, bh); g.fillRect(bx + bw, by, 1, bh); g.fillRect(bx, by - 1, bw, 1); g.fillRect(bx, by + bh, bw, 1);
   ptext(g, 'DEPTHS', bx + 8, by + 7, 1, '#c2b2a3');
-  st.answers.forEach((a, i) => { const yy = by + 22 + i * 13; g.fillStyle = zoneOf(a.m).hex; g.fillRect(bx + 8, yy, 7, 7); ptext(g, `Q${i + 1} ${a.m}M`, bx + 20, yy, 1, '#ffffff'); });
+  st.answers.forEach((a, i) => { const yy = by + 22 + i * 13; if (a.a) drawIcon(g, tierOf(ansTier(a)).name, bx + 5, yy - 3); else { g.fillStyle = '#9a9087'; g.fillRect(bx + 7, yy + 3, 7, 1); } ptext(g, `Q${i + 1} ${a.m}M`, bx + 20, yy, 1, '#ffffff'); });
   g.fillStyle = '#000'; g.fillRect(x0, y0 - 2, w, 2); g.fillRect(x0, y0 + h, w, 2); g.fillRect(x0 - 2, y0, 2, h); g.fillRect(x0 + w, y0, 2, h);
   // results
   const big = `${fmt(t)}M`; ptext(g, big, 12, 390, 4, '#ffffff', '#5e381c'); ptext(g, 'OF 7,000M', 18 + pw(big, 4), 412, 1, '#c2b2a3');
@@ -1906,9 +1806,11 @@ function renderShare(){
 }
 const shareText = () => {
   const t = total();
+  if (run.twist){ const T = twistOf(); return [`Element · ${run.label}`, `${T.emoji} ${T.verb} ${fossilTarget()}/${T.total} ${T.unit} — ${fossilRank(fossilTarget())}`, T.ask, SITE].join('\n'); }
   return [run.mode === 'daily' ? `Element Daily Dig #${digNo} · ${today}` : `Element · ${run.label}`, `⛏️ ${fmt(t)}m / 7,000m — ${rankOf(t)}`, st.answers.map(a => zoneOf(a.m).e).join(''), run.mode === 'daily' ? `🔥 Streak: ${streakNow()}` : '', 'Can you dig deeper?', SITE].filter(Boolean).join('\n');
 };
 async function shareImage(){
+  track('share-image');
   const msg = $('cpd');
   if (!shotBlob) shotBlob = await renderShare();
   const file = new File([shotBlob], `element-dig-${today}.png`, {type:'image/png'});
@@ -1925,6 +1827,13 @@ $('date').textContent = new Date().toLocaleDateString(undefined, {weekday:'short
 $('reset').hidden = !SHOW_RESET;
 addEventListener('hashchange', () => { $('reset').hidden = location.hash !== '#qa'; });
 $('teachBtn').onclick = showBuilder;
+paintSnd();
+$('sndBtn').onclick = () => { SND.on = !SND.on; store.set('labrare:sound', SND.on); paintSnd(); if (SND.on) sfx.pass(); };
+$('musBtn').onclick = () => { SND.music = !SND.music; store.set('labrare:music', SND.music); paintSnd(); if (SND.music) music.start(); else music.stop(); };
+// Button blips everywhere (buttons with their own sound skip it)
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !['sub', 'sndBtn', 'musBtn'].includes(b.id)) sfx.click(); });
+document.addEventListener('input', e => { if (e.target.id === 'in') sfx.type(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.stop(); else if (SND.music && SND.ctx) music.start(); });
 $('reset').onclick = () => {
   stopTimer(); store.del(DIVE_KEY);
   const s = store.get(STREAK_KEY);
@@ -1933,10 +1842,14 @@ $('reset').onclick = () => {
 };
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeCanvases, 120); });
 
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude|anthropic/i.test(location.hostname))
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 async function boot(){
   dailyRun = {mode:'daily', key:DIVE_KEY, label:`Daily Dig #${digNo}`, title:'How deep can your science go?',
     desc:'Seven questions, each with many right answers. The rarer yours, the deeper your drill goes. Can you reach the inner core?',
     questions:await DataSource.getDive(today)};
+  if (dayTheme[today]){ dailyRun.theme = dayTheme[today]; dailyRun.title = `Theme day: ${dayTheme[today]}`;
+    dailyRun.desc = `Every question today is about ${dayTheme[today].toLowerCase()}. Seven questions, many right answers — the rarer yours, the deeper you go.`; }
   const h = location.hash; let m;
   if ((m = h.match(/^#classdata-([A-Za-z0-9_-]+)$/))){
     try { const r = classRun(JSON.parse(b64d(m[1])), null, hashStr(m[1])); if (r) return startRun(r); } catch(e){}
