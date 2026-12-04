@@ -1,0 +1,28 @@
+/* Element offline support.
+   - The page, question bank and icons: cache first, refreshed in the background.
+   - Day files (days/*.json): network first, cached copy when offline.
+   Bump VERSION whenever index.html or questions.js changes. */
+const VERSION = 'element-v9';
+const CORE = ['./', 'index.html', 'questions.js?v=9', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return; // fonts, analytics and Supabase go straight to the network
+  if (url.pathname.includes('/days/')){
+    e.respondWith(fetch(req).then(r => { if (r.ok){ const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })
+      .catch(() => caches.match(req).then(r => r || new Response('null', {status:404, headers:{'Content-Type':'application/json'}}))));
+    return;
+  }
+  e.respondWith(caches.match(req, {ignoreSearch:req.mode === 'navigate'}).then(hit => {
+    const net = fetch(req).then(r => { if (r.ok){ const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; }).catch(() => hit);
+    return hit || net;
+  }));
+});
