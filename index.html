@@ -37,6 +37,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.allans .tg{margin:0 10px 10px;padding:0 0 4px;border-left:4px solid var(--tc)}
+.allans .tg h4{display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;font-size:15px;background:color-mix(in srgb,var(--tc) 16%,transparent)}
+.allans .tg h4 em{font-style:normal;font-size:13px;color:var(--mute);flex:1}.allans .tg h4 i{font-style:normal;font-size:13px;color:var(--mute)}
+.allans .tg ul{list-style:none;margin:0;padding:2px 10px 0 12px}
+.allans .tg li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.allans .tg li .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.allans .tg li:last-child{border-bottom:0}
+.allans .tg li small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.allans summary small.you{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .chal{margin:10px 0 12px;padding:10px 12px;font-size:16px;background:#fff6d6;color:#1a120d;box-shadow:inset 0 0 0 2px #ffc928}
 .sharepv{margin:10px 0 6px;padding:10px 12px;font:14px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
 .dym{display:block;width:100%;margin:0 0 10px;padding:10px 12px;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:0;box-shadow:inset 0 0 0 2px var(--coral);cursor:pointer}
@@ -189,6 +198,7 @@ select:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .allans li small{display:block;font-size:14px;color:var(--mute);margin-top:2px;line-height:1.35}
 .allans li em{font-style:normal;font-size:13px;padding:0 6px;border:2px solid var(--coral);color:var(--coral);white-space:nowrap}
 .allans li em.tc{border-color:#2f8fd0;color:#2f8fd0}
+.locked{opacity:.75}.locked b{font-weight:700}
 .allans li.me{background:light-dark(#fff6d6,#3a2c12);margin:0 -12px;padding:8px 12px}
 .allans li .n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .board li small{display:block;font-size:12px;letter-spacing:-1px;margin-top:2px}
@@ -289,7 +299,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=18"></script>
+<script src="questions.js?v=20"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -299,6 +309,9 @@ const FEEDBACK_URL = '';  // ← optional: a feedback form or mailto: link (the 
 const GOATCOUNTER = 'elementio';  // ← optional visit counts: sign up free at goatcounter.com and put your code here, e.g. 'element' for element.goatcounter.com
 const SHARE_URL = 'https://e11ementio.github.io/';     // ← public URL used on Dig Cards and the share image
 const SHOW_RESET = location.hash === '#qa';            // QA reset shows only at yoursite/#qa
+/* Themed packs are locked for now (to be sold later). Players see them as “coming soon”; #qa on the address unlocks them for testing.
+   Set to false to open them to everyone. */
+const PACKS_LOCKED = true;
 const SECONDS = 25, LAUNCH = '2026-12-01', DIGQ = 7;
 let QCOUNT = 7;
 
@@ -337,6 +350,7 @@ SEED.forEach(d => d.questions.forEach((q, i) => {
 /* THEME_PACKS (the themed pack questions) lives in questions.js with SEED. */
 
 /* ================= THEMED PACK: SKELETON EXCAVATION ================= */
+const packsOpen = () => !PACKS_LOCKED || SHOW_RESET;
 const pack_dives = [];
 THEME_PACKS.forEach(P => P.questions.forEach((q, i) => {
   const id = `pack-${P.id}-${i + 1}`;
@@ -389,7 +403,7 @@ const DataSource = {
         const slots = [...new Set(daily_dives.map(q => q.slot))].filter(s => typeof s === 'number'), used = new Set(), n = dayNum(dateKey) - dayNum(NOREPEAT_FROM);
         for (let d = dayNum(LAUNCH); d < dayNum(REMIX_FROM); d++) daily_dives.filter(q => q.slot === slots[d % slots.length]).forEach(q => used.add(q.id));
         qs = CATS.map((c, ci) => {
-          const pool = daily_dives.filter(q => q.category === c && q.slot !== undefined).concat(pack_dives.filter(q => q.category === c));
+          const pool = daily_dives.filter(q => q.category === c && q.slot !== undefined).concat(PACKS_LOCKED && dayNum(dateKey) >= dayNum('2026-12-07') ? [] : pack_dives.filter(q => q.category === c));
           const r = mulberry(9001 + ci * 131), order = pool.map(q => ({q, k:(used.has(q.id) ? 1 : 0) + r()})).sort((a, b) => a.k - b.k).map(x => x.q);
           const lap = Math.floor(n / order.length), q = lap ? order.slice().sort((a, b) => hashStr(a.id + lap) < hashStr(b.id + lap) ? -1 : 1)[n % order.length] : order[n % order.length];
           return {...q, position:ci + 1};
@@ -405,7 +419,7 @@ const DataSource = {
   // Every Rare Earth answer = one collectible specimen
   specimens(){
     const byId = Object.fromEntries(daily_dives.concat(pack_dives).map(q => [q.id, q]));
-    return dive_answers.filter(a => a.tag === 'Rare Earth').map(a => ({name:a.answer, note:a.note, cat:byId[a.dive_id].category}));
+    return dive_answers.filter(a => a.tag === 'Rare Earth' && byId[a.dive_id] && (packsOpen() || !byId[a.dive_id].pack)).map(a => ({name:a.answer, note:a.note, cat:byId[a.dive_id].category}));
   }
 };
 if (SHOW_RESET) window.__qa = {DataSource, buildIndex, match, closeTo, bankQ:id => bankQ(id), dive_answers, daily_dives, pack_dives};
@@ -947,7 +961,7 @@ function showHelp(back){
     <h3 class="h3">More ways to play</h3>
     <ul class="rules" style="padding-left:20px">
       <li><b>Archive</b> — replay days you missed.</li>
-      <li><b>Practice packs</b> — unlimited digs by subject, plus themed packs like <i>The Human Body</i>, <i>The Periodic Table</i>, <i>Deep Space</i>, <i>Volcanoes &amp; Earthquakes</i> and <i>Microbes</i>.</li>
+      <li><b>Practice packs</b> — unlimited digs by subject, plus themed packs (coming soon).</li>
       <li><b>Party mode</b> — pass one phone around; answer before the magma bomb blows.</li>
       <li><b>Stats</b> — your streaks, best digs and tier breakdown.</li>
     </ul>
@@ -978,8 +992,8 @@ const BADGES = [
   {id:'d4000', t:'Mantle Reached', d:'Score 4,000m or more in a daily dig.', i:'Fossil', ok:x => x.best >= 4000},
   {id:'d6500', t:'Core Legend', d:'Score 6,500m or more in a daily dig.', i:'Rare Earth', ok:x => x.best >= 6500},
   {id:'pure', t:'No Help Needed', d:'Finish a daily dig with no hints and no time-outs.', i:'Fossil', ok:x => x.pure},
-  {id:'pack1', t:'Pack Finisher', d:'Complete a themed pack.', i:'Crystal', ok:x => x.packs >= 1},
-  {id:'packAll', t:'Completionist', d:'Complete every themed pack.', i:'Rare Earth', ok:x => x.packs >= THEME_PACKS.length},
+  ...(PACKS_LOCKED ? [] : [{id:'pack1', t:'Pack Finisher', d:'Complete a themed pack.', i:'Crystal', ok:x => x.packs >= 1},
+  {id:'packAll', t:'Completionist', d:'Complete every themed pack.', i:'Rare Earth', ok:x => x.packs >= THEME_PACKS.length}]),
   {id:'wk1', t:'Challenger', d:'Finish a Weekly Challenge.', i:'Fossil', ok:x => x.wk.length >= 1},
   {id:'wk3000', t:'Rare Hunter', d:'Score 3,000m or more in a Weekly Challenge.', i:'Rare Earth', ok:x => x.wk.some(v => v >= 3000)},
   {id:'party', t:'Party Starter', d:'Play a round of party mode.', i:'Pebble', ok:x => x.party},
@@ -1413,7 +1427,7 @@ const weekStart = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.get
 const WEEK_KEY = `labrare:weekly:${weekStart}`;
 function weeklyRun(){
   const r = mulberry(dayNum(weekStart) * 7 + 3), order = CATS.slice();
-  const qs = order.map(c => { const pool = daily_dives.filter(q => q.category === c).concat(pack_dives.filter(q => q.category === c)); return pool[r() * pool.length | 0]; });
+  const qs = order.map(c => { const pool = daily_dives.filter(q => q.category === c).concat(packsOpen() ? pack_dives.filter(q => q.category === c) : []); return pool[r() * pool.length | 0]; });
   const nice = new Date(weekStart + 'T12:00:00').toLocaleDateString(undefined, {day:'numeric', month:'short'});
   return {mode:'weekly', key:WEEK_KEY, hard:true, secs:15, label:`Weekly Challenge · from ${nice}`, title:'The Weekly Challenge',
     desc:'Seven tougher questions, one attempt, new every Saturday. Only 15 seconds each, no hints — and common answers (tiers 1–3) score nothing. Dig for the rare stuff.',
@@ -1754,10 +1768,13 @@ const submitScore = (room, day) => api('scores?on_conflict=room,day,player', {me
 // Every accepted answer for each prompt, revealed once the dig is over
 function allAnswers(){
   return dive.map((q, i) => {
-    const mine = (st.answers[i] || {}).a, list = q.answers.slice().sort((x, y) => y.rarity_tier - x.rarity_tier || x.answer.localeCompare(y.answer));
-    return `<details><summary><span class="qn">Q${i + 1}</span><span>${esc(q.prompt)}</span><span class="cnt">${list.length}</span></summary>
-      <ol>${list.map(a => { const z = zoneOf(a.rarity_tier * 100);
-        return `<li class="${a.answer === mine ? 'me' : ''}">${iconSvg(tierOf(a.rarity_tier).name, 16)}<span>${esc(a.answer)}${a.answer === mine ? ' <b>← you</b>' : ''}${a.tag === 'Too Clever' ? ` <em class="tc">Too Clever</em>` : a.tag ? ` <em class="re">Specimen</em>` : ''}${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><span class="n">${fmt(a.rarity_tier * 100)}m</span></li>`; }).join('')}</ol></details>`;
+    const mine = (st.answers[i] || {}).a, mineA = q.answers.find(a => a.answer === mine);
+    const GROUPS = [{lo:10, hi:10, name:'Rare Earth', m:'1,000m'}, {lo:8, hi:9, name:'Very rare', m:'800–900m'}, {lo:6, hi:7, name:'Rare', m:'600–700m'}, {lo:4, hi:5, name:'Uncommon', m:'400–500m'}, {lo:1, hi:3, name:'Common', m:'100–300m'}];
+    const groups = GROUPS.map(G => ({...G, list:q.answers.filter(a => a.rarity_tier >= G.lo && a.rarity_tier <= G.hi).sort((x, y) => y.rarity_tier - x.rarity_tier || x.answer.localeCompare(y.answer))})).filter(G => G.list.length);
+    const li = a => `<li class="${a.answer === mine ? 'me' : ''}"><span class="d">${fmt(a.rarity_tier * 100)}m</span><span>${esc(a.answer)}${a.answer === mine ? ' <b>← you</b>' : ''}${a.tag === 'Too Clever' ? ` <em class="tc">Too Clever</em>` : a.tag ? ` <em class="re">Specimen</em>` : ''}${a.note ? `<small>${esc(a.note)}</small>` : ''}</span></li>`;
+    return `<details${i === 0 ? ' open' : ''}><summary><span class="qn">Q${i + 1}</span><span>${esc(q.prompt)}${mineA ? `<small class="you">You: ${esc(mine)} · ${fmt(mineA.rarity_tier * 100)}m</small>` : `<small class="you">You: no answer</small>`}</span><span class="cnt">${q.answers.length}</span></summary>
+      ${groups.map(G => { const T = tierOf(G.hi);
+        return `<div class="tg" style="--tc:${T.c}"><h4>${iconSvg(T.name, 18)}<span>${G.name}</span><em>${G.m}</em><i>${G.list.length}</i></h4><ul>${G.list.map(li).join('')}</ul></div>`; }).join('')}</details>`;
   }).join('');
 }
 let shotUrl = null, shotBlob = null;
@@ -1788,7 +1805,7 @@ function summary(){
     <span class="copied" id="cpd" role="status"></span>
     ${(st.suggest || []).length ? `<div class="made"><b>Your suggested answers</b><p class="mute" style="font-size:15px;margin:4px 0 8px">${(st.suggest || []).map(s => `${esc(s.v)} <small>(for “${esc(s.prompt)}”)</small>`).join('<br>')}</p>${LIVE ? '<p class="tiny" style="text-align:left;margin:0">Sent for review — thanks for helping improve Element.</p>' : !FEEDBACK_URL ? '' : '<button class="ghost" id="sendSug" type="button">Send them to the Element team</button><span class="copied" id="sugMsg" role="status"></span>'}</div>` : ''}
     <h3 class="h3">All answers</h3>
-    <p class="mute" style="font-size:15px;margin:0 0 8px">Every answer that counted, deepest first. Tap a question to open it.</p>
+    <p class="mute" style="font-size:15px;margin:0 0 8px">Every answer on the list, from Rare Earth (1,000m) down to common (100–300m). Tap a question to open it.</p>
     <div class="allans">${allAnswers()}</div>
     ${run.mode === 'theme' ? `<button class="primary" id="again" type="button" style="margin-top:8px">Restart this pack</button>` : ''}
     ${run.mode === 'pack' || run.mode === 'random' ? `<button class="primary" id="again" type="button" style="margin-top:8px">Play again</button>` : ''}
@@ -1886,8 +1903,10 @@ function showPacks(){
     <span class="badge" style="--cat:#2f9e6a">Practice packs</span>
     <h2>Dig as much as you like</h2>
     <p class="mute">Seven shuffled questions from one subject, or a random mix. Practice digs don’t change your streak — but Rare Earth specimens still count.</p>
-    <h3 class="h3">Themed packs</h3>
+    <h3 class="h3">Themed packs${packsOpen() ? '' : ' <small class="mute">· coming soon</small>'}</h3>
+    ${packsOpen() ? '' : '<p class="mute" style="font-size:15px;margin:0 0 8px">Big 20–30 question packs where every rare answer reveals a hidden picture. They’re on their way.</p>'}
     <ul class="list packs">${THEME_PACKS.map(P => { const s = store.get(`labrare:tpack:${P.id}`), n = pack_dives.filter(q => q.pack === P.id).length + daily_dives.filter(q => q.category === P.bankCat).length, done = s && s.answers ? s.answers.length : 0, tl = s && s.answers ? s.answers.reduce((a, b) => a + Math.round(b.m / 100), 0) : 0;
+      if (!packsOpen()) return `<li class="locked" style="--cat:${CAT[P.bankCat]}"><div><b>🔒 ${esc(P.name)}</b><span>${n} questions · ${TWISTS[P.twist].line} · coming soon</span></div><button class="ghost sm" type="button" disabled>Soon</button></li>`;
       return `<li style="--cat:${CAT[P.bankCat]}"><div><b>${esc(P.name)}</b><span>${n} questions · ${TWISTS[P.twist].line}${done ? ` · ${s.done ? 'complete' : `${done}/${n} answered`}, ${Math.min(tl, TWISTS[P.twist].total)}/${TWISTS[P.twist].total} ${TWISTS[P.twist].unit}` : ''}</span></div><button class="ghost sm" type="button" data-theme="${P.id}">${done && !s.done ? 'Resume' : s && s.done ? 'View' : 'Play'}</button></li>`; }).join('')}</ul>
     <h3 class="h3">Quick packs · 7 questions</h3>
     <ul class="list packs">
@@ -1896,7 +1915,7 @@ function showPacks(){
     </ul>
     <button class="primary" type="button" data-go="home">Back to today’s dig</button>`;
   $('stage').querySelectorAll('[data-pack]').forEach(b => b.onclick = () => startPack(b.dataset.pack));
-  $('stage').querySelectorAll('[data-theme]').forEach(b => b.onclick = () => startRun(themeRun(THEME_PACKS.find(P => P.id === b.dataset.theme))));
+  if (packsOpen()) $('stage').querySelectorAll('[data-theme]').forEach(b => b.onclick = () => startRun(themeRun(THEME_PACKS.find(P => P.id === b.dataset.theme))));
   bindHub();
 }
 function startPack(id){

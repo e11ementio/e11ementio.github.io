@@ -46,7 +46,7 @@ Push the folder to a repository, then go to Settings → Pages → Deploy from b
 
 - **Named tiers:** every answer is a Pebble (100–300m), Fossil (400–600m), Crystal (700–900m) or Rare Earth (1,000m), each with its own pixel icon.
 - **Party mode:** pass-the-phone game for 2–10 players. Answer before the magma bomb's fuse runs out, and don't repeat an answer that's already been said. Rare answers earn lives back.
-- **Themed packs** (resumable, every 100m of rarity reveals part of a picture):
+- **Themed packs** (locked as “coming soon” while `PACKS_LOCKED = true` in `index.html`; set it to `false` to open them, or add `#qa` to the address to test them) (resumable, every 100m of rarity reveals part of a picture):
   - *The Human Body*: 30 questions; excavate a pixel skeleton (300 tiles).
   - *The Periodic Table*: 20 questions; light up all 118 elements in order.
   - *Deep Space*: 20 questions; chart 150 stars, and constellation lines join up when a constellation is complete.
