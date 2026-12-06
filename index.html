@@ -272,7 +272,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=13"></script>
+<script src="questions.js?v=14"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -752,16 +752,34 @@ const SND = {on:store.get('labrare:sound') !== false, music:(store.get('labrare:
 function actx(){
   if (!SND.ctx){
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = .9; SND.master.connect(SND.ctx.destination);
+    SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 1.5; SND.master.connect(SND.ctx.destination);
     const len = SND.ctx.sampleRate * .5, buf = SND.ctx.createBuffer(1, len, SND.ctx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     SND.noise = buf;
   }
-  if (SND.ctx.state === 'suspended') SND.ctx.resume().catch(() => {});
+  if (SND.ctx.state !== 'running') SND.ctx.resume().catch(() => {});
   return SND.ctx;
 }
 // Browsers only allow audio after a tap: unlock on the first one (and start music if it's on)
-addEventListener('pointerdown', () => { if (!SND.on && !SND.music) return; const c = actx(); if (!c) return; try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch(e){} if (SND.music) music.start(); }, {passive:true});
+// iPhones only unlock audio on a tap's *end* (touchend/click), not on touch-down, and mute Web Audio when the
+// side switch is on silent. So: unlock on every kind of gesture, ask for the "playback" audio session (Safari 17+),
+// and play a silent HTML audio clip once, which moves older iPhones onto the playback session too.
+const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQQAAAAAAAAA';
+let audioUnlocked = false;
+function unlockAudio(){
+  if (!SND.on && !SND.music) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  const c = actx(); if (!c) return;
+  if (c.state !== 'running') c.resume().catch(() => {});
+  if (!audioUnlocked){
+    audioUnlocked = true;
+    try { const a = new Audio(SILENT_WAV); a.setAttribute('playsinline', ''); a.volume = 0.01; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+    try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch(e){}
+  }
+  if (SND.music) music.start();
+}
+['touchend', 'click', 'keydown', 'pointerup'].forEach(ev => addEventListener(ev, unlockAudio, {passive:true}));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && SND.ctx && SND.ctx.state !== 'running') SND.ctx.resume().catch(() => {}); });
 function tone(f, d, type = 'square', vol = .045, when = 0, slide = 0){
   if (!SND.on) return;
   try {
