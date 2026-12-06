@@ -37,6 +37,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.chal{margin:10px 0 12px;padding:10px 12px;font-size:16px;background:#fff6d6;color:#1a120d;box-shadow:inset 0 0 0 2px #ffc928}
+.sharepv{margin:10px 0 6px;padding:10px 12px;font:14px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
 .dym{display:block;width:100%;margin:0 0 10px;padding:10px 12px;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:0;box-shadow:inset 0 0 0 2px var(--coral);cursor:pointer}
 .dym b{color:var(--coral)}.dym span{display:block;font-size:13px;color:var(--mute)}
 .hub .weekly{background:linear-gradient(90deg,#b07cff22,#ff5a1f22);font-weight:700}
@@ -287,7 +289,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=17"></script>
+<script src="questions.js?v=18"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -419,6 +421,10 @@ const dayNum = k => { const [y, m, d] = k.split('-').map(Number); return Math.ro
 const today = keyOf(new Date());
 const yesterday = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return keyOf(d); })();
 const digNo = dayNum(today) - dayNum(LAUNCH) + 1;
+// Challenge links: ?c=4200-20261206&n=Name — a friend's depth to beat
+const CHAL = (() => { try { const u = new URLSearchParams(location.search), m = (u.get('c') || '').match(/^(\d{1,4})(?:-(\d{4})(\d{2})(\d{2}))?$/); if (!m) return null;
+  return {m:Math.min(7000, +m[1]), date:m[2] ? `${m[2]}-${m[3]}-${m[4]}` : null, name:(u.get('n') || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').slice(0, 20)}; } catch(e){ return null; } })();
+const chalWho = () => CHAL.name || 'A friend';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
@@ -1572,6 +1578,7 @@ function intro(){
   $('stage').innerHTML = `
     <span class="badge" style="--cat:var(--coral)">${esc(run.label)}</span>${run.theme ? ` <span class="badge themeb">★ ${esc(run.theme)}</span>` : ''}
     <h1 style="margin:12px 0 10px">${esc(run.title)}</h1>
+    ${CHAL && daily && !resume ? `<div class="chal">🏁 <b>${esc(chalWho())}</b> dug <b>${fmt(CHAL.m)}m</b>${CHAL.date === today ? ' today' : CHAL.date ? ` on ${esc(CHAL.date)}` : ''}. Can you dig deeper?</div>` : ''}
     <p class="mute">${esc(run.desc)}</p>
     ${daily || run.mode === 'class' ? RULES : ''}${run.mode === 'weekly' && !resume ? `<ol class="rules"><li>15 seconds per question.</li><li>Tier 1–3 answers score 0m. Only rarer answers count.</li><li>No hints, and one attempt this week.</li></ol>` : ''}
     ${needName ? `<label class="lbl" for="nm">Your name (your teacher will see it)</label><input type="text" id="nm" maxlength="24" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmHint"></p>` : ''}
@@ -1664,6 +1671,7 @@ async function liveRarity(q, a, idx, fresh){
     const n = rows.reduce((s, r) => s + Number(r.n), 0), mine = a ? Number((rows.find(r => r.answer === a.answer) || {}).n || 0) : 0;
     if (qi !== idx || !st.answers[idx]) return;
     const pct = n ? mine / n * 100 : 0, info = {n, pct};
+    if (a && n >= 50 && st.answers[idx]){ st.answers[idx].p = Math.round(pct * 10) / 10; saveSt(); }
     if (a && n >= LIVE_MIN){
       const tier = tierFromPct(pct), m2 = Math.max(0, tier * 100 - (st.answers[idx].h ? 100 : 0));
       if (m2 !== st.answers[idx].m){ st.answers[idx].m = m2; st.answers[idx].t = tier; st.answers[idx].live = true; saveSt(); hud(); drillTo(total(), {gem:m2 === 1000}); info.changed = true; }
@@ -1765,6 +1773,7 @@ function summary(){
     <span class="badge" style="--cat:var(--coral)">${esc(run.label)} · complete</span>
     <div class="big" style="margin-top:12px">${tw ? `${tiles} <span>/ ${twistOf().total} ${twistOf().noun}</span>` : `${fmt(t)}m <span>/ ${fmt(QCOUNT * 1000)}m</span>`}</div>
     <div class="rank">${rank}</div>
+    ${CHAL && daily ? `<div class="chal">${t > CHAL.m ? `🏆 You beat ${esc(chalWho())}’s ${fmt(CHAL.m)}m by ${fmt(t - CHAL.m)}m!` : t === CHAL.m ? `🤝 Dead heat with ${esc(chalWho())} at ${fmt(t)}m!` : `⛏️ ${fmt(CHAL.m - t)}m short of ${esc(chalWho())}’s ${fmt(CHAL.m)}m — so close.`} Send your result back!</div>` : ''}
     ${(st.badges || []).length ? `<div class="newbadge" role="status"><b>New badge${st.badges.length > 1 ? 's' : ''} unlocked!</b>${st.badges.map(id => BADGES.find(b => b.id === id)).filter(Boolean).map(b => `<span>${iconSvg(b.i, 20)}${esc(b.t)}</span>`).join('')}</div>` : ''}
     ${daily ? `<p class="countdown" id="nxt"></p>` : ''}
     <p class="mute" style="margin:0">${daily ? `Streak: ${streakNow()} day${streakNow() === 1 ? '' : 's'}${freezesNow() ? ` · ${freezesNow()} streak freeze${freezesNow() === 1 ? '' : 's'}` : ''}${st.usedFreeze && st.earnedFreeze ? ' — a freeze saved your streak, and you earned a new one!' : st.usedFreeze ? ' — a freeze saved your streak!' : st.earnedFreeze ? ' — you earned a streak freeze!' : ''}` : run.bestKey ? `Your best on this pack: ${fmt(best)}m` : run.mode === 'class' ? `Class dig: ${esc(run.title)}` : 'Practice dig — your streak isn’t affected.'}</p>
@@ -1773,7 +1782,8 @@ function summary(){
     ${daily && LIVE ? `<p class="pct" id="pct" aria-live="polite"></p><div id="board"></div><div id="feed"></div>` : ''}
     ${tw ? '' : `<figure class="coresmp"><figcaption><b>Your core sample</b><span>One layer per answer — gold for Rare Earth, purple crystal, tan fossil, grey pebble.</span></figcaption><div id="coreSlot"></div></figure>`}
     ${tw ? `<button class="ghost" id="cp" type="button">Copy result</button>` : `<div class="shot"><img id="shot" alt="Pixel picture of this dig: ${fmt(t)}m, ${rank}"></div>
-    <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy Dig Card</button></div>
+    <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy result + challenge</button></div>
+    ${daily ? `<pre class="sharepv" aria-label="Preview of the text that gets copied">${esc(shareText())}</pre><button class="linkbtn" id="teaser" type="button">Copy a teaser post for social media</button>` : ''}
     <p class="tiny">Or long-press / right-click the picture to save it.</p>`}
     <span class="copied" id="cpd" role="status"></span>
     ${(st.suggest || []).length ? `<div class="made"><b>Your suggested answers</b><p class="mute" style="font-size:15px;margin:4px 0 8px">${(st.suggest || []).map(s => `${esc(s.v)} <small>(for “${esc(s.prompt)}”)</small>`).join('<br>')}</p>${LIVE ? '<p class="tiny" style="text-align:left;margin:0">Sent for review — thanks for helping improve Element.</p>' : !FEEDBACK_URL ? '' : '<button class="ghost" id="sendSug" type="button">Send them to the Element team</button><span class="copied" id="sugMsg" role="status"></span>'}</div>` : ''}
@@ -1784,7 +1794,10 @@ function summary(){
     ${run.mode === 'pack' || run.mode === 'random' ? `<button class="primary" id="again" type="button" style="margin-top:8px">Play again</button>` : ''}
     ${daily ? hub() : `<button class="ghost" type="button" data-go="home">Back to today’s dig</button>`}
     ${installCard()}`;
-  $('cp').onclick = () => { copyText(shareText(), $('cpd')); track('copy-card'); };
+  $('cp').onclick = async () => { const txt = shareText(); track('copy-card');
+    try { if (navigator.share && matchMedia('(pointer:coarse)').matches){ await navigator.share({text:txt}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+    copyText(txt, $('cpd')); };
+  if ($('teaser')) $('teaser').onclick = () => { copyText(teaserText(), $('cpd')); track('copy-teaser'); };
   bindInstall();
   if ($('sendSug')) $('sendSug').onclick = async () => { await copyText('Missing answers for Element:\n' + suggestText(), $('sugMsg')); $('sugMsg').textContent = 'Copied — paste them into the feedback form that just opened.'; open(FEEDBACK_URL, '_blank', 'noopener'); };
   if ($('shareImg')) $('shareImg').onclick = shareImage;
@@ -2149,11 +2162,26 @@ function renderShare(){
   bg4.imageSmoothingEnabled = false; bg4.drawImage(c, 0, 0, W * 4, H * 4);
   return new Promise(res => big4.toBlob(res, 'image/png'));
 }
+/* ---- Sharing: a spoiler-free emoji core sample, a brag line, and a challenge link friends can open ---- */
+const coreEmoji = a => !a.a ? '⬛' : ansTier(a) >= 10 ? '🟨' : ansTier(a) >= 7 ? '🟪' : ansTier(a) >= 4 ? '🟫' : '⬜';
+const challengeUrl = t => `${SITE}?c=${t}-${today.replace(/-/g, '')}${myName() ? '&n=' + encodeURIComponent(myName().slice(0, 20)) : ''}`;
+function bragLine(){
+  const rares = st.answers.filter(a => a.a && ansTier(a) >= 10); if (!rares.length) return '';
+  const ps = rares.map(a => a.p).filter(p => typeof p === 'number'), minP = ps.length ? Math.min(...ps) : null;
+  return `💎 Struck Rare Earth${rares.length > 1 ? ` ×${rares.length}` : ''}${minP !== null ? ` — an answer only ${minP < 1 ? 'under 1' : Math.round(minP)}% of players found` : ' — the rarest answers on the list'}`;
+}
 const shareText = () => {
   const t = total();
   if (run.twist){ const T = twistOf(); return [`Element · ${run.label}`, `${T.emoji} ${T.verb} ${fossilTarget()}/${T.total} ${T.unit} — ${fossilRank(fossilTarget())}`, T.ask, SITE].join('\n'); }
-  return [run.mode === 'daily' ? `Element Daily Dig #${digNo} · ${today}` : `Element · ${run.label}`, `⛏️ ${fmt(t)}m / 7,000m — ${rankOf(t)}`, st.answers.map(a => zoneOf(a.m).e).join(''), run.mode === 'daily' ? `🔥 Streak: ${streakNow()}` : '', 'Can you dig deeper?', SITE].filter(Boolean).join('\n');
+  const daily = run.mode === 'daily';
+  return [daily ? `Element #${digNo} ⛏️ ${fmt(t)}m` : `Element · ${run.label} ⛏️ ${fmt(t)}m`, rankOf(t), '',
+    ...st.answers.map(a => `${coreEmoji(a)} ${a.a ? fmt(a.m) + 'm' : '—'}${a.a && ansTier(a) >= 10 ? ' 💎' : ''}`), '',
+    bragLine(), daily && streakNow() > 1 ? `🔥 ${streakNow()}-day streak` : '',
+    `Can you dig deeper than ${fmt(t)}m?`, daily ? challengeUrl(t) : SITE].filter((x, i, arr) => x !== '' || (arr[i - 1] !== '' && i > 0)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 };
+// A short, nearly spoiler-free post for social media: today's first prompt and its most common answer
+const teaserText = () => { const q = dive[0], common = q.answers.slice().sort((x, y) => x.rarity_tier - y.rarity_tier)[0];
+  return `Today’s Element question: “${q.prompt}”\nMost people say ${common.answer}. Can you find a 1,000m answer? 💎\n${SITE}`; };
 async function shareImage(){
   track('share-image');
   const msg = $('cpd');
