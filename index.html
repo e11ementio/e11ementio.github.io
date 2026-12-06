@@ -37,6 +37,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.hub .weekly{background:linear-gradient(90deg,#b07cff22,#ff5a1f22);font-weight:700}
+.badges{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:6px}
+.badges li{display:flex;align-items:center;gap:10px;padding:6px 8px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);opacity:.55;filter:grayscale(1)}
+.badges li.got{opacity:1;filter:none;box-shadow:inset 0 0 0 2px var(--coral)}
+.badges li div{display:flex;flex-direction:column}.badges li span{font-size:14px;color:var(--mute)}
+.newbadge{margin:8px 0 12px;padding:10px 12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--coral)}
+.newbadge span{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 0 0;font-weight:700}
+.remind{margin:12px 0 14px;padding:10px 12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
+.remind .inline{display:flex;gap:8px;align-items:center}.remind input[type=time]{flex:1;min-width:0}
 .pct{font-size:17px;margin:10px 0 12px;text-align:center}.pct:empty{display:none}.pct b{color:var(--coral)}
 .feed{margin:0 0 14px;padding:10px 12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
 .feed ol{margin:6px 0 0;padding-left:22px}.feed li{padding:3px 0}.feed li span{font-weight:700}.feed li small{display:block;font-size:13px;color:var(--mute)}
@@ -263,7 +272,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=9"></script>
+<script src="questions.js?v=11"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -298,6 +307,16 @@ SEED.forEach(d => d.questions.forEach((q, i) => {
   });
 }));
 
+(typeof EXTRA === 'undefined' ? [] : EXTRA).forEach((q, i) => {
+  const id = `extra-${i + 1}`;
+  daily_dives.push({id, dive_date:null, slot:'x', position:1, category:q.cat, prompt:q.prompt});
+  q.a.trim().split('\n').forEach(line => {
+    const [answer, tier, tag, al, ...rest] = line.split('|');
+    dive_answers.push({dive_id:id, answer:answer.trim(), rarity_tier:+tier, tag:TAGS[tag] || null,
+      aliases:(al || '').split(';').map(s => s.trim()).filter(Boolean), note:rest.join('|').trim()});
+  });
+});
+
 /* THEME_PACKS (the themed pack questions) lives in questions.js with SEED. */
 
 /* ================= THEMED PACK: SKELETON EXCAVATION ================= */
@@ -311,7 +330,7 @@ THEME_PACKS.forEach(P => P.questions.forEach((q, i) => {
   });
 }));
 
-const REMIX_FROM = '2026-12-05';
+const REMIX_FROM = '2026-12-05', NOREPEAT_FROM = '2026-12-06';
 const dayCache = {};
 const dayTheme = {};
 async function loadDayFile(dateKey){
@@ -343,12 +362,24 @@ const DataSource = {
     let qs = daily_dives.filter(q => q.dive_date === dateKey);
     if (qs.length !== DIGQ){
       if (dayNum(dateKey) < dayNum(REMIX_FROM)){
-        const slots = [...new Set(daily_dives.map(q => q.slot))];
+        const slots = [...new Set(daily_dives.map(q => q.slot))].filter(s => typeof s === 'number');
         const slot = slots[dayNum(dateKey) % slots.length];
         qs = daily_dives.filter(q => q.slot === slot);
+      } else if (dayNum(dateKey) >= dayNum(NOREPEAT_FROM)){
+        // Each subject walks through its own shuffled list (daily bank, extra prompts and themed-pack prompts),
+        // so no prompt comes back until that subject's whole list has been used — 19 to 30 days.
+        // Prompts already shown on launch days go to the end of the list.
+        const slots = [...new Set(daily_dives.map(q => q.slot))].filter(s => typeof s === 'number'), used = new Set(), n = dayNum(dateKey) - dayNum(NOREPEAT_FROM);
+        for (let d = dayNum(LAUNCH); d < dayNum(REMIX_FROM); d++) daily_dives.filter(q => q.slot === slots[d % slots.length]).forEach(q => used.add(q.id));
+        qs = CATS.map((c, ci) => {
+          const pool = daily_dives.filter(q => q.category === c && q.slot !== undefined).concat(pack_dives.filter(q => q.category === c));
+          const r = mulberry(9001 + ci * 131), order = pool.map(q => ({q, k:(used.has(q.id) ? 1 : 0) + r()})).sort((a, b) => a.k - b.k).map(x => x.q);
+          const lap = Math.floor(n / order.length), q = lap ? order.slice().sort((a, b) => hashStr(a.id + lap) < hashStr(b.id + lap) ? -1 : 1)[n % order.length] : order[n % order.length];
+          return {...q, position:ci + 1};
+        });
       } else {
-        const cats = [...new Set(daily_dives.map(q => q.category))];
-        qs = cats.map((c, ci) => { const pool = daily_dives.filter(q => q.category === c); return {...pool[(dayNum(dateKey) * (ci % 2 ? 3 : 1) + ci * 2) % pool.length], position:ci + 1}; });
+        const base = daily_dives.filter(q => typeof q.slot === 'number'), cats = [...new Set(base.map(q => q.category))];
+        qs = cats.map((c, ci) => { const pool = base.filter(q => q.category === c); return {...pool[(dayNum(dateKey) * (ci % 2 ? 3 : 1) + ci * 2) % pool.length], position:ci + 1}; });
       }
     }
     qs = qs.slice().sort((a, b) => a.position - b.position);
@@ -360,6 +391,7 @@ const DataSource = {
     return dive_answers.filter(a => a.tag === 'Rare Earth').map(a => ({name:a.answer, note:a.note, cat:byId[a.dive_id].category}));
   }
 };
+if (SHOW_RESET) window.__qa = {DataSource};
 
 /* ================= HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -701,7 +733,7 @@ const TIERN = [
   {name:'Fossil',     range:'400–600m', c:'#c8a26a'},
   {name:'Crystal',    range:'700–900m', c:'#8b6be0'},
   {name:'Rare Earth', range:'1,000m',   c:'#ffc928'}];
-const ansTier = a => (a.m + (a.h && a.a ? 100 : 0)) / 100;
+const ansTier = a => a.t || (a.m + (a.h && a.a ? 100 : 0)) / 100;
 const tierOf = t => t >= 10 ? TIERN[3] : t >= 7 ? TIERN[2] : t >= 4 ? TIERN[1] : t >= 1 ? TIERN[0] : null;
 const ICON = {
   'Pebble':{p:{k:'#3b3430', l:'#ddd6cf', g:'#a39a91', d:'#756c64'}, m:['............','............','....kkkk....','..kkllggkk..','.klllgggggk.','.klggggggdk.','kgggggggggdk','kggggggggddk','.kgggggdddk.','..kkddddkk..','....kkkk....','............']},
@@ -809,7 +841,7 @@ function showHelp(back){
     <h3 class="h3">More ways to play</h3>
     <ul class="rules" style="padding-left:20px">
       <li><b>Archive</b> — replay days you missed.</li>
-      <li><b>Practice packs</b> — unlimited digs by subject, plus themed packs like <i>The Human Body</i>, <i>The Periodic Table</i> and <i>Deep Space</i>.</li>
+      <li><b>Practice packs</b> — unlimited digs by subject, plus themed packs like <i>The Human Body</i>, <i>The Periodic Table</i>, <i>Deep Space</i>, <i>Volcanoes &amp; Earthquakes</i> and <i>Microbes</i>.</li>
       <li><b>Party mode</b> — pass one phone around; answer before the magma bomb blows.</li>
       <li><b>Stats</b> — your streaks, best digs and tier breakdown.</li>
     </ul>
@@ -824,8 +856,61 @@ function allSaved(){
     if (m){ const s = store.get(k); if (s && s.done && s.answers) out.push({kind:m[1], date:m[2], total:s.answers.reduce((a, b) => a + b.m, 0), answers:s.answers}); } } } catch(e){}
   return out.sort((a, b) => a.date < b.date ? -1 : 1);
 }
+/* ================= BADGES ================= */
+function bestStreakOf(daily){ let best = 0, rs = 0, prev = null; daily.forEach(d => { rs = prev && dayNum(d.date) - dayNum(prev) === 1 ? rs + 1 : 1; best = Math.max(best, rs); prev = d.date; }); return best; }
+function weeklies(){ const out = []; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('labrare:weekly:')){ const s = store.get(k); if (s && s.done) out.push(s.answers.reduce((a, b) => a + b.m, 0)); } } } catch(e){} return out; }
+const BADGES = [
+  {id:'first', t:'First Dig', d:'Finish your first daily dig.', i:'Pebble', ok:x => x.digs >= 1},
+  {id:'digs7', t:'Regular', d:'Finish 7 daily digs.', i:'Fossil', ok:x => x.digs >= 7},
+  {id:'digs30', t:'Veteran Driller', d:'Finish 30 daily digs.', i:'Crystal', ok:x => x.digs >= 30},
+  {id:'st3', t:'On a Roll', d:'Reach a 3-day streak.', i:'Pebble', ok:x => x.streak >= 3},
+  {id:'st7', t:'Week Warrior', d:'Reach a 7-day streak.', i:'Fossil', ok:x => x.streak >= 7},
+  {id:'st30', t:'Unstoppable', d:'Reach a 30-day streak.', i:'Rare Earth', ok:x => x.streak >= 30},
+  {id:'rare1', t:'First Rare Earth', d:'Strike your first 1,000m answer.', i:'Crystal', ok:x => x.spec >= 1},
+  {id:'rare10', t:'Collector', d:'Collect 10 specimens.', i:'Crystal', ok:x => x.spec >= 10},
+  {id:'rare25', t:'Curator', d:'Collect 25 specimens.', i:'Rare Earth', ok:x => x.spec >= 25},
+  {id:'d4000', t:'Mantle Reached', d:'Score 4,000m or more in a daily dig.', i:'Fossil', ok:x => x.best >= 4000},
+  {id:'d6500', t:'Core Legend', d:'Score 6,500m or more in a daily dig.', i:'Rare Earth', ok:x => x.best >= 6500},
+  {id:'pure', t:'No Help Needed', d:'Finish a daily dig with no hints and no time-outs.', i:'Fossil', ok:x => x.pure},
+  {id:'pack1', t:'Pack Finisher', d:'Complete a themed pack.', i:'Crystal', ok:x => x.packs >= 1},
+  {id:'packAll', t:'Completionist', d:'Complete every themed pack.', i:'Rare Earth', ok:x => x.packs >= THEME_PACKS.length},
+  {id:'wk1', t:'Challenger', d:'Finish a Weekly Challenge.', i:'Fossil', ok:x => x.wk.length >= 1},
+  {id:'wk3000', t:'Rare Hunter', d:'Score 3,000m or more in a Weekly Challenge.', i:'Rare Earth', ok:x => x.wk.some(v => v >= 3000)},
+  {id:'party', t:'Party Starter', d:'Play a round of party mode.', i:'Pebble', ok:x => x.party},
+];
+function badgeFacts(){
+  const daily = allSaved().filter(x => x.kind === 'dive');
+  return {digs:daily.length, streak:Math.max(bestStreakOf(daily), streakNow()), spec:specCount(), best:daily.length ? Math.max(...daily.map(d => d.total)) : 0,
+    pure:daily.some(d => d.answers.every(a => a.a && !a.h)), packs:THEME_PACKS.filter(P => (store.get(`labrare:tpack:${P.id}`) || {}).done).length,
+    wk:weeklies(), party:!!store.get('labrare:partyPlayed')};
+}
+// Returns badges newly earned since the last check (and records them)
+function checkBadges(){
+  const have = store.get('labrare:badges') || {}, x = badgeFacts(), fresh = BADGES.filter(b => !have[b.id] && b.ok(x));
+  if (fresh.length){ fresh.forEach(b => have[b.id] = today); store.set('labrare:badges', have); }
+  return fresh;
+}
+const badgeGrid = () => { const have = store.get('labrare:badges') || {}; return `<ul class="badges">${BADGES.map(b => `<li class="${have[b.id] ? 'got' : ''}">${iconSvg(b.i, 26)}<div><b>${esc(b.t)}</b><span>${esc(b.d)}${have[b.id] ? ` · ${esc(have[b.id])}` : ''}</span></div></li>`).join('')}</ul>`; };
+
+/* ================= CALENDAR REMINDER (.ics, no server needed) ================= */
+async function saveReminder(time){
+  const [hh, mm] = (time || '08:00').split(':').map(Number), s = new Date(); s.setDate(s.getDate() + 1); s.setHours(hh, mm, 0, 0);
+  const e = new Date(s.getTime() + 10 * 6e4), loc = d => `${keyOf(d).replace(/-/g, '')}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Element//Daily Dig//EN', 'BEGIN:VEVENT', `UID:element-daily-${Date.now()}@element`, `DTSTAMP:${stamp}`,
+    `DTSTART:${loc(s)}`, `DTEND:${loc(e)}`, 'RRULE:FREQ=DAILY',
+    'SUMMARY:⛏️ Element — today’s dig', `DESCRIPTION:Seven new science questions are waiting. Keep your streak going! ${SHARE_URL}`, `URL:${SHARE_URL}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Element daily dig', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return saveFile('element-daily-reminder.ics', ics);
+}
+const reminderBox = () => `<div class="remind"><b>Daily reminder</b><p class="mute" style="font-size:15px;margin:4px 0 8px">Add a repeating event to your phone’s calendar so you never lose your streak.</p>
+  <div class="inline"><label class="sr" for="remT">Reminder time</label><input type="time" id="remT" value="${esc(store.get('labrare:remindAt') || '08:00')}"><button class="ghost sm" id="remBtn" type="button">Add to calendar</button></div>
+  <p class="tiny" id="remMsg" role="status" style="text-align:left"></p></div>`;
+function bindReminder(){ const b = $('remBtn'); if (!b) return; b.onclick = async () => { const v = $('remT').value || '08:00'; store.set('labrare:remindAt', v); track('reminder');
+  const r = await saveReminder(v); $('remMsg').textContent = r === 'saved' ? 'Saved — open the file to add it to your calendar.' : r === 'declined' ? '' : 'Couldn’t save the file here. Try opening Element in your browser.'; }; }
+
 function showStats(){
-  stopTimer();
+  stopTimer(); checkBadges();
   const all = allSaved(), daily = all.filter(x => x.kind === 'dive');
   const played = daily.length, avg = played ? Math.round(daily.reduce((s, d) => s + d.total, 0) / played) : 0, best = played ? Math.max(...daily.map(d => d.total)) : 0;
   let bestStreak = 0, rs = 0, prev = null;
@@ -848,9 +933,12 @@ function showStats(){
     <h3 class="h3">Recent daily digs</h3>
     ${recent.length ? `<ul class="bars days">${recent.reverse().map(d => `<li><span>${d.date.slice(5)}</span><i style="--w:${d.total / 70}%;--tc:${zoneOf(Math.min(1000, Math.round(d.total / 7 / 100) * 100)).hex}"></i><b>${fmt(d.total)}m</b></li>`).join('')}</ul>` : '<p class="mute">Finish a daily dig to start your record.</p>'}
     ${tps.map(({P, s}) => { const T = TWISTS[P.twist], n = Math.min(T.total, s.answers.reduce((a, b) => a + Math.round(b.m / 100), 0)); return `<p class="mute" style="font-size:15px;margin:0 0 6px">${esc(P.name)}: ${n}/${T.total} ${T.noun}${s.done ? ' · complete' : ''}.</p>`; }).join('')}
+    <h3 class="h3">Badges <small class="mute">${Object.keys(store.get('labrare:badges') || {}).length}/${BADGES.length}</small></h3>
+    ${badgeGrid()}
+    ${reminderBox()}
     <p class="tiny" style="text-align:left">Stats are saved on this device only.</p>
     <button class="primary" type="button" data-go="home">Back to today’s dig</button>`;
-  bindHub();
+  bindHub(); bindReminder();
 }
 
 /* ================= PARTY MODE (pass the phone) ================= */
@@ -877,6 +965,7 @@ function showPartySetup(){
     if (ns.length < 2){ $('pMsg').textContent = 'You need at least two players.'; return; }
     store.set('labrare:partyNames', ns);
     const lives = +$('lives').value;
+    store.set('labrare:partyPlayed', 1);
     party = {lives, players:ns.map(name => ({name, lives, charge:0})), turn:0, round:0, pass:0, used:[], q:null, seen:new Set()};
     partyRound();
   };
@@ -1089,6 +1178,63 @@ const TWISTS = {
       twistOverlay(w, h);
     }}
 };
+
+/* Volcano: 60×40 art under 20×10 tiles of 3×4; tiles clear from the bottom up, so the magma seems to rise. Full = eruption. */
+let VOLC = null;
+function volcArt(){
+  if (VOLC) return VOLC;
+  const c = document.createElement('canvas'); c.width = 60; c.height = 40; const g = c.getContext('2d'), lava = [];
+  for (let y = 0; y < 40; y++) for (let x = 0; x < 60; x++){
+    const sky = y < 30, half = Math.max(4, (y - 6) * 0.95), inCone = y >= 7 && Math.abs(x - 30) <= half && y < 37;
+    let col = sky ? (y < 10 ? '#1a1430' : y < 20 ? '#2c1c3a' : '#4a2436') : y < 33 ? '#5a3a24' : y < 36 ? '#4a2f1d' : '#2f1d12';
+    if (inCone) col = (x + y) % 5 === 0 ? '#3b3330' : Math.abs(x - 30) > half - 2 ? '#5d524c' : '#4a403b';
+    if (y >= 31 && ((x - 30) ** 2) / 70 + ((y - 35) ** 2) / 6 <= 1){ col = h2(x, y) < .5 ? '#ff6b1a' : '#ffa630'; lava.push([x, y]); }
+    else if (y >= 7 && y < 32 && Math.abs(x - 30) <= (y < 9 ? 3 : 1)){ col = y < 9 ? '#ffcf3a' : h2(x, y) < .5 ? '#ff5a1a' : '#ff8c2a'; lava.push([x, y]); }
+    if (!sky && !inCone && y >= 30 && y < 37 && x > 2 && h2(x, y) < .08) col = '#7b5233';
+    g.fillStyle = col; g.fillRect(x, y, 1, 1);
+  }
+  for (let i = 0; i < 30; i++){ g.fillStyle = 'rgba(255,240,220,.6)'; g.fillRect(h2(i, 5) * 60 | 0, h2(i, 6) * 12 | 0, 1, 1); }
+  const r = mulberry(31), order = [];
+  for (let row = 9; row >= 0; row--){ const ids = Array.from({length:20}, (_, k) => row * 20 + k); for (let i = ids.length - 1; i > 0; i--){ const j = r() * (i + 1) | 0; [ids[i], ids[j]] = [ids[j], ids[i]]; } order.push(...ids); }
+  return VOLC = {c, lava, order};
+}
+/* Petri dish: 150 colonies at seeded spots inside a dish; each 100m grows one. */
+const DISH = (() => { const r = mulberry(4242), cols = ['#f4ead2', '#ffd65a', '#ff9fb8', '#9fe08a', '#ffffff', '#ffb46a', '#c7a6ff'], C = [];
+  const seeds = Array.from({length:9}, () => { const a = r() * 6.283, d = Math.sqrt(r()) * 13; return [30 + Math.cos(a) * d, 20 + Math.sin(a) * d * .95, cols[r() * cols.length | 0]]; });
+  while (C.length < 150){ const s = seeds[C.length % 9], a = r() * 6.283, d = r() * 5 + (C.length > 60 ? r() * 4 : 0), x = Math.round(s[0] + Math.cos(a) * d), y = Math.round(s[1] + Math.sin(a) * d);
+    if ((x - 30) ** 2 + (y - 20) ** 2 <= 15.5 ** 2) C.push({x, y, c:s[2], big:r() < .3}); }
+  return C; })();
+Object.assign(TWISTS, {
+  volcano:{total:200, unit:'tiles', verb:'Uncovered', noun:'volcano tiles uncovered', emoji:'🌋', line:'uncover an erupting volcano', ask:'Can you make the volcano erupt?',
+    ranks:[[200,'Eruption!'],[150,'Chief Volcanologist'],[100,'Lava Tracker'],[50,'Field Seismologist'],[0,'Ash Sweeper']],
+    draw(t){
+      const {w, h, sc, ox, oy} = twistFrame(60, 40, '#2a1a12', '#33201a'), V = volcArt(), shown = Math.min(200, view.fossil), open = new Set(V.order.slice(0, shown));
+      dctx.fillStyle = '#120a06'; dctx.fillRect(ox - 2, oy - 2, 60 * sc + 4, 40 * sc + 4);
+      dctx.imageSmoothingEnabled = false; dctx.drawImage(V.c, ox, oy, 60 * sc, 40 * sc);
+      if (!REDUCED) V.lava.forEach(([x, y]) => { const tx = x / 3 | 0, ty = y / 4 | 0; if (!open.has(ty * 20 + tx)) return; const f = .5 + .5 * Math.sin(t / 220 + x * .7 + y * 1.3);
+        if (f > .8){ dctx.fillStyle = 'rgba(255,240,160,.55)'; dctx.fillRect(ox + x * sc, oy + y * sc, sc, sc); } });
+      for (let i = 0; i < 200; i++){ if (open.has(i)) continue; const tx = i % 20, ty = i / 20 | 0, x = ox + tx * 3 * sc, y = oy + ty * 4 * sc, r = h2(tx, ty + 50);
+        dctx.fillStyle = r < .33 ? '#6e6258' : r < .66 ? '#62574f' : '#574d46'; dctx.fillRect(x, y, 3 * sc, 4 * sc);
+        dctx.fillStyle = 'rgba(255,255,255,.1)'; dctx.fillRect(x, y, 3 * sc, 1); dctx.fillStyle = 'rgba(0,0,0,.25)'; dctx.fillRect(x, y + 4 * sc - 1, 3 * sc, 1); }
+      if (shown >= 200 && !REDUCED){ for (let k = 0; k < 40; k++){ const life = ((t / 900 + k * .137) % 1), x = 30 + Math.sin(k * 2.1) * (2 + life * 9), y = 7 - life * 14 + life * life * 10;
+        if (y < 0) continue; dctx.fillStyle = life < .4 ? '#ffd84a' : life < .7 ? '#ff7a2a' : 'rgba(90,80,80,.8)'; dctx.fillRect(ox + Math.round(x * sc), oy + Math.round(y * sc), sc, sc); } }
+      if (view.fossilFlash > 0) V.order.slice(Math.max(0, shown - 6), shown).forEach(i => { dctx.fillStyle = `rgba(255,236,170,${view.fossilFlash.toFixed(2)})`; dctx.fillRect(ox + (i % 20) * 3 * sc, oy + (i / 20 | 0) * 4 * sc, 3 * sc, 4 * sc); });
+      twistOverlay(w, h);
+    }},
+  dish:{total:150, unit:'colonies', verb:'Grown', noun:'colonies grown', emoji:'🧫', line:'grow a petri dish of colonies', ask:'Can you fill the whole dish?',
+    ranks:[[150,'Full Dish!'],[110,'Head Microbiologist'],[70,'Culture Keeper'],[35,'Lab Assistant'],[0,'Hand Washer']],
+    draw(t){
+      const {w, h, sc, ox, oy} = twistFrame(60, 40, '#16222a', '#1b2a33'), shown = Math.min(150, view.fossil);
+      for (let y = 0; y < 40; y++) for (let x = 0; x < 60; x++){ const d = Math.hypot(x - 30, (y - 20) / .95);
+        if (d > 19) continue; dctx.fillStyle = d > 18 ? '#cfe3ea' : d > 17 ? '#8fb3c0' : (x + y) % 7 === 0 ? '#e8c98a' : '#dcb878'; dctx.fillRect(ox + x * sc, oy + y * sc, sc, sc); }
+      dctx.fillStyle = 'rgba(255,255,255,.35)'; for (let k = 0; k < 8; k++) dctx.fillRect(ox + (18 + k) * sc, oy + (5 + (k > 4 ? 1 : 0)) * sc, sc, sc);
+      DISH.slice(0, shown).forEach((c, i) => { const fresh = i >= shown - 6 && view.fossilFlash > 0, s = c.big ? 2 : 1;
+        dctx.fillStyle = c.c; dctx.fillRect(ox + c.x * sc, oy + c.y * sc, s * sc, s * sc);
+        if (c.big){ dctx.fillStyle = 'rgba(0,0,0,.18)'; dctx.fillRect(ox + c.x * sc, oy + (c.y + 1) * sc + sc - 1, 2 * sc, 1); }
+        if (fresh){ dctx.fillStyle = `rgba(255,255,255,${view.fossilFlash.toFixed(2)})`; dctx.fillRect(ox + (c.x - 1) * sc, oy + (c.y - 1) * sc, (s + 2) * sc, (s + 2) * sc); } });
+      twistOverlay(w, h);
+    }}
+});
 const twistOf = () => TWISTS[run && run.twist] || TWISTS.fossil;
 const fossilRank = n => twistOf().ranks.find(r => n >= r[0])[1];
 
@@ -1155,6 +1301,18 @@ function startRun(r){
   hud();
   if (st.done) summary(); else if (st.answers.length >= QCOUNT) finish(); else intro();
   scrollTo({top:0, behavior:'auto'});
+}
+/* Weekly Challenge: a new hard dig every Saturday, playable once until the next one.
+   15 seconds a question, no hints, and common answers (tiers 1–3) score nothing. */
+const weekStart = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return keyOf(d); })();
+const WEEK_KEY = `labrare:weekly:${weekStart}`;
+function weeklyRun(){
+  const r = mulberry(dayNum(weekStart) * 7 + 3), order = CATS.slice();
+  const qs = order.map(c => { const pool = daily_dives.filter(q => q.category === c).concat(pack_dives.filter(q => q.category === c)); return pool[r() * pool.length | 0]; });
+  const nice = new Date(weekStart + 'T12:00:00').toLocaleDateString(undefined, {day:'numeric', month:'short'});
+  return {mode:'weekly', key:WEEK_KEY, hard:true, secs:15, label:`Weekly Challenge · from ${nice}`, title:'The Weekly Challenge',
+    desc:'Seven tougher questions, one attempt, new every Saturday. Only 15 seconds each, no hints — and common answers (tiers 1–3) score nothing. Dig for the rare stuff.',
+    questions:qs.map(q => q.pack ? {...q, answers:dive_answers.filter(a => a.dive_id === q.id)} : bankQ(q.id))};
 }
 function goHome(){ if (/^#(class|classdata|join)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); startRun(dailyRun); }
 
@@ -1244,7 +1402,8 @@ function bindInstall(){
 }
 
 /* ================= HUB + SCREENS ================= */
-const hub = () => `<div class="hub">
+const hub = () => { const w = store.get(WEEK_KEY); return `<div class="hub">
+  <button class="ghost wide weekly" type="button" data-go="weekly">★ Weekly Challenge${w && w.done ? ` · ${fmt(w.answers.reduce((s, a) => s + a.m, 0))}m` : w && w.answers && w.answers.length ? ' · resume' : ' · new'}</button>
   <button class="ghost" type="button" data-go="packs">Packs</button>
   <button class="ghost" type="button" data-go="party">Party mode</button>
   <button class="ghost" type="button" data-go="archive">Archive</button>
@@ -1252,13 +1411,13 @@ const hub = () => `<div class="hub">
   <button class="ghost" type="button" data-go="case">Specimens ${specCount()}/${allSpecimens().length}</button>
   ${LIVE ? `<button class="ghost" type="button" data-go="friends">Friends</button>` : `<button class="ghost" type="button" data-go="teach">Class dig</button>`}
   <button class="ghost wide" type="button" data-go="help">How to play</button>
-</div>`;
+</div>`; };
 function bindHub(back){
   $('stage').querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
     const go = b.dataset.go;
     if (go === 'archive') showArchive(); else if (go === 'packs') showPacks(); else if (go === 'case') showCase(back || goHome);
     else if (go === 'friends') showFriends(); else if (go === 'teach') showBuilder(); else if (go === 'party') showPartySetup();
-    else if (go === 'stats') showStats(); else if (go === 'help') showHelp(back || goHome); else goHome();
+    else if (go === 'stats') showStats(); else if (go === 'weekly') startRun(weeklyRun()); else if (go === 'help') showHelp(back || goHome); else goHome();
   });
 }
 const RULES = `<ol class="rules">
@@ -1274,9 +1433,9 @@ function intro(){
     <span class="badge" style="--cat:var(--coral)">${esc(run.label)}</span>${run.theme ? ` <span class="badge themeb">★ ${esc(run.theme)}</span>` : ''}
     <h1 style="margin:12px 0 10px">${esc(run.title)}</h1>
     <p class="mute">${esc(run.desc)}</p>
-    ${daily || run.mode === 'class' ? RULES : ''}
+    ${daily || run.mode === 'class' ? RULES : ''}${run.mode === 'weekly' && !resume ? `<ol class="rules"><li>15 seconds per question.</li><li>Tier 1–3 answers score 0m. Only rarer answers count.</li><li>No hints, and one attempt this week.</li></ol>` : ''}
     ${needName ? `<label class="lbl" for="nm">Your name (your teacher will see it)</label><input type="text" id="nm" maxlength="24" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmHint"></p>` : ''}
-    <button class="primary" id="go" type="button">${resume ? `Resume at Question ${resume + 1}` : daily ? 'Start today’s dig' : 'Start dig'}</button>
+    <button class="primary" id="go" type="button">${resume ? `Resume at Question ${resume + 1}` : daily ? 'Start today’s dig' : run.mode === 'weekly' ? 'Start the challenge' : 'Start dig'}</button>
     ${daily ? hub() : `<button class="ghost" type="button" data-go="home">Back to today’s dig</button>`}`;
   $('go').onclick = () => {
     if (needName){ const v = $('nm').value.trim(); if (!v){ $('nmHint').textContent = 'Add your name so your teacher can see your score.'; $('nm').focus(); return; } store.set('labrare:name', v); }
@@ -1300,7 +1459,7 @@ function ask(i){
       <p class="hint" id="hint" role="status"></p>
       <button class="linkbtn suggest" id="sugBtn" type="button" hidden></button>
       <button class="primary" id="sub" type="submit" disabled>Lock in answer</button>
-      <button class="ghost sm hintbtn" id="hintBtn" type="button" aria-describedby="hintOut">${st.hint === i ? 'Hint used' : 'Need a hint? (−100m)'}</button>
+      <button class="ghost sm hintbtn" id="hintBtn" type="button" aria-describedby="hintOut"${run.hard ? ' hidden' : ''}>${st.hint === i ? 'Hint used' : 'Need a hint? (−100m)'}</button>
       <p class="hintout" id="hintOut" aria-live="polite">${st.hint === i ? hintText(q) : ''}</p>
     </form>`;
   const inp = $('in'), hint = $('hint'), sub = $('sub'), sb = $('sugBtn'), hb = $('hintBtn');
@@ -1319,7 +1478,7 @@ function ask(i){
     record(a);
   });
   inp.focus({preventScroll:true});
-  startTimer();
+  startTimer(run.secs || SECONDS);
 }
 
 /* Hint: the answer count plus the first letter of a mid-rarity answer (deterministic per question). Costs 100m. */
@@ -1331,8 +1490,9 @@ function hintText(q){
 function record(a){
   if (st.answers.length > qi) return;
   stopTimer();
-  const q = dive[qi], idx = qi, h = st.hint === qi, m = a ? Math.max(0, a.rarity_tier * 100 - (h ? 100 : 0)) : 0;
-  st.answers.push(h ? {q:q.id, a:a ? a.answer : null, m, h:1} : {q:q.id, a:a ? a.answer : null, m});
+  const q = dive[qi], idx = qi, h = st.hint === qi, common = run.hard && a && a.rarity_tier <= 3, m = a && !common ? Math.max(0, a.rarity_tier * 100 - (h ? 100 : 0)) : 0;
+  const rec = {q:q.id, a:a ? a.answer : null, m}; if (a) rec.t = a.rarity_tier; if (h) rec.h = 1; if (common) rec.c = 1;
+  st.answers.push(rec);
   st.active = -1; saveSt(); hud();
   if (!a) $('hT').textContent = '0s';
   let fresh = false;
@@ -1357,7 +1517,7 @@ async function liveRarity(q, a, idx, fresh){
     const pct = n ? mine / n * 100 : 0, info = {n, pct};
     if (a && n >= LIVE_MIN){
       const tier = tierFromPct(pct), m2 = Math.max(0, tier * 100 - (st.answers[idx].h ? 100 : 0));
-      if (m2 !== st.answers[idx].m){ st.answers[idx].m = m2; st.answers[idx].live = true; saveSt(); hud(); drillTo(total(), {gem:m2 === 1000}); info.changed = true; }
+      if (m2 !== st.answers[idx].m){ st.answers[idx].m = m2; st.answers[idx].t = tier; st.answers[idx].live = true; saveSt(); hud(); drillTo(total(), {gem:m2 === 1000}); info.changed = true; }
       if ($('stage').querySelector('#nx')) reveal(q, a, st.answers[idx].m, fresh, info);
     } else {
       const el = $('live'); if (el) el.textContent = liveLine(a, info);
@@ -1372,7 +1532,7 @@ addEventListener('keydown', e => {
   const nx = document.getElementById('nx'); if (nx && (e.key === 'n' || e.key === 'N')){ e.preventDefault(); nx.click(); }
 });
 function reveal(q, a, m, fresh, live){
-  const hinted = st.answers[qi] && st.answers[qi].h, top = topOf(q), last = qi === QCOUNT - 1, same = a && a.answer === top.answer, tier = (m + (hinted && a ? 100 : 0)) / 100, z = zoneOf(tier * 100);
+  const rec = st.answers[qi] || {}, hinted = rec.h, common = rec.c, top = topOf(q), last = qi === QCOUNT - 1, same = a && a.answer === top.answer, tier = a ? rec.t || (m + (hinted ? 100 : 0)) / 100 : 0, z = zoneOf(tier * 100);
   const missed = q.answers.filter(x => x.rarity_tier >= 7 && x !== top && (!a || x.answer !== a.answer)).sort((x, y) => y.rarity_tier - x.rarity_tier || (parseInt(hashStr(x.answer), 36) % 97) - (parseInt(hashStr(y.answer), 36) % 97)).slice(0, 3);
   const tagHtml = a && a.tag === 'Too Clever' ? `<span class="tag clever">Too Clever</span>` : '';
   $('stage').innerHTML = `
@@ -1384,6 +1544,7 @@ function reveal(q, a, m, fresh, live){
       <div style="font-size:22px;font-weight:700;margin-bottom:8px">${esc(a.answer)}</div>
       <div class="mrow">${iconSvg(tierOf(tier).name, 52)}<div class="m" style="--zc:${z.c}">+${fmt(m)}m</div></div>
       ${hinted ? `<div class="mute" style="font-size:13px;margin:-4px 0 6px">−100m for the hint</div>` : ''}
+      ${common ? `<div class="mute" style="font-size:13px;margin:-4px 0 6px">Too common for the Weekly Challenge — tiers 1–3 score 0m</div>` : ''}
       <div class="row">${tierBadge(tier)}${tagHtml}${run.twist ? `<span class="zone" style="--zc:#c8a26a;--zt:#1a120d">+${tier} ${twistOf().unit.replace(/s$/, '')}${tier === 1 ? '' : 's'}</span>` : `<span class="zone" style="--zc:${z.c};--zt:${z.t || '#fff'}">${esc(z.name)}</span>`}</div>
       <div class="pips" aria-label="Rarity tier ${tier} of 10">${Array.from({length:10}, (_, j) => `<i style="${j < tier ? `background:${zoneOf((j + 1) * 100).c}` : ''}"></i>`).join('')}</div>
       <div class="mute" style="font-size:13px">Rarity tier ${tier} of 10${live && live.n >= LIVE_MIN ? ' · live score' : ''}</div>
@@ -1425,6 +1586,7 @@ function finish(){
     if (run.mode === 'class' && LIVE && run.code) submitScore('class:' + run.code, '2000-01-01');
     if (run.bestKey){ const b = store.get(run.bestKey) || 0; if (total() > b) store.set(run.bestKey, total()); }
     saveSt();
+    const nb = checkBadges(); if (nb.length){ st.badges = nb.map(b => b.id); saveSt(); }
   }
   summary();
 }
@@ -1453,9 +1615,11 @@ function summary(){
     <span class="badge" style="--cat:var(--coral)">${esc(run.label)} · complete</span>
     <div class="big" style="margin-top:12px">${tw ? `${tiles} <span>/ ${twistOf().total} ${twistOf().noun}</span>` : `${fmt(t)}m <span>/ ${fmt(QCOUNT * 1000)}m</span>`}</div>
     <div class="rank">${rank}</div>
+    ${(st.badges || []).length ? `<div class="newbadge" role="status"><b>New badge${st.badges.length > 1 ? 's' : ''} unlocked!</b>${st.badges.map(id => BADGES.find(b => b.id === id)).filter(Boolean).map(b => `<span>${iconSvg(b.i, 20)}${esc(b.t)}</span>`).join('')}</div>` : ''}
     ${daily ? `<p class="countdown" id="nxt"></p>` : ''}
     <p class="mute" style="margin:0">${daily ? `Streak: ${streakNow()} day${streakNow() === 1 ? '' : 's'}${freezesNow() ? ` · ${freezesNow()} streak freeze${freezesNow() === 1 ? '' : 's'}` : ''}${st.usedFreeze && st.earnedFreeze ? ' — a freeze saved your streak, and you earned a new one!' : st.usedFreeze ? ' — a freeze saved your streak!' : st.earnedFreeze ? ' — you earned a streak freeze!' : ''}` : run.bestKey ? `Your best on this pack: ${fmt(best)}m` : run.mode === 'class' ? `Class dig: ${esc(run.title)}` : 'Practice dig — your streak isn’t affected.'}</p>
     <table><thead><tr><th>Q</th><th>Your answer</th><th class="n">Depth</th></tr></thead><tbody>${rows}</tbody></table>
+    ${daily && !store.get('labrare:remindAt') ? reminderBox() : ''}
     ${daily && LIVE ? `<p class="pct" id="pct" aria-live="polite"></p><div id="board"></div><div id="feed"></div>` : ''}
     ${tw ? `<button class="ghost" id="cp" type="button">Copy result</button>` : `<div class="shot"><img id="shot" alt="Pixel picture of this dig: ${fmt(t)}m, ${rank}"></div>
     <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy Dig Card</button></div>
@@ -1474,7 +1638,7 @@ function summary(){
   if ($('sendSug')) $('sendSug').onclick = async () => { await copyText('Missing answers for Element:\n' + suggestText(), $('sugMsg')); $('sugMsg').textContent = 'Copied — paste them into the feedback form that just opened.'; open(FEEDBACK_URL, '_blank', 'noopener'); };
   if ($('shareImg')) $('shareImg').onclick = shareImage;
   if ($('again')) $('again').onclick = () => { if (run.mode === 'theme'){ store.del(run.key); startRun(themeRun(run.pack)); } else run.replay(); };
-  bindHub(summary);
+  bindHub(summary); bindReminder();
   shotBlob = null;
   if (!tw) renderShare().then(b => { shotBlob = b; if (shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(b); const im = $('shot'); if (im) im.src = shotUrl; });
   if (daily){
@@ -1817,8 +1981,20 @@ async function shareImage(){
   try {
     if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:shareText()}); return; }
   } catch(e){ if (e && e.name === 'AbortError') return; }
-  try { const a = document.createElement('a'); a.href = shotUrl || URL.createObjectURL(shotBlob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-    msg.textContent = 'Image saved — check your downloads.'; } catch(e){ msg.textContent = 'Long-press or right-click the picture to save it.'; }
+  const r = await saveFile(file.name, shotBlob);
+  msg.textContent = r === 'saved' ? 'Image saved — check your downloads.' : r === 'declined' ? '' : 'Long-press or right-click the picture to save it.';
+}
+/* Save a file: inside Claude's preview through its downloads permission, elsewhere with a normal download link. */
+let dlNs;
+const dlReady = window.claude && window.claude.use ? window.claude.use('downloads').then(n => dlNs = n).catch(() => dlNs = null) : Promise.resolve(dlNs = null);
+async function saveFile(name, data){
+  if (window.claude && window.claude.use){
+    await dlReady;
+    if (dlNs){ try { await dlNs.save({filename:name, data}); return 'saved'; } catch(e){ return e && e.code === 'declined' ? 'declined' : 'failed'; } }
+    return 'failed';
+  }
+  try { const blob = data instanceof Blob ? data : new Blob([data]), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'saved'; } catch(e){ return 'failed'; }
 }
 /* ================= BOOT ================= */
 $('promo').href = STUDY_URL;

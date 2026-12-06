@@ -49,7 +49,13 @@ Push the folder to a repository, then go to Settings → Pages → Deploy from b
   - *The Human Body*: 30 questions; excavate a pixel skeleton (300 tiles).
   - *The Periodic Table*: 20 questions; light up all 118 elements in order.
   - *Deep Space*: 20 questions; chart 150 stars, and constellation lines join up when a constellation is complete.
+  - *Volcanoes & Earthquakes*: 20 questions; uncover a volcano from the bottom up (200 tiles) until it erupts.
+  - *Microbes*: 20 questions; grow 150 colonies in a petri dish.
   To add a pack, add an entry to `THEME_PACKS` in `questions.js`.
+- **Daily questions without repeats:** on days with no `days/*.json` file, each subject works through its own shuffled list of 19–30 built-in prompts (daily bank, extra prompts and themed-pack prompts), so nothing repeats for about two weeks. Nightly day files from the scheduled task always take priority.
+- **Weekly Challenge:** a harder dig that changes every Saturday: 15 seconds a question, no hints, and tier 1–3 answers score nothing. One attempt per week.
+- **Badges:** 17 achievements (streaks, specimens, deep digs, packs, weekly challenges, party mode), shown on the Stats page with a pop-up on the summary when you earn one.
+- **Daily reminder:** players can add a repeating event to their phone calendar (an .ics file) from the summary or Stats page. No server or notifications permission needed.
 - **Hints:** one per question, costs 100m. Shows how many answers there are and the first letter and length of a rarer one.
 - **You could have struck:** after each answer, up to three other deep answers (tier 7+) are shown.
 - **Theme Sundays:** Sunday day files carry a `theme`, shown as a badge on the day's dig.

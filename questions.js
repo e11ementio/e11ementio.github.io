@@ -1735,6 +1735,755 @@ Bismarck Sea|9|||
 Bellingshausen Sea|9|||`}]}
 ];
 
+/* ================= EXTRA DAILY PROMPTS =================
+   Used only by the built-in daily mix (on days with no days/*.json file), so the mix
+   has at least 20 prompts per subject and goes weeks without repeating. */
+const EXTRA = [
+  {cat:'Physics',prompt:'Name a device that turns one form of energy into another.',a:`Light bulb|1||Lamp;Bulb|
+Battery|1|||
+Solar panel|1||Solar cell;Photovoltaic cell|
+Wind turbine|1|||
+Electric motor|2||Motor|
+Generator|2||Dynamo|
+Speaker|2||Loudspeaker|
+Microphone|2|||
+Engine|2||Car engine;Petrol engine|
+Toaster|3|||
+Kettle|3|||
+Microwave|3||Microwave oven|
+Television|3||TV|
+Steam turbine|4||Turbine|
+Fuel cell|4|||
+Thermocouple|5|||
+LED|3||Light-emitting diode|
+Hydroelectric dam|4||Dam|
+Nuclear reactor|4|||
+Candle|3|||
+Hair dryer|4|||
+Electric guitar pickup|6||Pickup|
+Piezoelectric crystal|6||Piezo|
+Peltier cell|7||Peltier element;Thermoelectric cooler|
+Solar water heater|5|||
+Glow stick|5|C||
+Wave power generator|6||Wave energy converter|
+Radioisotope thermoelectric generator|10|R|RTG|Nuclear batteries that power deep-space probes like Voyager.`},
+  {cat:'Physics',prompt:'Name a property or part of a wave.',a:`Wavelength|1|||
+Frequency|1|||
+Amplitude|1|||
+Crest|2||Peak|
+Trough|2|||
+Speed|2||Wave speed;Velocity|
+Period|3||Time period|
+Hertz|4|C||
+Phase|4|||
+Compression|4|||
+Rarefaction|5|||
+Node|5|||
+Antinode|6|||
+Wavefront|5|||
+Pitch|4|||
+Intensity|5|||
+Polarisation|6||Polarization|
+Interference|5|||
+Diffraction|5|||
+Refraction|4|||
+Reflection|3|||
+Harmonic|6||Harmonics;Overtone|
+Doppler shift|6||Doppler effect|
+Wavenumber|8|||
+Group velocity|8|||
+Phase velocity|8|||
+Dispersion|7|||
+Coherence|10|R||How steadily waves keep in step — lasers are highly coherent.`},
+  {cat:'Physics',prompt:'Name a good electrical conductor or a good insulator.',a:`Copper|1|||
+Rubber|1|||
+Plastic|1|||
+Metal|1|||
+Silver|2|||
+Gold|2|||
+Aluminium|2||Aluminum|
+Glass|2|||
+Wood|2|||
+Iron|3|||
+Water|3||Salt water|
+Graphite|3||Carbon|
+Ceramic|3||Porcelain|
+Air|3|||
+Paper|4|||
+Steel|3|||
+Cotton|4||Cloth|
+Mercury|5|||
+Diamond|5|||
+Mica|6|||
+Teflon|6||PTFE|
+Graphene|6|||
+Human body|5||Skin|
+Bakelite|7|||
+Vacuum|7|C||
+Sulfur hexafluoride|9||SF6|
+Superconductor|7|||
+Plasma|7|||
+Ebonite|10|R||Hard rubber once used to insulate early telephones and electrical gear.`},
+  {cat:'Physics',prompt:'Name a state of matter or a change of state.',a:`Solid|1|||
+Liquid|1|||
+Gas|1|||
+Melting|1|||
+Freezing|1|||
+Evaporation|1||Evaporating|
+Condensation|2|||
+Boiling|2|||
+Plasma|2|||
+Sublimation|3|||
+Deposition|4|||
+Vaporisation|4||Vaporization|
+Solidification|4|||
+Bose–Einstein condensate|4||Bose-Einstein condensate;BEC|
+Supercritical fluid|6|||
+Ionisation|6||Ionization|
+Recombination|7|||
+Liquid crystal|6|||
+Superfluid|6|||
+Glass|7|C||
+Fermionic condensate|8|||
+Quark–gluon plasma|7||Quark-gluon plasma|
+Neutron-degenerate matter|9||Degenerate matter|
+Time crystal|8|||
+Supersolid|10|R||A strange state that is both solid and flows without friction, first made in 2019.`},
+  {cat:'Physics',prompt:'Name a type of force.',a:`Gravity|1||Gravitational force;Weight|
+Friction|1|||
+Magnetism|2||Magnetic force|
+Air resistance|2||Drag|
+Push|2|||
+Pull|2|||
+Tension|3|||
+Upthrust|3||Buoyancy|
+Electrostatic force|4||Static electricity;Electric force|
+Normal force|4||Reaction force;Contact force|
+Thrust|3|||
+Lift|4|||
+Centripetal force|4|||
+Strong nuclear force|4||Strong force|
+Weak nuclear force|5||Weak force|
+Electromagnetic force|5|||
+Spring force|5||Elastic force|
+Torque|5|C||
+Centrifugal force|5|C||
+Shear force|6|||
+Compression|5|||
+Coriolis force|6||Coriolis effect|
+Van der Waals force|7||Van der Waals|
+Surface tension|7|||
+Lorentz force|7|||
+Casimir force|10|R|Casimir effect|Two metal plates in a vacuum are pushed together by empty space itself.`},
+  {cat:'Physics',prompt:'Name a particle accelerator, detector or big physics experiment.',a:`Large Hadron Collider|1||LHC|
+CERN|2|C||
+LIGO|3|||
+ATLAS|3|||
+CMS|4||Compact Muon Solenoid|
+Fermilab|4|||
+Tevatron|5|||
+IceCube|5|||
+Super-Kamiokande|5||Super Kamiokande;Kamiokande|
+ITER|5|||
+SLAC|5|||
+ALICE|5|||
+LHCb|6|||
+Diamond Light Source|6||Diamond|
+Large Electron–Positron Collider|6||LEP;Large Electron-Positron Collider|
+Relativistic Heavy Ion Collider|6||RHIC|
+DUNE|6||Deep Underground Neutrino Experiment|
+Virgo|6|||
+KATRIN|7|||
+Cyclotron|5|||
+European XFEL|7||XFEL|
+Belle II|7|||
+JET|7||Joint European Torus|
+National Ignition Facility|6||NIF|
+SNOLAB|7||Sudbury Neutrino Observatory|
+Borexino|8|||
+Muon g-2|8||g-2|
+Cockcroft–Walton generator|10|R|Cockcroft-Walton|The accelerator that split the atom artificially for the first time, in 1932.`},
+  {cat:'Physics',prompt:'Name an optical instrument or something that bends or reflects light.',a:`Mirror|1|||
+Lens|1|||
+Glasses|1||Spectacles|
+Telescope|1|||
+Microscope|1|||
+Prism|2|||
+Magnifying glass|2|||
+Camera|2|||
+Binoculars|2|||
+Contact lens|3||Contact lenses|
+Periscope|3|||
+Water|3|||
+Optical fibre|4||Optical fiber;Fibre optic|
+Kaleidoscope|4|||
+Projector|4|||
+Raindrop|4|C|Raindrops|
+Diffraction grating|5|||
+Spectroscope|5||Spectrometer|
+Retroreflector|6||Cat's eye;Cat’s eye|
+Fresnel lens|6|||
+Beam splitter|6|||
+Endoscope|5|||
+Camera obscura|5|||
+Interferometer|6|||
+Sextant|6|||
+Heliostat|7|||
+Gravitational lens|7|C||
+Zoetrope|8|||
+Nicol prism|10|R||A calcite crystal cut to make polarised light, used in early microscopes.`},
+  {cat:'Physics',prompt:'Name a component of an electric circuit.',a:`Battery|1||Cell|
+Wire|1|||
+Switch|1|||
+Bulb|1||Lamp|
+Resistor|2|||
+Fuse|2|||
+Capacitor|3|||
+LED|3|||
+Motor|3|||
+Diode|3|||
+Transistor|3|||
+Buzzer|3|||
+Ammeter|4|||
+Voltmeter|4|||
+Variable resistor|4||Rheostat;Potentiometer|
+Thermistor|5|||
+LDR|5||Light-dependent resistor|
+Inductor|5||Coil|
+Transformer|5|||
+Relay|5|||
+Circuit breaker|5|||
+Microchip|5||Integrated circuit|
+Earth wire|6||Ground|
+Solder|6|C||
+Oscillator|7|||
+Varistor|7|||
+Memristor|9|||
+Thyristor|8|||
+Crystal oscillator|8|||
+Reed switch|10|R||A switch with two metal reeds in glass that snap shut near a magnet.`},
+  {cat:'Physics',prompt:'Name a source of energy.',a:`Solar|1||Sun;Solar power|
+Wind|1||Wind power|
+Coal|1|||
+Oil|1||Petroleum|
+Natural gas|1||Gas|
+Nuclear|1||Nuclear power;Uranium|
+Hydroelectric|2||Hydro;Water|
+Geothermal|2|||
+Wood|2|||
+Tidal|2||Tidal power|
+Biomass|3|||
+Wave power|3||Waves|
+Biofuel|3||Biodiesel|
+Food|3|C||
+Hydrogen|4|||
+Fusion|4||Nuclear fusion|
+Peat|5|||
+Ethanol|5|||
+Biogas|5||Methane|
+Batteries|5|C|Battery|
+Propane|6|||
+Oil shale|6||Shale oil|
+Ocean thermal|7||OTEC|
+Dung|6||Animal dung|
+Osmotic power|9||Blue energy;Salinity gradient power|
+Antimatter|7|C||
+Thorium|7|||
+Space-based solar power|10|R|Space solar power|Collecting sunlight in orbit and beaming it down as microwaves.`},
+  {cat:'Physics',prompt:'Name an optical effect or light phenomenon.',a:`Rainbow|1|||
+Reflection|1|||
+Refraction|1|||
+Shadow|2|||
+Mirage|2|||
+Eclipse|2|||
+Diffraction|3|||
+Aurora|3||Northern lights|
+Dispersion|3|||
+Total internal reflection|4|||
+Scattering|4||Rayleigh scattering|
+Interference|4|||
+Polarisation|4||Polarization|
+Fluorescence|4|||
+Phosphorescence|5|||
+Iridescence|5|||
+Halo|5|||
+Sun dog|6||Parhelion|
+Glory|7|||
+Fata Morgana|7|||
+Bioluminescence|5|||
+Lens flare|5|||
+Chromatic aberration|6|||
+Green flash|6|||
+Cherenkov radiation|7|||
+Brocken spectre|8||Brocken specter|
+Moiré pattern|8||Moire|
+Birefringence|8|||
+Novaya Zemlya effect|10|R||A polar mirage that makes the Sun appear before it has actually risen.`},
+  {cat:'Physics',prompt:'Name something that is magnetic or uses magnets.',a:`Fridge magnet|1||Magnet|
+Compass|1|||
+Iron|1|||
+Earth|2|||
+Electric motor|2||Motor|
+Speaker|2||Loudspeaker|
+MRI scanner|2||MRI|
+Nickel|3|||
+Cobalt|3|||
+Hard drive|3|||
+Credit card|3||Magnetic stripe|
+Generator|3|||
+Maglev train|3||Maglev|
+Steel|3|||
+Electromagnet|3|||
+Scrapyard crane|4||Crane|
+Headphones|4|||
+Microwave oven|5|||
+Induction hob|5||Induction cooker|
+Lodestone|5||Magnetite|
+Cassette tape|5|||
+Neodymium|5|||
+Particle accelerator|6|||
+Sun|6|||
+Magnetar|6|||
+Pigeons|7||Birds|
+Magnetotactic bacteria|8|||
+Ferrofluid|7|||
+Gadolinium|8|||
+Mu-metal|10|R||A nickel-iron alloy used to shield sensitive equipment from magnetic fields.`},
+  {cat:'Physics',prompt:'Name a famous thought experiment or paradox in physics.',a:`Schrödinger’s cat|1||Schrodinger's cat;Schrödinger's cat|
+Twin paradox|2|||
+Grandfather paradox|2|||
+Maxwell’s demon|3||Maxwell's demon|
+Newton’s cannonball|4||Newton's cannonball|
+Zeno’s paradoxes|4||Zeno's paradox;Zeno's paradoxes|
+Fermi paradox|3|||
+Olbers’ paradox|5||Olbers' paradox;Olbers paradox|
+Ladder paradox|5||Barn-pole paradox|
+EPR paradox|5||Einstein–Podolsky–Rosen|
+Einstein’s elevator|5||Einstein's elevator|
+Galileo’s falling bodies|5||Leaning Tower of Pisa|
+Quantum suicide|6|||
+Wigner’s friend|6||Wigner's friend|
+Bootstrap paradox|5|||
+Black hole information paradox|6||Information paradox|
+Bell’s spaceship paradox|7||Bell's spaceship paradox|
+Laplace’s demon|7||Laplace's demon|
+Boltzmann brain|7|||
+Heisenberg’s microscope|7||Heisenberg's microscope|
+Ehrenfest paradox|8|||
+Feynman’s sprinkler|8||Feynman's sprinkler|
+Mpemba effect|7|C||
+Gibbs paradox|8|||
+Brownian ratchet|8||Feynman ratchet|
+Stevin’s wreath of spheres|10|R|Stevin's wreath;Clootcransbewijs|A 1586 proof using a loop of balls on a triangle to show perpetual motion is impossible.`},
+  {cat:'Physics',prompt:'Name a physical quantity you can measure.',a:`Mass|1|||
+Length|1||Distance|
+Time|1|||
+Temperature|1|||
+Speed|1|||
+Volume|2|||
+Weight|2|||
+Force|2|||
+Energy|2|||
+Velocity|2|||
+Acceleration|3|||
+Pressure|3|||
+Power|3|||
+Current|3||Electric current|
+Voltage|3||Potential difference|
+Density|3|||
+Resistance|4|||
+Momentum|4|||
+Frequency|4|||
+Charge|5||Electric charge|
+Luminosity|6||Brightness|
+Work|5|||
+Torque|6|||
+Viscosity|6|||
+Entropy|6|||
+Capacitance|7|||
+Inductance|8|||
+Magnetic flux|8|||
+Angular momentum|6|||
+Impulse|7|||
+Luminous intensity|8|||
+Jerk|9|||
+Absement|10|R||Displacement added up over time — used to describe how some musical instruments respond.`},
+  {cat:'Ecology',prompt:'Name an apex predator.',a:`Lion|1|||
+Tiger|1|||
+Great white shark|1||Shark;White shark|
+Orca|1||Killer whale|
+Polar bear|2|||
+Wolf|2||Grey wolf;Gray wolf|
+Crocodile|2||Saltwater crocodile|
+Eagle|2||Bald eagle;Golden eagle|
+Grizzly bear|3||Brown bear|
+Jaguar|3|||
+Leopard|3|||
+Komodo dragon|3|||
+Snow leopard|4|||
+Alligator|4|||
+Cougar|4||Puma;Mountain lion|
+Harpy eagle|5|||
+Human|4|C|Humans|
+Leopard seal|5|||
+Tiger shark|5|||
+Anaconda|5|||
+Hyena|5|||
+Dingo|6|||
+Eurasian lynx|6||Lynx|
+Sperm whale|6|||
+Crowned eagle|7|||
+Giant otter|7|||
+Fossa|8|||
+Lake Malawi cichlid|9|||
+Haast’s eagle|10|R|Haast's eagle|An extinct giant eagle of New Zealand that hunted moa ten times its weight.`},
+  {cat:'Ecology',prompt:'Name an endangered animal.',a:`Tiger|1|||
+Giant panda|1||Panda|
+Orangutan|1|||
+Rhino|1||Rhinoceros;Black rhino|
+Elephant|2||African elephant;Asian elephant|
+Gorilla|2||Mountain gorilla|
+Snow leopard|2|||
+Sea turtle|2||Hawksbill turtle;Green turtle|
+Blue whale|3|||
+Polar bear|3|||
+Red panda|3|||
+Chimpanzee|3|||
+Amur leopard|4|||
+Axolotl|4|||
+Vaquita|4|||
+Pangolin|4|||
+Kakapo|5|||
+Bonobo|5|||
+Sumatran rhino|5|||
+Hawaiian monk seal|6||Monk seal|
+Saola|6|||
+Javan rhino|5|||
+Black-footed ferret|6|||
+Northern white rhino|5|||
+Philippine eagle|6|||
+Ethiopian wolf|7|||
+Hirola|8|||
+Angelshark|8||Angel shark|
+Lord Howe Island stick insect|10|R|Tree lobster|A huge insect thought extinct for 80 years, then found on a single sea stack.`},
+  {cat:'Ecology',prompt:'Name an animal that lives on a coral reef.',a:`Clownfish|1|||
+Shark|1||Reef shark|
+Sea turtle|1||Turtle|
+Octopus|2|||
+Parrotfish|2|||
+Starfish|2||Sea star|
+Moray eel|2||Eel|
+Jellyfish|3|||
+Sea urchin|3|||
+Seahorse|3|||
+Stingray|3||Ray|
+Lobster|3|||
+Crab|3|||
+Angelfish|3|||
+Pufferfish|3|||
+Coral|4|C||
+Sea anemone|4||Anemone|
+Lionfish|4|||
+Manta ray|4|||
+Grouper|4|||
+Butterflyfish|4|||
+Sea cucumber|5|||
+Giant clam|5|||
+Cuttlefish|5|||
+Mantis shrimp|5|||
+Cleaner wrasse|6||Wrasse|
+Crown-of-thorns starfish|6|||
+Sponge|5|||
+Nudibranch|6||Sea slug|
+Christmas tree worm|7|||
+Pistol shrimp|7|||
+Bobbit worm|8|||
+Wobbegong|8|||
+Pearlfish|10|R||A slender fish that hides inside a sea cucumber’s bottom.`},
+  {cat:'Ecology',prompt:'Name a carnivorous plant.',a:`Venus flytrap|1||Flytrap|
+Pitcher plant|1|||
+Sundew|2||Drosera|
+Bladderwort|4||Utricularia|
+Butterwort|4||Pinguicula|
+Nepenthes|4||Tropical pitcher plant|
+Sarracenia|5||Trumpet pitcher|
+Cobra lily|5||Darlingtonia|
+Waterwheel plant|6||Aldrovanda|
+Rainbow plant|7||Byblis|
+Albany pitcher plant|7||Cephalotus|
+Sun pitcher|7||Heliamphora|
+Corkscrew plant|8||Genlisea|
+Dewy pine|8||Drosophyllum|
+Triphyophyllum|9|||
+Nepenthes rajah|7||Rajah pitcher|
+Roridula|9|||
+Pygmy sundew|7|||
+Brocchinia|9|||
+Philcoxia|10|R||A Brazilian plant that traps worms on sticky leaves buried under sand.`},
+  {cat:'Ecology',prompt:'Name an animal that uses camouflage.',a:`Chameleon|1|||
+Octopus|1|||
+Stick insect|1||Stick insects|
+Leaf insect|2|||
+Zebra|2|||
+Tiger|2|||
+Snowshoe hare|3||Arctic hare|
+Arctic fox|2|||
+Cuttlefish|3|||
+Owl|3|||
+Flounder|3||Flatfish|
+Peppered moth|3||Moth|
+Stonefish|4|||
+Leafy seadragon|4|||
+Polar bear|3|||
+Frog|3||Tree frog|
+Snake|3|||
+Leopard|3|||
+Gecko|4||Leaf-tailed gecko|
+Mantis|4||Orchid mantis|
+Ptarmigan|5|||
+Frogmouth|5||Tawny frogmouth|
+Nightjar|5|||
+Katydid|5|||
+Pygmy seahorse|6|||
+Potoo|6|||
+Mimic octopus|6|||
+Decorator crab|6|||
+Leaf-mimic katydid|7|||
+Crab spider|7|||
+Glasswing butterfly|7|||
+Satanic leaf-tailed gecko|8|||
+Lichen katydid|8|||
+Wobbegong|8|||
+Bird-dropping spider|10|R|Bird dung crab spider|A spider disguised as a bird dropping — even its smell matches.`},
+  {cat:'Ecology',prompt:'Name a nocturnal animal.',a:`Owl|1|||
+Bat|1|||
+Hedgehog|1|||
+Fox|2|||
+Badger|2|||
+Raccoon|2|||
+Moth|2|||
+Cat|3|||
+Mouse|3|||
+Possum|3||Opossum|
+Firefly|3|||
+Hamster|3|||
+Aye-aye|4|||
+Slow loris|4||Loris|
+Kiwi|4|||
+Tarsier|4|||
+Wombat|4|||
+Sugar glider|4|||
+Leopard|4|||
+Bushbaby|5||Galago|
+Kinkajou|5|||
+Armadillo|5|||
+Porcupine|5|||
+Scorpion|5|||
+Aardvark|5|||
+Tasmanian devil|5|||
+Gecko|5|||
+Night monkey|6||Owl monkey|
+Kakapo|6|||
+Bilby|6|||
+Potoo|6|||
+Fennec fox|5|||
+Oilbird|9|||
+Pangolin|6|||
+Aardwolf|10|R||A termite-eating hyena that licks up 200,000 termites a night.`},
+  {cat:'Ecology',prompt:'Name a greenhouse gas or an air pollutant.',a:`Carbon dioxide|1||CO2|
+Methane|1|||
+Water vapour|2||Water vapor|
+Nitrous oxide|2|||
+Ozone|2|||
+Carbon monoxide|2||CO|
+Sulfur dioxide|2||Sulphur dioxide;SO2|
+CFCs|3||Chlorofluorocarbons;CFC|
+Smoke|3|||
+Smog|3|||
+Nitrogen dioxide|3||NO2|
+Particulates|4||PM2.5;Particulate matter;Soot|
+Ammonia|4|||
+Lead|4|||
+Radon|5|||
+Benzene|5|||
+HFCs|5||Hydrofluorocarbons|
+Sulfur hexafluoride|6||SF6|
+Formaldehyde|6|||
+VOCs|6||Volatile organic compounds|
+Mercury|6|||
+Black carbon|6|||
+Asbestos|6|||
+Nitrogen trifluoride|8||NF3|
+Perfluorocarbons|7||PFCs|
+Sulfuryl fluoride|9|||
+Dimethyl sulfide|10|R|DMS|A gas made by sea plankton that seeds clouds and gives the seaside its smell.`},
+  {cat:'Ecology',prompt:'Name an animal that lives in a desert.',a:`Camel|1|||
+Scorpion|1|||
+Rattlesnake|1||Snake|
+Lizard|2|||
+Fennec fox|2|||
+Meerkat|2|||
+Roadrunner|2|||
+Coyote|2|||
+Vulture|3|||
+Gila monster|3|||
+Tarantula|3|||
+Jerboa|3|||
+Dingo|4|||
+Kangaroo rat|4|||
+Thorny devil|4|||
+Addax|5|||
+Oryx|4|||
+Sidewinder|4|||
+Desert tortoise|4|||
+Dung beetle|5|||
+Sandgrouse|5|||
+Horned lizard|5||Horned toad|
+Bilby|5|||
+Darkling beetle|6||Namib beetle|
+Elf owl|6|||
+Spadefoot toad|6|||
+Javelina|5||Peccary|
+Sand cat|5|||
+Desert locust|5||Locust|
+Golden mole|7|||
+Jackrabbit|5|||
+Saharan silver ant|8|||
+Water-holding frog|10|R||An Australian frog that survives drought for years sealed underground.`},
+  {cat:'Ecology',prompt:'Name an extinct animal.',a:`Dinosaur|1||T. rex;Tyrannosaurus|
+Dodo|1|||
+Mammoth|1||Woolly mammoth|
+Sabre-toothed cat|2||Sabre-toothed tiger;Saber-toothed tiger;Smilodon|
+Passenger pigeon|3|||
+Thylacine|3||Tasmanian tiger|
+Great auk|4|||
+Moa|4|||
+Megalodon|3|||
+Steller’s sea cow|5||Steller's sea cow|
+Quagga|5|||
+Aurochs|5|||
+Woolly rhino|4||Woolly rhinoceros|
+Irish elk|5||Giant deer|
+Giant sloth|4||Megatherium;Ground sloth|
+Golden toad|6|||
+Baiji|6||Yangtze river dolphin|
+Western black rhino|6|||
+Pyrenean ibex|6|||
+Elephant bird|6|||
+Carolina parakeet|6|||
+Haast’s eagle|6||Haast's eagle|
+Glyptodon|6|||
+Heath hen|7|||
+Bramble Cay melomys|7|||
+Caribbean monk seal|7|||
+Huia|7|||
+Spix’s macaw|6||Spix's macaw|
+Japanese sea lion|7|||
+Atlas bear|8|||
+Schomburgk’s deer|9||Schomburgk's deer|
+Falkland Islands wolf|10|R|Warrah|The only native land mammal of the Falklands, wiped out by 1876.`},
+  {cat:'Ecology',prompt:'Name a natural cycle or process in ecology.',a:`Water cycle|1|||
+Carbon cycle|1|||
+Food chain|1||Food web|
+Photosynthesis|1|||
+Nitrogen cycle|2|||
+Decomposition|2|||
+Respiration|3|||
+Pollination|2|||
+Life cycle|2|||
+Seed dispersal|3|||
+Evaporation|3|||
+Migration|3|||
+Succession|4||Ecological succession|
+Oxygen cycle|3|||
+Rock cycle|4|C||
+Phosphorus cycle|4|||
+Predation|4|||
+Competition|4|||
+Symbiosis|4|||
+Nitrogen fixation|5|||
+Eutrophication|5|||
+Transpiration|5|||
+Sulfur cycle|5||Sulphur cycle|
+Biomagnification|6|||
+Trophic cascade|6|||
+Nutrient cycling|6|||
+Upwelling|7|||
+Bioturbation|7|||
+Mycorrhizal network|8||Wood wide web|
+Hydraulic lift|9|||
+Whale pump|10|R||Whales bring nutrients up from the deep in their poo, feeding plankton at the surface.`},
+  {cat:'Ecology',prompt:'Name an animal that lives in the Arctic or Antarctic.',a:`Polar bear|1|||
+Penguin|1||Emperor penguin|
+Seal|1||Harp seal|
+Arctic fox|1|||
+Walrus|2|||
+Narwhal|2|||
+Snowy owl|2|||
+Reindeer|2||Caribou|
+Beluga|3||Beluga whale|
+Arctic hare|3|||
+Orca|3||Killer whale|
+Musk ox|3|||
+Krill|3|||
+Leopard seal|3|||
+Arctic tern|3|||
+Wolverine|4|||
+Lemming|4|||
+Puffin|4|||
+Adélie penguin|4||Adelie penguin|
+Elephant seal|4|||
+Bowhead whale|4|||
+Arctic wolf|4|||
+Albatross|4||Wandering albatross|
+Ptarmigan|5|||
+Greenland shark|5|||
+Snow petrel|6|||
+Weddell seal|5|||
+Ice fish|6||Icefish|
+Antarctic midge|8||Belgica antarctica|
+Springtail|8|||
+Ross seal|7|||
+Arctic woolly bear moth|10|R|Woolly bear caterpillar|A caterpillar that freezes solid each winter and can take 7 years to become a moth.`},
+  {cat:'Ecology',prompt:'Name a kind of tree.',a:`Oak|1|||
+Pine|1|||
+Maple|1|||
+Birch|2|||
+Palm|2||Palm tree|
+Apple|2||Apple tree|
+Willow|2|||
+Redwood|2||Sequoia|
+Fir|2||Douglas fir|
+Spruce|3|||
+Beech|3|||
+Ash|3|||
+Elm|3|||
+Cedar|3|||
+Cherry|3|||
+Baobab|3|||
+Eucalyptus|3|||
+Chestnut|4||Horse chestnut|
+Sycamore|4|||
+Yew|4|||
+Larch|4|||
+Holly|4|||
+Mahogany|4|||
+Teak|5|||
+Monkey puzzle|5|||
+Ginkgo|5|||
+Banyan|5|||
+Hornbeam|6|||
+Rowan|6||Mountain ash|
+Jacaranda|6|||
+Bristlecone pine|6|||
+Dragon’s blood tree|7||Dragon's blood tree|
+Wollemi pine|8|||
+Rainbow eucalyptus|7|||
+Kapok|7|||
+Sandbox tree|8|||
+Upas tree|10|R|Antiaris|A tree with deadly sap once used for poison arrows.`},
+];
+
 /* ================= THEMED PACKS =================
    Same answer-line format as the daily seed. `bankCat` pulls that subject's daily-bank questions into the pack too. */
 const THEME_PACKS = [
@@ -3186,5 +3935,682 @@ Declination|6|||
 Sidereal day|7|||
 Julian date|8|||
 Ångström|8||Angstrom|
-Jansky|10|R|Jy|The unit of radio brightness, named after radio astronomy pioneer Karl Jansky.`}]}
+Jansky|10|R|Jy|The unit of radio brightness, named after radio astronomy pioneer Karl Jansky.`}]},
+ {id:'volcano', name:'Volcanoes & Earthquakes', twist:'volcano', bankCat:'Earth Science',
+  blurb:'20 Earth science questions. Every 100m of rarity uncovers part of a volcano — fill it to the top and it erupts.',
+  questions:[
+  {prompt:'Name a type of volcano.',a:`Shield volcano|1||Shield|
+Stratovolcano|1||Composite volcano;Composite|
+Cinder cone|2||Scoria cone;Cinder cone volcano|
+Supervolcano|2|||
+Caldera|3|||
+Lava dome|3||Volcanic dome|
+Submarine volcano|4||Underwater volcano|
+Fissure vent|4||Fissure volcano;Fissure|
+Mud volcano|5|||
+Active volcano|2|||
+Dormant volcano|3|||
+Extinct volcano|3|||
+Seamount|5|||
+Spatter cone|6|||
+Maar|6|||
+Tuff ring|7|||
+Tuff cone|7|||
+Cryovolcano|7|C|Ice volcano|
+Guyot|7|||
+Subglacial volcano|7||Tuya|
+Pyroclastic cone|6|||
+Monogenetic volcano|8|||
+Volcanic field|6|||
+Rootless cone|8||Pseudocrater|
+Hornito|10|R||A small chimney of lava spatter built over an opening in a lava flow.`},
+  {prompt:'Name something a volcano can erupt or release.',a:`Lava|1|||
+Ash|1||Volcanic ash|
+Magma|2|C||
+Smoke|2|||
+Steam|2||Water vapour;Water vapor|
+Rocks|2||Rock|
+Pyroclastic flow|3|||
+Sulfur dioxide|3||SO2;Sulphur dioxide|
+Carbon dioxide|3||CO2|
+Lava bombs|4||Volcanic bombs;Bombs|
+Pumice|4|||
+Gas|3||Volcanic gas|
+Lahar|5||Mudflow|
+Tephra|5|||
+Lapilli|6|||
+Scoria|6|||
+Hydrogen sulfide|6||H2S|
+Volcanic lightning|6||Dirty thunderstorm|
+Vog|7||Volcanic smog|
+Laze|7|||
+Pele’s hair|8||Pele's hair;Peles hair|
+Pele’s tears|8||Pele's tears|
+Accretionary lapilli|9|||
+Limu o Pele|10|R|Pele's seaweed|Thin glassy flakes of lava that form when lava meets the sea.`},
+  {prompt:'Name a type of volcanic (igneous) rock.',a:`Basalt|1|||
+Obsidian|1||Volcanic glass|
+Pumice|1|||
+Granite|2|||
+Andesite|3|||
+Rhyolite|3|||
+Scoria|3|||
+Tuff|4|||
+Gabbro|4|||
+Diorite|5|||
+Dacite|5|||
+Peridotite|5|||
+Ignimbrite|6|||
+Trachyte|6|||
+Phonolite|6|||
+Komatiite|7|||
+Pegmatite|6|||
+Breccia|5||Volcanic breccia|
+Kimberlite|7|||
+Dolerite|6||Diabase|
+Basanite|8|||
+Tachylite|8|||
+Carbonatite|10|R||Volcanic rock made of carbonate — Ol Doinyo Lengai erupts black lava of it.`},
+  {prompt:'Name a country with an active volcano.',a:`Iceland|1|||
+Indonesia|1|||
+Japan|1|||
+Italy|1|||
+United States|2||USA;America|
+Philippines|2|||
+Chile|2|||
+New Zealand|3|||
+Mexico|3|||
+Ecuador|3|||
+Guatemala|4|||
+Russia|4|||
+Papua New Guinea|4|||
+Costa Rica|4|||
+Peru|5|||
+Nicaragua|5|||
+Ethiopia|5|||
+Tanzania|5|||
+Democratic Republic of the Congo|5||DR Congo;DRC;Congo|
+Vanuatu|6|||
+Tonga|6|||
+Colombia|5|||
+El Salvador|6|||
+Cape Verde|7||Cabo Verde|
+Comoros|7|||
+Eritrea|7|||
+Antarctica|7|C||
+Montserrat|8|||
+France|9|C|Réunion;Reunion|
+Saint Vincent|10|R|St Vincent;Saint Vincent and the Grenadines|La Soufrière on St Vincent erupted explosively in 2021.`},
+  {prompt:'Name a way scientists measure or detect earthquakes.',a:`Seismograph|1||Seismometer|
+Richter scale|1||Richter|
+Moment magnitude scale|3||Moment magnitude;Mw|
+Mercalli scale|3||Modified Mercalli scale;Mercalli|
+Seismogram|3|||
+GPS|4||GPS stations|
+Magnitude|2|||
+Epicentre|3||Epicenter|
+Accelerometer|5|||
+Triangulation|5|||
+Tiltmeter|6|||
+Satellite radar|6||InSAR|
+Strainmeter|7|||
+Smartphone sensors|7||Phones;MyShake|
+Fibre optic cables|8||Fiber optic cables;DAS|
+Creepmeter|8|||
+Shindo scale|8||Shindo|
+Seafloor sensors|8||Ocean-bottom seismometer|
+Zhang Heng’s seismoscope|10|R|Seismoscope;Zhang Heng seismoscope|An ancient Chinese device from 132 CE where a bronze ball dropped from a dragon’s mouth.`},
+  {prompt:'Name a type of seismic wave.',a:`P-wave|1||P wave;Primary wave;P waves|
+S-wave|1||S wave;Secondary wave;S waves|
+Surface wave|2||Surface waves|
+Body wave|3||Body waves|
+Love wave|4||Love waves|
+Rayleigh wave|4||Rayleigh waves|
+Tsunami|4|C||
+Longitudinal wave|4|||
+Transverse wave|4|||
+Compressional wave|5|||
+Shear wave|5|||
+T-wave|7||T wave;Tertiary wave|
+PKP wave|8||PKP|
+Microseism|8||Microseisms|
+Head wave|8||Refracted wave|
+Coda wave|8||Coda|
+Channel wave|8||Guided wave|
+Lamb wave|9|||
+Stoneley wave|9|||
+Scholte wave|10|R||A wave that travels along the boundary between the seafloor and the water.`},
+  {prompt:'Name a tectonic plate.',a:`Pacific Plate|1||Pacific|
+North American Plate|1||North American|
+Eurasian Plate|2||Eurasian|
+African Plate|2||African;Nubian Plate|
+South American Plate|2||South American|
+Indo-Australian Plate|2||Australian Plate;Indian Plate;Indo Australian|
+Antarctic Plate|3||Antarctic|
+Nazca Plate|3||Nazca|
+Philippine Sea Plate|4||Philippine Plate|
+Arabian Plate|4||Arabian|
+Caribbean Plate|4||Caribbean|
+Cocos Plate|4||Cocos|
+Juan de Fuca Plate|5||Juan de Fuca|
+Scotia Plate|5||Scotia|
+Somali Plate|6||Somali|
+Anatolian Plate|6||Anatolian|
+Okhotsk Plate|7||Okhotsk|
+Amurian Plate|7||Amur Plate|
+Rivera Plate|7||Rivera|
+Burma Plate|8||Burma microplate|
+Sunda Plate|7||Sunda|
+Aegean Sea Plate|8||Aegean Plate|
+Easter Microplate|9||Easter Plate|
+Tonga Plate|8|||
+Explorer Plate|9|||
+Galápagos Microplate|10|R|Galapagos Microplate|A tiny plate spinning at a triple junction in the eastern Pacific.`},
+  {prompt:'Name a type of plate boundary or fault.',a:`Convergent boundary|1||Convergent|
+Divergent boundary|1||Divergent|
+Transform boundary|1||Transform;Transform fault|
+Subduction zone|2||Subduction|
+Normal fault|3|||
+Reverse fault|3|||
+Strike-slip fault|3||Strike slip fault|
+Thrust fault|4|||
+Rift valley|3||Rift|
+Mid-ocean ridge|3||Mid ocean ridge;Ocean ridge;Spreading ridge|
+Destructive boundary|3||Destructive|
+Constructive boundary|3||Constructive|
+Conservative boundary|4||Conservative|
+Collision zone|4||Continental collision|
+Oblique-slip fault|6||Oblique fault|
+Megathrust|6||Megathrust fault|
+Horst|7|||
+Graben|7|||
+Triple junction|7|||
+Listric fault|8|||
+Detachment fault|8|||
+Blind thrust|8||Blind fault|
+Back-arc basin|8||Back arc basin|
+Accretionary wedge|10|R|Accretionary prism|A pile of seafloor scraped off a sinking plate and stacked up like snow before a plough.`},
+  {prompt:'Name a famous fault, rift or trench.',a:`San Andreas Fault|1||San Andreas|
+Mariana Trench|1||Marianas Trench|
+Ring of Fire|2|C|Pacific Ring of Fire|
+East African Rift|2||Great Rift Valley;East African Rift System|
+Mid-Atlantic Ridge|2||Mid Atlantic Ridge|
+Hayward Fault|5||Hayward|
+North Anatolian Fault|5|||
+Alpine Fault|5|||
+New Madrid fault|6||New Madrid Seismic Zone|
+Cascadia Subduction Zone|5||Cascadia|
+Japan Trench|5|||
+Peru–Chile Trench|5||Atacama Trench;Peru-Chile Trench|
+Tonga Trench|6|||
+Puerto Rico Trench|6|||
+Sumatra Trench|6||Sunda Trench;Java Trench|
+Dead Sea Transform|6||Dead Sea Fault|
+Great Glen Fault|6|||
+Rhine Graben|7||Upper Rhine Graben|
+Baikal Rift|7||Lake Baikal|
+Denali Fault|7|||
+Kermadec Trench|7|||
+Reykjanes Ridge|8|||
+Thingvellir|7||Þingvellir|
+East Anatolian Fault|6|||
+Main Himalayan Thrust|10|R|Himalayan Thrust|The great fault under the Himalayas, where India slides beneath Asia.`},
+  {prompt:'Name a hazard caused by an earthquake.',a:`Tsunami|1|||
+Landslide|1||Landslides|
+Building collapse|1||Collapsing buildings|
+Fire|2||Fires|
+Aftershock|2||Aftershocks|
+Liquefaction|3||Soil liquefaction|
+Avalanche|3|||
+Flooding|3||Floods|
+Ground rupture|4||Surface rupture|
+Gas leaks|4||Gas leak|
+Power cuts|4||Power outage|
+Dam failure|5||Dam break|
+Rockfall|5|||
+Disease|5|||
+Sinkhole|5||Sinkholes|
+Seiche|6|||
+Sand boils|7||Sand volcanoes|
+Lateral spreading|7|||
+Landslide dam|8||Quake lake|
+Nuclear accident|7||Fukushima|
+Fire tornado|10|R|Fire whirl|A fire whirl after the 1923 Tokyo earthquake killed tens of thousands in minutes.`},
+  {prompt:'Name a volcanic landform or feature.',a:`Crater|1|||
+Caldera|1|||
+Geyser|2|||
+Hot spring|2||Hot springs|
+Lava tube|3||Lava cave|
+Vent|2||Volcanic vent|
+Magma chamber|3|||
+Fumarole|4|||
+Lava lake|4|||
+Volcanic island|3|||
+Crater lake|3|||
+Mud pot|5||Mudpot;Mud pool|
+Lava field|4||Lava plain|
+Dyke|5||Dike|
+Sill|5|||
+Volcanic plug|5||Volcanic neck|
+Columnar jointing|5||Basalt columns;Giant's Causeway|
+Batholith|6|||
+Laccolith|6|||
+Solfatara|7|||
+Atoll|6|C||
+Tumulus|8|||
+Pahoehoe|7||Pāhoehoe|
+ʻAʻā|7||Aa;A'a|
+Hydrothermal vent|5||Black smoker|
+Lava tree|9||Lava tree mold|
+Diatreme|10|R||A carrot-shaped pipe blasted through rock by a gas-rich eruption — diamonds come from them.`},
+  {prompt:'Name a place hit by a famous earthquake.',a:`San Francisco|1||San Francisco 1906|
+Haiti|1|||
+Japan|1||Tōhoku;Tohoku;Fukushima|
+Nepal|2||Kathmandu|
+Turkey|2||Türkiye;Turkiye|
+Chile|2||Valdivia|
+Lisbon|3|||
+Christchurch|3||New Zealand|
+Indian Ocean|3||Sumatra;Aceh;Indonesia|
+Mexico City|3||Mexico|
+Kobe|4|||
+Alaska|4||Anchorage|
+Los Angeles|4||Northridge|
+Sichuan|4||Wenchuan|
+Tangshan|5|||
+Kashmir|5||Pakistan|
+L’Aquila|5||L'Aquila;LAquila;Italy|
+Bam|6||Iran|
+Shaanxi|6|||
+Messina|6||Sicily|
+Gujarat|6||Bhuj|
+Izmit|6|||
+Agadir|7||Morocco|
+Lima|6||Peru|
+Loma Prieta|6|||
+Morocco Atlas|7||Al Haouz|
+Spitak|7||Armenia|
+New Madrid|8|||
+Assam|8|||
+Port Royal|10|R|Jamaica|A 1692 quake sank much of this Jamaican pirate town under the sea.`},
+  {prompt:'Name a job or science that studies volcanoes or earthquakes.',a:`Volcanologist|1||Volcanology|
+Seismologist|1||Seismology|
+Geologist|1||Geology|
+Geophysicist|2||Geophysics|
+Geochemist|4||Geochemistry|
+Petrologist|5||Petrology|
+Tectonics|4||Plate tectonics|
+Mineralogist|5||Mineralogy|
+Earthquake engineer|5||Earthquake engineering|
+Geographer|4||Geography|
+Paleoseismology|7||Palaeoseismology|
+Geodesist|7||Geodesy|
+Tsunami scientist|6|||
+Physical volcanology|7|||
+Igneous petrology|8|||
+Remote sensing|6|||
+Hazard mapping|7|||
+Volcano observatory|6|||
+Tephrochronology|10|R||Dating rocks and events using layers of volcanic ash with known ages.`}]},
+ {id:'microbes', name:'Microbes', twist:'dish', bankCat:'Cell Biology',
+  blurb:'20 questions about the tiny living world. Every 100m of rarity grows a new colony in your petri dish.',
+  questions:[
+  {prompt:'Name a disease caused by bacteria.',a:`Tuberculosis|1||TB|
+Strep throat|1|||
+Cholera|2|||
+Food poisoning|1||Salmonella|
+Pneumonia|2|||
+Tetanus|2|||
+Whooping cough|3||Pertussis|
+Plague|3||Bubonic plague;Black Death|
+Leprosy|3|||
+Lyme disease|3|||
+Typhoid|3||Typhoid fever|
+Meningitis|3|||
+Syphilis|4|||
+Gonorrhoea|4||Gonorrhea|
+Chlamydia|4|||
+Diphtheria|4|||
+Anthrax|4|||
+Botulism|4|||
+Scarlet fever|4|||
+Impetigo|5|||
+Legionnaires’ disease|5||Legionnaires disease;Legionella|
+MRSA|5|||
+Tooth decay|5||Cavities|
+Cellulitis|6|||
+Leptospirosis|6|||
+Typhus|6|||
+Q fever|7|||
+Trachoma|7|||
+Buruli ulcer|8|||
+Whipple’s disease|10|R|Whipple's disease|A rare infection that can strike the gut, joints and brain, caused by Tropheryma whipplei.`},
+  {prompt:'Name a disease caused by a virus.',a:`Flu|1||Influenza|
+Common cold|1||Cold|
+COVID-19|1||COVID;Covid;Coronavirus|
+Chickenpox|1|||
+Measles|2|||
+HIV|2||AIDS|
+Mumps|2|||
+Rabies|2|||
+Polio|3|||
+Ebola|3|||
+Smallpox|3|||
+Hepatitis B|3||Hepatitis|
+Rubella|4||German measles|
+Shingles|4|||
+Dengue|4||Dengue fever|
+Yellow fever|4|||
+Zika|4|||
+Herpes|4||Cold sores|
+Glandular fever|5||Mono;Mononucleosis|
+Norovirus|5|||
+Rotavirus|5|||
+Warts|5||HPV|
+SARS|5|||
+MERS|6|||
+Mpox|6||Monkeypox|
+Chikungunya|6|||
+Lassa fever|7|||
+Hantavirus|7|||
+Marburg|7||Marburg virus|
+Nipah|8||Nipah virus|
+Kuru|9|C||
+Oropouche fever|10|R|Oropouche|A virus spread by tiny midges in South America, which surged in 2024.`},
+  {prompt:'Name a food or drink made with the help of microbes.',a:`Bread|1|||
+Yoghurt|1||Yogurt|
+Cheese|1|||
+Beer|1|||
+Wine|1|||
+Vinegar|2|||
+Soy sauce|2|||
+Sauerkraut|2|||
+Kimchi|2|||
+Kombucha|2|||
+Sourdough|2|||
+Miso|3|||
+Kefir|3|||
+Salami|3|||
+Chocolate|4||Cocoa|
+Pickles|3|||
+Tempeh|4|||
+Quorn|4||Mycoprotein|
+Coffee|5|||
+Natto|5|||
+Blue cheese|3|||
+Sake|5|||
+Cider|4|||
+Marmite|5||Vegemite|
+Crème fraîche|6||Creme fraiche|
+Fish sauce|6|||
+Vanilla|7|||
+Tabasco|7|||
+Injera|7|||
+Garum|8|||
+Surströmming|8||Surstromming|
+Kvass|6|||
+Doenjang|7|||
+Hákarl|10|R|Hakarl|Icelandic shark meat, fermented for months to make it safe to eat.`},
+  {prompt:'Name a genus of bacteria.',a:`E. coli|1||Escherichia;Escherichia coli|
+Salmonella|1|||
+Streptococcus|1||Strep|
+Staphylococcus|1||Staph|
+Lactobacillus|2|||
+Bacillus|2|||
+Clostridium|3|||
+Listeria|3|||
+Mycobacterium|3|||
+Vibrio|4|||
+Pseudomonas|4|||
+Helicobacter|4||H. pylori|
+Neisseria|5|||
+Shigella|5|||
+Bifidobacterium|5|||
+Campylobacter|5|||
+Rhizobium|5|||
+Yersinia|5|||
+Treponema|6|||
+Borrelia|6|||
+Legionella|6|||
+Klebsiella|6|||
+Streptomyces|6|||
+Cyanobacteria|5|C||
+Wolbachia|7|||
+Deinococcus|7|||
+Thermus|7|||
+Myxococcus|8|||
+Epulopiscium|8|||
+Thiomargarita|10|R||A bacterium so big — up to 2cm — you can see it without a microscope.`},
+  {prompt:'Name a fungus or a type of fungus.',a:`Mushroom|1||Mushrooms|
+Yeast|1|||
+Mould|1||Mold|
+Penicillium|2|||
+Toadstool|2|||
+Athlete’s foot|3||Athlete's foot;Athletes foot|
+Truffle|3||Truffles|
+Lichen|4|C||
+Bread mould|3||Bread mold;Rhizopus|
+Fly agaric|4|||
+Death cap|4|||
+Puffball|4|||
+Shiitake|4|||
+Chanterelle|5|||
+Candida|5||Thrush|
+Ringworm|5|||
+Honey fungus|5||Armillaria|
+Morel|5|||
+Aspergillus|6|||
+Cordyceps|5|||
+Ergot|6|||
+Chytrid|7|||
+Stinkhorn|7|||
+Earthstar|7|||
+Bracket fungus|6||Polypore|
+Ghost fungus|8|||
+Bird’s nest fungus|8||Bird's nest fungus|
+Pilobolus|10|R|Hat thrower|A dung fungus that fires its spore capsule over 2m — one of the fastest launches in nature.`},
+  {prompt:'Name a part of a bacterial cell.',a:`Cell wall|1|||
+Cell membrane|1||Plasma membrane|
+Cytoplasm|1|||
+Ribosome|2||Ribosomes|
+Flagellum|2||Flagella|
+DNA|2||Chromosome|
+Plasmid|3||Plasmids|
+Capsule|3||Slime layer|
+Pili|4||Pilus|
+Nucleoid|4|||
+Fimbriae|5||Fimbria|
+Peptidoglycan|5|||
+Endospore|5||Spore|
+Periplasm|7||Periplasmic space|
+Outer membrane|6|||
+Mesosome|7|C||
+Lipopolysaccharide|7||LPS|
+Inclusion bodies|7|||
+Gas vesicle|8|||
+Carboxysome|8|||
+Magnetosome|9|||
+S-layer|9|||
+Teichoic acid|10|R|Teichoic acids|Chains in the thick walls of Gram-positive bacteria.`},
+  {prompt:'Name an antibiotic or an antifungal.',a:`Penicillin|1|||
+Amoxicillin|1|||
+Erythromycin|3|||
+Streptomycin|3|||
+Tetracycline|3|||
+Ciprofloxacin|4||Cipro|
+Vancomycin|4|||
+Doxycycline|4|||
+Azithromycin|4|||
+Flucloxacillin|4|||
+Clarithromycin|5|||
+Metronidazole|5|||
+Gentamicin|5|||
+Cephalexin|5||Cefalexin|
+Trimethoprim|5|||
+Nitrofurantoin|6|||
+Clindamycin|6|||
+Rifampicin|6||Rifampin|
+Chloramphenicol|6|||
+Fluconazole|5|||
+Nystatin|6|||
+Linezolid|7|||
+Colistin|7|||
+Daptomycin|8|||
+Teixobactin|9|||
+Bacitracin|7|||
+Salvarsan|10|R||The first modern antimicrobial drug, made by Paul Ehrlich in 1910.`},
+  {prompt:'Name a piece of kit or technique used in microbiology.',a:`Microscope|1|||
+Petri dish|1||Agar plate|
+Agar|2|||
+Gram stain|2||Gram staining|
+Incubator|2|||
+Autoclave|3|||
+Inoculating loop|3||Loop|
+Bunsen burner|3|||
+PCR|3||Polymerase chain reaction|
+Culture|3||Culturing|
+Pipette|3|||
+Centrifuge|4|||
+Electron microscope|4|||
+Streak plate|4||Streaking|
+Serial dilution|5|||
+Pasteurisation|4||Pasteurization|
+Sterilisation|4||Sterilization|
+Fume hood|5||Biosafety cabinet;Laminar flow hood|
+Gel electrophoresis|5|||
+DNA sequencing|5||Sequencing|
+Haemocytometer|6||Hemocytometer|
+Spread plate|6|||
+Zone of inhibition|6||Antibiotic disc;Disk diffusion|
+Turbidity|7|||
+Acid-fast stain|7||Ziehl–Neelsen stain;Ziehl-Neelsen|
+Winogradsky column|10|R||A tall tube of mud that grows layered communities of microbes.`},
+  {prompt:'Name a place where extremophile microbes live.',a:`Hot springs|1||Hot spring|
+Hydrothermal vents|1||Black smokers;Deep-sea vents|
+Antarctica|2||Antarctic ice|
+Salt lakes|2||Salt lake|
+Deep sea|2||Ocean floor|
+Volcanoes|3|||
+Geysers|3||Geyser|
+Dead Sea|3|||
+Glaciers|3||Ice|
+Deserts|4||Atacama Desert;Atacama|
+Acid mine drainage|5||Acid mines|
+Deep underground|4||Underground rock;Mines|
+Nuclear reactors|5||Radioactive waste|
+Yellowstone|4||Grand Prismatic Spring|
+Permafrost|5|||
+Clouds|6||Atmosphere|
+Mariana Trench|5|||
+Space|5||International Space Station;ISS|
+Rio Tinto|7|||
+Lake Vostok|7|||
+Dallol|8|||
+Great Salt Lake|6|||
+Soda lakes|7||Alkaline lakes|
+Marine sediments|7|||
+Stomach|6|C||
+Chernobyl|7|||
+Inside rocks|10|R|Endoliths|Endoliths live inside solid rock, some growing only once in centuries.`},
+  {prompt:'Name a protist.',a:`Amoeba|1|||
+Paramecium|1|||
+Algae|1|||
+Euglena|2|||
+Plasmodium|2|||
+Diatom|3||Diatoms|
+Slime mould|3||Slime mold|
+Giardia|4|||
+Kelp|4|C||
+Dinoflagellate|4||Dinoflagellates|
+Volvox|4|||
+Trypanosoma|5||Trypanosome|
+Chlamydomonas|5|||
+Foraminifera|5||Forams|
+Radiolarian|6||Radiolaria|
+Vorticella|6|||
+Stentor|6|||
+Toxoplasma|5|||
+Didinium|7|||
+Physarum|6|||
+Coccolithophore|6||Coccolithophores|
+Naegleria|7|||
+Noctiluca|7||Sea sparkle|
+Acanthamoeba|7|||
+Trichomonas|7|||
+Blepharisma|8|||
+Phytophthora|8|||
+Xenophyophore|10|R|Xenophyophores|Giant single cells of the deep sea that can grow larger than a hand.`},
+  {prompt:'Name a shape or arrangement of bacteria.',a:`Cocci|1||Coccus;Spherical;Round|
+Bacilli|1||Bacillus;Rod;Rod-shaped|
+Spirilla|2||Spirillum;Spiral|
+Spirochaete|3||Spirochete|
+Vibrio|3||Comma-shaped;Comma|
+Streptococci|3||Chains|
+Staphylococci|3||Clusters;Grape-like clusters|
+Diplococci|4||Pairs|
+Coccobacilli|5||Coccobacillus|
+Tetrad|5||Tetrads|
+Sarcina|6||Cubes|
+Filamentous|6||Filaments|
+Streptobacilli|6|||
+Palisades|7|||
+Pleomorphic|7|||
+Star-shaped|8||Stella|
+Square|9||Square bacteria;Haloquadratum|
+Prosthecate|10|R|Stalked|Bacteria with stalks or arms sticking out, like Caulobacter.`},
+  {prompt:'Name a scientist famous in microbiology.',a:`Louis Pasteur|1||Pasteur|
+Alexander Fleming|1||Fleming|
+Antonie van Leeuwenhoek|2||Leeuwenhoek;van Leeuwenhoek|
+Robert Koch|2||Koch|
+Edward Jenner|2||Jenner|
+Jonas Salk|3||Salk|
+Joseph Lister|3||Lister|
+Robert Hooke|4||Hooke|
+Ignaz Semmelweis|4||Semmelweis|
+Hans Christian Gram|5||Gram|
+Julius Petri|5||Petri|
+Paul Ehrlich|5||Ehrlich|
+Albert Sabin|5||Sabin|
+Howard Florey|5||Florey|
+Ernst Chain|6||Chain|
+Lynn Margulis|6||Margulis|
+Carl Woese|6||Woese|
+Fanny Hesse|6||Angelina Hesse|
+Martinus Beijerinck|6||Beijerinck|
+Dmitri Ivanovsky|7||Ivanovsky|
+Selman Waksman|7||Waksman|
+Esther Lederberg|7|||
+Frederick Twort|8||Twort|
+Félix d’Hérelle|8||Felix d'Herelle;d'Herelle|
+Sergei Winogradsky|8||Winogradsky|
+Alice Ball|10|R|Ball|A chemist who in 1915 made the first effective injectable treatment for leprosy.`},
+  {prompt:'Name a parasite that can infect humans.',a:`Tapeworm|1|||
+Head lice|1||Lice;Louse|
+Roundworm|2|||
+Malaria|2||Plasmodium|
+Hookworm|2|||
+Threadworm|3||Pinworm|
+Scabies mite|3||Scabies|
+Bed bug|3||Bed bugs;Bedbug|
+Fleas|3||Flea|
+Ticks|3||Tick|
+Giardia|4|||
+Toxoplasma|4||Toxoplasmosis|
+Leech|4||Leeches|
+Bilharzia|5||Schistosoma;Schistosomiasis|
+Guinea worm|5|||
+Liver fluke|5||Fluke|
+Trichinella|6|||
+Whipworm|6|||
+Cryptosporidium|6|||
+Trypanosome|6||Sleeping sickness|
+Leishmania|6|||
+Filarial worm|7||Elephantiasis|
+Botfly|7|||
+Loa loa|7||Eye worm|
+Demodex|7||Eyelash mites|
+Chigoe flea|8||Jigger|
+Candiru|8|C||
+Naegleria fowleri|8||Brain-eating amoeba|
+Tongue worm|10|R|Pentastomid|Odd worm-like parasites that are actually distant cousins of crustaceans.`}]}
 ];
