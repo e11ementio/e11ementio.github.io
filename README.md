@@ -8,6 +8,7 @@ A static website: plain HTML, no build step, no server, no database. Players nee
 |---|---|
 | `index.html` | The game: styles and script |
 | `questions.js` | The built-in question bank and themed packs (loaded separately so it caches) |
+| `privacy.html` | Privacy page, linked from the footer |
 | `sw.js` | Offline support: once visited, the game works without a connection |
 | `days/` | Nightly question files (`YYYY-MM-DD.json`) |
 | `tools/validate_day.py` | Checks a day file before it is committed |

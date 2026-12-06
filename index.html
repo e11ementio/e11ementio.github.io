@@ -259,26 +259,26 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <main class="card" id="stage" aria-live="polite"></main>
 
   <!-- PROMO: swap STUDY_URL in the script for your store link -->
-  <a class="promo" id="promo" href="https://example.com/study-guides" target="_blank" rel="noopener">
+  <a class="promo" id="promo" href="#" target="_blank" rel="noopener" hidden>
     <svg width="44" height="44" viewBox="0 0 22 22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="13" height="15" fill="#2f8fd0"/><rect x="6" y="2" width="14" height="16" fill="#2b1a10"/><rect x="8" y="5" width="10" height="1" fill="#fff"/><rect x="8" y="8" width="10" height="1" fill="#fff"/><rect x="8" y="11" width="6" height="1" fill="#ff5a1f"/><rect x="8" y="14" width="8" height="1" fill="#ffc928"/></svg>
     <div><strong>Go deeper than trivia</strong><span>Science study guides &amp; flashcards</span></div>
     <em>Browse →</em>
   </a>
 
   <!-- FEEDBACK: swap FEEDBACK_URL in the script -->
-  <p class="foot">Element is in beta · <a id="feedback" href="https://example.com/feedback" target="_blank" rel="noopener">Send feedback</a> · <button class="linkbtn" id="teachBtn" type="button">Teachers: make a class dig</button><br>No account needed — your progress stays on this device.</p>
+  <p class="foot">Element is in beta · <span id="fbWrap" hidden><a id="feedback" href="#" target="_blank" rel="noopener">Send feedback</a> · </span><a href="privacy.html">Privacy</a> · <button class="linkbtn" id="teachBtn" type="button">Teachers: make a class dig</button><br>No account needed — your progress stays on this device.</p>
 
   <!-- QA: hidden for players. Add #qa to the address to show it. -->
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=11"></script>
+<script src="questions.js?v=12"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
 /* ================= CONFIG ================= */
-const STUDY_URL = 'https://example.com/study-guides'; // ← swap in your store URL
-const FEEDBACK_URL = 'https://example.com/feedback';  // ← swap in your feedback form URL (missing-answer suggestions are sent here too)
+const STUDY_URL = '';     // ← optional: a link for the “Go deeper than trivia” promo (hidden while empty)
+const FEEDBACK_URL = '';  // ← optional: a feedback form or mailto: link (the “Send feedback” link and the suggestion button are hidden while empty)
 const GOATCOUNTER = '';  // ← optional visit counts: sign up free at goatcounter.com and put your code here, e.g. 'element' for element.goatcounter.com
 const SHARE_URL = 'https://e11ementio.github.io/';     // ← public URL used on Dig Cards and the share image
 const SHOW_RESET = location.hash === '#qa';            // QA reset shows only at yoursite/#qa
@@ -1473,7 +1473,7 @@ function ask(i){
     const a = match(index, inp.value);
     if (!a){ hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; sfx.bad();
       const v = inp.value.trim().slice(0, 60), already = (st.suggest || []).some(s => s.q === q.id && norm(s.v) === norm(v));
-      sb.dataset.v = v; sb.disabled = already; sb.textContent = already ? `“${v}” already suggested — try another answer.` : `Sure it’s right? Suggest “${v}” as a missing answer`; sb.hidden = false;
+      sb.dataset.v = v; sb.disabled = already; sb.textContent = already ? `“${v}” already suggested — try another answer.` : `Sure it’s right? Suggest “${v}” as a missing answer`; sb.hidden = !(LIVE || FEEDBACK_URL);
       inp.select(); return; }
     record(a);
   });
@@ -1625,7 +1625,7 @@ function summary(){
     <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy Dig Card</button></div>
     <p class="tiny">Or long-press / right-click the picture to save it.</p>`}
     <span class="copied" id="cpd" role="status"></span>
-    ${(st.suggest || []).length ? `<div class="made"><b>Your suggested answers</b><p class="mute" style="font-size:15px;margin:4px 0 8px">${(st.suggest || []).map(s => `${esc(s.v)} <small>(for “${esc(s.prompt)}”)</small>`).join('<br>')}</p>${LIVE ? '<p class="tiny" style="text-align:left;margin:0">Sent for review — thanks for helping improve Element.</p>' : '<button class="ghost" id="sendSug" type="button">Send them to the Element team</button><span class="copied" id="sugMsg" role="status"></span>'}</div>` : ''}
+    ${(st.suggest || []).length ? `<div class="made"><b>Your suggested answers</b><p class="mute" style="font-size:15px;margin:4px 0 8px">${(st.suggest || []).map(s => `${esc(s.v)} <small>(for “${esc(s.prompt)}”)</small>`).join('<br>')}</p>${LIVE ? '<p class="tiny" style="text-align:left;margin:0">Sent for review — thanks for helping improve Element.</p>' : !FEEDBACK_URL ? '' : '<button class="ghost" id="sendSug" type="button">Send them to the Element team</button><span class="copied" id="sugMsg" role="status"></span>'}</div>` : ''}
     <h3 class="h3">All answers</h3>
     <p class="mute" style="font-size:15px;margin:0 0 8px">Every answer that counted, deepest first. Tap a question to open it.</p>
     <div class="allans">${allAnswers()}</div>
@@ -1997,8 +1997,8 @@ async function saveFile(name, data){
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'saved'; } catch(e){ return 'failed'; }
 }
 /* ================= BOOT ================= */
-$('promo').href = STUDY_URL;
-$('feedback').href = FEEDBACK_URL;
+if (STUDY_URL){ $('promo').href = STUDY_URL; $('promo').hidden = false; }
+if (FEEDBACK_URL){ $('feedback').href = FEEDBACK_URL; $('fbWrap').hidden = false; }
 $('date').textContent = new Date().toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
 $('reset').hidden = !SHOW_RESET;
 addEventListener('hashchange', () => { $('reset').hidden = location.hash !== '#qa'; });
