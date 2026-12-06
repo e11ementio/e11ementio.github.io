@@ -2,8 +2,8 @@
    - The page, question bank and icons: cache first, refreshed in the background.
    - Day files (days/*.json): network first, cached copy when offline.
    Bump VERSION whenever index.html or questions.js changes. */
-const VERSION = 'element-v14';
-const CORE = ['./', 'index.html', 'questions.js?v=14', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest'];
+const VERSION = 'element-v15';
+const CORE = ['./', 'index.html', 'questions.js?v=15', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -236,10 +236,23 @@ td .ico{margin-right:6px;vertical-align:-3px}
 .install p{margin:6px 0 10px;font-size:15px}
 .install .ghost{background:#fff;color:#1a120d}
 @media(max-width:380px){.stat strong{font-size:18px}.card{padding:12px}.logo{font-size:19px}.dig{height:148px}}
+#stage.enter>*{animation:slideIn .32s cubic-bezier(.2,.8,.3,1) both}
+#stage.enter>*:nth-child(2){animation-delay:.04s}#stage.enter>*:nth-child(3){animation-delay:.08s}#stage.enter>*:nth-child(4){animation-delay:.12s}#stage.enter>*:nth-child(n+5){animation-delay:.16s}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chipl{display:inline-block;animation:chipIn .28s steps(3) both}
+@keyframes chipIn{0%{opacity:0;transform:translateY(-6px) scale(1.3);color:var(--coral)}60%{opacity:1;transform:translateY(1px)}100%{opacity:1;transform:none}}
+.coresmp{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0 14px;padding:12px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);text-align:center}
+#coreSlot{flex:none;max-width:100%}
+.coresmp figcaption{display:flex;flex-direction:column;gap:4px;font-size:15px}.coresmp figcaption span{color:var(--mute);font-size:14px}
+.corecv{display:block;image-rendering:pixelated;flex:none}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#1a120d;transition:opacity .35s}
+#splash.out{opacity:0;pointer-events:none}#splash canvas{image-rendering:pixelated}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><canvas id="splashCv" width="150" height="70"></canvas></div>
+<script>try { if (sessionStorage.getItem('labrare:splash') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('splash').remove(); } catch(e){}</script>
 <canvas id="bg" class="px" aria-hidden="true"></canvas>
 <div class="wrap">
   <header><div class="brand"><canvas id="hero" class="px" width="16" height="24" style="width:32px;height:48px" aria-hidden="true"></canvas><p class="logo">Ele<b>ment</b></p><span class="beta">Beta</span></div><span class="hdr"><span class="date" id="date"></span><button class="snd" id="musBtn" type="button"></button><button class="snd" id="sndBtn" type="button"></button></span></header>
@@ -272,7 +285,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=14"></script>
+<script src="questions.js?v=15"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -542,12 +555,12 @@ function makeSprite(opts = {}){
   }));
   return c;
 }
-const SPR = {idle:makeSprite(), blink:makeSprite({lampOff:true}), drillA:makeSprite({hot:true}), drillB:makeSprite({hot:true, bob:true})};
+const SPR = {idle:makeSprite(), breathe:makeSprite({bob:true}), blink:makeSprite({lampOff:true}), drillA:makeSprite({hot:true}), drillB:makeSprite({hot:true, bob:true})};
 
 /* ================= DIG RENDERER ================= */
 let world = null;
 const dig = $('dig'), dctx = dig.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
-const view = {depth:0, anim:null, shake:0, parts:[], flash:0, lastBgCam:-1, frame:0};
+const view = {depth:0, anim:null, shake:0, parts:[], flash:0, lastBgCam:-1, frame:0, beam:0, quake:0, spin:null, heat:0, mood:null};
 function sizeCanvases(){
   const cw = $('digWrap').clientWidth - 4, ch = $('digWrap').clientHeight - 4;
   dig.width = Math.max(60, cw >> 1); dig.height = Math.max(40, ch >> 1);
@@ -584,15 +597,31 @@ function drawShaftScene(g, w, h, camY, cx, drillRow, ox, oy, t, drilling){
   }
   const sprTop = Y(drillRow) + 1 - 23;
   g.fillStyle = '#d9c7a1'; const ry0 = Math.max(-1, fy - 29); if (sprTop > ry0) g.fillRect(cx + ox, ry0, 1, sprTop - ry0);
-  const spr = drilling ? (view.frame & 2 ? SPR.drillB : SPR.drillA) : (t % 4000 > 3700 ? SPR.blink : SPR.idle);
-  g.drawImage(spr, cx - 8 + ox, sprTop);
+  const md = view.mood && t < view.mood.until ? view.mood.k : null, heat = view.heat;
+  let spr = drilling ? (view.frame & 2 ? SPR.drillB : SPR.drillA) : heat > 0 ? SPR.drillA : (t % 4000 > 3700 ? SPR.blink : (REDUCED || t % 2400 < 1200) ? SPR.idle : SPR.breathe);
+  const jump = md === 'cheer' && !REDUCED ? -((t / 160 | 0) % 2) * 2 - ((t / 160 | 0) % 4 === 1 ? 1 : 0) : 0, sx = cx - 8 + ox, sy = sprTop + jump;
+  g.drawImage(spr, sx, sy);
+  // heating drill bit: glows orange → red in the last 5 seconds, then smokes
+  if (heat > 0){
+    const by = sprTop + 22, pulse = REDUCED ? 1 : .75 + .25 * Math.sin(t / (90 - heat * 50)), a = (.3 + heat * .5) * pulse, gr = Math.round(190 - heat * 160);
+    g.fillStyle = `rgba(255,${gr},30,${(a * .45).toFixed(2)})`; g.fillRect(sx + 2, by - 3, 12, 9);
+    g.fillStyle = `rgba(255,${gr},30,${a.toFixed(2)})`; g.fillRect(sx + 4, by - 1, 8, 5);
+    g.fillStyle = heat > .7 ? '#fff0c0' : heat > .35 ? '#ff3a10' : '#ff8a1f'; g.fillRect(sx + 7, by, 2, 2);
+    if (heat > .7){ g.fillStyle = '#ff3a10'; g.fillRect(sx + 6, by, 1, 2); g.fillRect(sx + 9, by, 1, 2); }
+    if (!REDUCED && Math.random() < heat * .5) view.parts.push({x:cx + (Math.random() * 4 - 2), y:drillRow - 1 + camY * 0, vx:(Math.random() - .5) * .3, vy:-.35 - Math.random() * .3, g:-.004, life:30, c:Math.random() < .5 ? '#8a8480' : '#b5aea8', s:1});
+    // sweat drops
+    if (!REDUCED){ const ph = (t / 500) % 1; g.fillStyle = '#7fd0ff'; g.fillRect(sx + 3, sy + 5 + Math.round(ph * 6), 1, 2); if (heat > .5) g.fillRect(sx + 12, sy + 6 + Math.round(((ph + .5) % 1) * 6), 1, 2); }
+  }
+  // cheering sparkles / puzzled question mark
+  if (md === 'cheer'){ [[-3, -4], [17, -2], [7, -8]].forEach(([dx, dy], i) => { if (((t / 200 | 0) + i) % 3){ g.fillStyle = i === 1 ? '#7fe0f0' : '#ffd23f'; g.fillRect(sx + dx, sy + dy, 1, 3); g.fillRect(sx + dx - 1, sy + dy + 1, 3, 1); } }); }
+  if (md === 'shrug'){ g.fillStyle = '#ffffff'; ['.##.', '#..#', '..#.', '.#..', '....', '.#..'].forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch === '#') g.fillRect(sx + 12 + xx, sy - 8 + yy, 1, 1); })); }
 }
 function drawDig(t){
   if (!world) return;
   if (run && run.twist){ drawFossil(t); return; }
   const w = dig.width, h = dig.height, cx = w >> 1, drillRow = rowOf(view.depth);
   const camY = Math.max(0, Math.min(TH - h, drillRow - Math.round(h * .66)));
-  const ox = view.shake ? (Math.random() * 3 | 0) - 1 : 0, oy = view.shake ? (Math.random() * 3 | 0) - 1 : 0;
+  const qk = view.quake > 0 ? 2 : view.shake ? 1 : 0, ox = qk ? (Math.random() * (qk * 2 + 1) | 0) - qk : 0, oy = qk ? (Math.random() * (qk * 2 + 1) | 0) - qk : 0;
   dctx.fillStyle = '#120b07'; dctx.fillRect(0, 0, w, h);
   dctx.drawImage(world, (world.width - w) >> 1, camY, w, h, ox, oy, w, h);
   if (!REDUCED){ drawSkyLife(dctx, camY - oy, w, t, ox); worldFx(dctx, (world.width - w) >> 1, ox, camY - oy, w, h, t); } else drawSkyLife(dctx, camY - oy, w, 0, ox);
@@ -601,6 +630,7 @@ function drawDig(t){
   for (let m = 500; m <= 7000; m += 500){ const yy = rowOf(m) - camY + oy; if (yy >= 0 && yy < h) dctx.fillRect(w - (m % 1000 ? 3 : 6), yy, m % 1000 ? 3 : 6, 1); }
   drawShaftScene(dctx, w, h, camY, cx, drillRow, ox, oy, t, !!(view.anim && !view.anim.stall));
   for (const p of view.parts){ dctx.fillStyle = p.c; dctx.fillRect(Math.round(p.x) + ox, Math.round(p.y - camY) + oy, p.s, p.s); }
+  rareMoment(dctx, w, h, cx + ox, drillRow - camY + oy, t);
   if (view.flash > 0){ dctx.fillStyle = `rgba(255,250,220,${view.flash.toFixed(2)})`; dctx.fillRect(0, 0, w, h); }
   const nm = view.depth < 1 ? 'Surface' : LAYERS[layerAt(view.depth)].name + ' · ' + fmt(Math.round(view.depth / 10) * 10) + 'm';
   if ($('chip').textContent !== nm) $('chip').textContent = nm;
@@ -612,21 +642,41 @@ const CLOUD_BIG = ['....wwww......','..wwwwwwww.ww.','.wwwwwwwwwwwww','wwwwwwwww
 const GLOW = (() => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ const d = Math.hypot(x - 7.5, y - 7.5) / 8; if (d < 1){ g.fillStyle = d < .3 ? 'rgba(255,214,90,.9)' : d < .55 ? 'rgba(255,140,40,.55)' : d < .8 ? 'rgba(255,100,30,.28)' : 'rgba(255,80,20,.12)'; g.fillRect(x, y, 1, 1); } }
   return c; })();
+/* The sky follows the player's real clock (dawn, day, dusk, night with stars and moon) and the season (snow in winter). */
+const skyNow = (() => { let c = null, at = 0; return () => { const n = Date.now(); if (!c || n - at > 30000){ const d = new Date(); at = n;
+  const hr = d.getHours() + d.getMinutes() / 60, mo = d.getMonth(), winter = mo === 11 || mo <= 1;
+  const night = hr < 6 || hr >= 20.5, dawn = hr >= 6 && hr < 8, dusk = hr >= 17.5 && hr < 20.5;
+  c = {hr, winter, night, dawn, dusk, tint:night ? 'rgba(8,14,44,.78)' : dawn ? 'rgba(255,160,110,.28)' : dusk ? `rgba(255,${Math.round(120 - (hr - 17.5) * 25)},70,${(.22 + (hr - 17.5) * .12).toFixed(2)})` : null}; } return c; }; })();
 function drawSkyLife(g, camY, w, t, ox = 0){
   if (camY > SURF + 4) return;
-  const Y = r => r - camY;
-  // sun with turning rays
-  const sx = Math.round(w * .82) + ox, sy = Y(11), ray = (t / 600 | 0) & 1;
-  g.fillStyle = 'rgba(255,240,170,.35)'; g.fillRect(sx - 8, sy - 8, 17, 17);
-  g.fillStyle = '#fff3b0'; g.fillRect(sx - 4, sy - 3, 9, 7); g.fillRect(sx - 3, sy - 4, 7, 9);
-  g.fillStyle = '#ffe27a'; for (let k = 0; k < 8; k++){ const a = k * Math.PI / 4 + (ray ? Math.PI / 8 : 0), r1 = 7, r2 = 9; g.fillRect(Math.round(sx + Math.cos(a) * r1), Math.round(sy + Math.sin(a) * r1), 1, 1); g.fillRect(Math.round(sx + Math.cos(a) * r2), Math.round(sy + Math.sin(a) * r2), 1, 1); }
-  // drifting clouds
+  const Y = r => r - camY, S = skyNow();
+  if (S.tint){ g.fillStyle = S.tint; g.fillRect(0, Y(0), w, SURF - 1); }
+  if (S.night){
+    for (let i = 0; i < w / 6; i++){ const x = (h2(i, 91) * w | 0), y = Y(1 + (h2(i, 92) * (SURF - 12) | 0)), tw = REDUCED ? 1 : (Math.sin(t / 500 + i * 1.7) + 1) / 2; if (tw > .25){ g.fillStyle = tw > .8 && i % 5 === 0 ? '#ffffff' : 'rgba(220,230,255,.75)'; g.fillRect(x + ox, y, 1, 1); } }
+    const mx = Math.round(w * .8) + ox, my = Y(10);
+    g.fillStyle = 'rgba(220,230,255,.18)'; g.fillRect(mx - 7, my - 7, 15, 15);
+    g.fillStyle = '#f2f0dc'; g.fillRect(mx - 3, my - 2, 7, 5); g.fillRect(mx - 2, my - 3, 5, 7);
+    g.fillStyle = 'rgba(8,14,44,.95)'; g.fillRect(mx, my - 3, 4, 5); g.fillRect(mx + 1, my + 2, 3, 1);
+  } else {
+    // sun moves across the sky with the hour
+    const k = Math.max(0, Math.min(1, (S.hr - 6) / 14)), sx = Math.round(w * (.1 + k * .8)) + ox, sy = Y(Math.round(22 - Math.sin(k * Math.PI) * 13)), ray = (t / 600 | 0) & 1, low = S.dawn || S.dusk;
+    g.fillStyle = low ? 'rgba(255,170,90,.4)' : 'rgba(255,240,170,.35)'; g.fillRect(sx - 8, sy - 8, 17, 17);
+    g.fillStyle = low ? '#ffc070' : '#fff3b0'; g.fillRect(sx - 4, sy - 3, 9, 7); g.fillRect(sx - 3, sy - 4, 7, 9);
+    g.fillStyle = low ? '#ff9a4a' : '#ffe27a'; for (let k2 = 0; k2 < 8; k2++){ const a = k2 * Math.PI / 4 + (ray ? Math.PI / 8 : 0), r1 = 7, r2 = 9; g.fillRect(Math.round(sx + Math.cos(a) * r1), Math.round(sy + Math.sin(a) * r1), 1, 1); g.fillRect(Math.round(sx + Math.cos(a) * r2), Math.round(sy + Math.sin(a) * r2), 1, 1); }
+  }
+  // drifting clouds (greyer at night, pink at dusk)
+  const cA = S.night ? '#5a6488' : S.dusk || S.dawn ? '#ffe0d0' : '#ffffff', cB = S.night ? '#3e4668' : S.dusk || S.dawn ? '#f0b8a8' : '#d8eef8';
   CLOUDS.forEach(([bx, by, sp, big]) => {
     const pat = big ? CLOUD_BIG : CLOUD_SM, cw = pat[0].length, span = w + cw * 2, x = Math.round(((bx + t * sp) % span + span) % span) - cw + ox, y = Y(by);
-    pat.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.'){ g.fillStyle = ch === 'w' ? '#ffffff' : '#d8eef8'; g.fillRect(x + xx, y + yy, 1, 1); } }));
+    pat.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.'){ g.fillStyle = ch === 'w' ? cA : cB; g.fillRect(x + xx, y + yy, 1, 1); } }));
   });
-  // two birds flapping across
-  for (let k = 0; k < 2; k++){
+  // winter: snow on the ground and gently falling flakes
+  if (S.winter){
+    for (let x = 0; x < w; x++){ const hh = h2(x, 55) < .7 ? 1 : h2(x, 56) < .5 ? 2 : 0; for (let k = 0; k < hh; k++){ g.fillStyle = k ? '#ffffff' : '#e4eef6'; g.fillRect(x + ox, Y(SURF) - 1 - k, 1, 1); } }
+    for (let i = 0; i < w / 4; i++){ const sp = .006 + h2(i, 61) * .008, x = Math.round((h2(i, 62) * w + Math.sin(t / 900 + i) * 3 + w) % w), y = Math.round((h2(i, 63) * SURF + (REDUCED ? 0 : t * sp)) % (SURF - 1)); g.fillStyle = i % 3 ? '#ffffff' : '#dfe9f5'; g.fillRect(x + ox, Y(y), 1, 1); }
+  }
+  // two birds flapping across (daytime only)
+  for (let k = 0; k < (S.night ? 0 : 2); k++){
     const span = w + 40, x = Math.round(((t * (.018 + k * .006) + k * 170) % span + span) % span) - 20 + ox, y = Y(20 + k * 7) + Math.round(Math.sin(t / 900 + k) * 2), up = ((t / 220 | 0) + k) & 1;
     g.fillStyle = '#2b3a4a'; g.fillRect(x, y, 1, 1); g.fillRect(x - 1, y - up, 1, 1); g.fillRect(x + 1, y - up, 1, 1); g.fillRect(x - 2, y - 1 + up, 1, 1); g.fillRect(x + 2, y - 1 + up, 1, 1);
   }
@@ -642,6 +692,14 @@ function worldFx(g, srcX, dstX, camY, w, h, t){
   g.restore();
   for (const gm of world.gems){ const x = gm.x - srcX + dstX, y = gm.y - camY; if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue;
     const ph = (t / 1000 + gm.s * 9) % 4; if (ph < .45){ const k = ph < .15 || ph > .3 ? 1 : 2; g.fillStyle = '#ffffff'; g.fillRect(x, y, 1, 1); g.fillStyle = gm.c; g.fillRect(x - k, y, 1, 1); g.fillRect(x + k, y, 1, 1); g.fillRect(x, y - k, 1, 1); g.fillRect(x, y + k, 1, 1); } }
+  // topsoil worms wiggle, glow-worms blink on cave ceilings, magma blobs rise through the mantle
+  const top = SURF + 4 - camY; if (top < h && top > -140){ for (let i = 0; i < 5; i++){ const bx = (h2(i, 401) * (world.width - 20) | 0) + 10 - srcX + dstX, by = SURF + 12 + (h2(i, 402) * 90 | 0) - camY; if (bx < -8 || bx > w + 8 || by < -4 || by > h + 4) continue;
+    for (let s = 0; s < 5; s++){ g.fillStyle = s === 4 ? '#ffb0bc' : '#e88a9a'; g.fillRect(bx + s, by + Math.round(Math.sin(t / 260 + s * .9 + i) * 1), 1, 1); } } }
+  for (const c of world.caves){ const x = c.x - srcX + dstX, y = c.y - c.ry + 1 - camY; if (x < -20 || x > w + 20 || y < -10 || y > h + 10) continue;
+    for (let k = 0; k < 4; k++){ const on = Math.sin(t / 600 + k * 2.1 + c.x) > .2; if (on){ g.fillStyle = k & 1 ? '#7ff0c8' : '#a8f7ff'; g.fillRect(x - c.rx + 3 + k * (c.rx / 2 | 0), y + (k & 1), 1, 1); } } }
+  const mTop = rowOf(3500) - camY, mBot = rowOf(5000) - camY;
+  if (mBot > 0 && mTop < h){ for (let i = 0; i < 10; i++){ const span = mBot - mTop, x = (h2(i, 501) * w | 0), y = Math.round(mBot - ((t * (.004 + h2(i, 502) * .006) + h2(i, 503) * span) % span)); if (y < 0 || y > h) continue;
+    const r = 1 + (i % 3); g.fillStyle = 'rgba(255,170,60,.55)'; g.fillRect(x - r, y - r, r * 2 + 1, r * 2 + 1); g.fillStyle = '#ffe08a'; g.fillRect(x, y, 1, 1); } }
   const core = rowOf(6300) - camY; if (core < h){ for (let k = 0; k < 6; k++){ const x = Math.random() * w | 0, y = Math.max(core, 0) + (Math.random() * (h - Math.max(core, 0)) | 0); g.fillStyle = 'rgba(255,251,230,.9)'; g.fillRect(x, y, 1, 1); } }
 }
 function drawBg(t = performance.now(), force){
@@ -694,12 +752,31 @@ function spawnDebris(n, stall){
   for (let i = 0; i < n; i++) view.parts.push({x:cx + (Math.random() * 12 - 6), y:row - 1, vx:Math.random() * 2.4 - 1.2, vy:-(Math.random() * 1.8 + .5),
     g:.14, life:26 + Math.random() * 20, c:stall ? '#cfc6bd' : p[Math.random() * 3 | 0], s:Math.random() < .25 ? 2 : 1});
 }
+/* Rare Earth moment: a light beam shoots up the shaft and the specimen spins up into view, then drops away to your case. */
+function rareMoment(g, w, h, cx, dy, t){
+  if (view.beam > 0){
+    const a = view.beam, fl = REDUCED ? 1 : .8 + Math.random() * .2;
+    g.fillStyle = `rgba(255,236,150,${(a * .35 * fl).toFixed(2)})`; g.fillRect(cx - 6, 0, 12, Math.max(0, dy));
+    g.fillStyle = `rgba(255,255,235,${(a * .7 * fl).toFixed(2)})`; g.fillRect(cx - 2, 0, 4, Math.max(0, dy));
+    for (let k = 0; k < 6; k++){ const yy = ((t / 4 + k * 37) % Math.max(1, dy)) | 0; g.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`; g.fillRect(cx - 5 + (k * 7 % 11), dy - yy, 1, 2); }
+  }
+  const S = view.spin; if (!S) return;
+  const k = (t - S.t0) / 1700; if (k >= 1){ view.spin = null; return; }
+  const up = Math.min(1, k / .35), fall = Math.max(0, (k - .7) / .3), cy = Math.round(dy - 14 - up * Math.min(28, dy * .5) + fall * fall * 60);
+  const sc = 2, sq = REDUCED ? 1 : Math.abs(Math.cos(k * Math.PI * 5)), iw = Math.max(1, Math.round(12 * sc * sq));
+  if (!S.c){ S.c = document.createElement('canvas'); S.c.width = S.c.height = 12; drawIcon(S.c.getContext('2d'), 'Rare Earth', 0, 0); }
+  g.save(); g.globalAlpha = 1 - fall; g.imageSmoothingEnabled = false;
+  g.fillStyle = 'rgba(255,214,90,.35)'; g.fillRect(cx - 16, cy - 16, 32, 32);
+  g.drawImage(S.c, cx - (iw >> 1), cy - 12, iw, 24); g.restore();
+}
 function gemBurst(){
   const cx = dig.width >> 1, row = rowOf(view.depth) - 12, cols = ['#ffffff','#7fe0f0','#ffd23f','#ff5a1f','#c9a7ff'];
   for (let i = 0; i < 44; i++){ const a = i / 44 * Math.PI * 2, sp = 1 + Math.random() * 1.8;
     view.parts.push({x:cx, y:row, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, g:.02, life:34 + Math.random() * 14, c:cols[i % cols.length], s:i % 4 ? 1 : 2}); }
-  view.flash = .75; const hc = $('hudCard'); hc.classList.remove('jolt'); void hc.offsetWidth; hc.classList.add('jolt');
+  view.flash = .75; view.beam = 1; view.quake = REDUCED ? 0 : 22; view.spin = {t0:performance.now()}; buzz([40, 60, 120]); const hc = $('hudCard'); hc.classList.remove('jolt'); void hc.offsetWidth; hc.classList.add('jolt');
 }
+// Phone vibration (Android; iPhone browsers ignore it). Off with reduced motion.
+const buzz = p => { try { if (!REDUCED && navigator.vibrate) navigator.vibrate(p); } catch(e){} };
 function drillTo(target, opts = {}){
   if (REDUCED){ view.depth = target; view.lastBgCam = -1; drawAll(performance.now()); return; }
   const from = view.depth;
@@ -720,6 +797,9 @@ function loop(t){
     view.parts = view.parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vy += p.g; return --p.life > 0; }); busy = true;
   }
   if (view.flash > 0){ view.flash = Math.max(0, view.flash - .06); busy = true; }
+  if (view.beam > 0){ view.beam = Math.max(0, view.beam - .008); busy = true; }
+  if (view.quake > 0){ view.quake--; busy = true; }
+  if (view.spin || view.heat > 0 || (view.mood && t < view.mood.until)) busy = true;
   if (run && run.twist){ const tg = fossilTarget(); if (view.fossil < tg){ if (view.frame++ % 3 === 0) sfx.chip(); view.fossil = Math.min(tg, view.fossil + Math.max(1, Math.ceil((tg - view.fossil) / 24))); busy = true; } else if (view.fossil > tg) view.fossil = tg; if (view.fossilFlash > 0){ view.fossilFlash = Math.max(0, view.fossilFlash - .03); busy = true; } }
   if (busy || t - lastIdle > 66){ if (!busy) lastIdle = t; drawDig(t); }
   if (!document.hidden && t - bgFx.last > 33){ bgFx.last = t; drawBg(t); }
@@ -1362,6 +1442,7 @@ function startTimer(secs = SECONDS, onEnd = () => record(null)){
     const left = Math.max(0, timer.end - performance.now());
     const sNow = Math.ceil(left / 1000); if (sNow !== lastS){ lastS = sNow; if (onEnd.party) sfx.fuse(Math.max(0, 10 - sNow)); else if (sNow <= 5 && sNow > 0) sfx.tick(); }
     $('timerBar').style.transform = `scaleX(${Math.min(1, left / 1000 / secs)})`;
+    view.heat = onEnd.party ? 0 : left < 5000 ? (5000 - left) / 5000 : 0;
     $('hT').textContent = Math.ceil(left / 1000) + 's';
     $('timer').classList.toggle('low', left < Math.min(8000, secs * 400));
     $('timer').setAttribute('aria-valuenow', Math.ceil(left / 1000));
@@ -1370,7 +1451,7 @@ function startTimer(secs = SECONDS, onEnd = () => record(null)){
   };
   tick();
 }
-function stopTimer(){ timer.on = false; cancelAnimationFrame(timer.raf); }
+function stopTimer(){ timer.on = false; cancelAnimationFrame(timer.raf); view.heat = 0; }
 function resetTimerUI(full){ $('timerBar').style.transform = `scaleX(${full ? 1 : 0})`; $('timer').classList.remove('low'); $('hT').textContent = full ? SECONDS + 's' : '—'; }
 
 /* Typed-answer matcher: exact (case/accents/punctuation ignored), then plural/singular,
@@ -1462,8 +1543,10 @@ function intro(){
   bindHub(intro);
 }
 
+function enterStage(){ if (REDUCED) return; const s = $('stage'); s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter'); }
+const chipLetters = s => [...s].map((ch, i) => `<span class="chipl" style="animation-delay:${i * 45}ms">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
 function ask(i){
-  qi = i;
+  qi = i; if (!run.twist && !REDUCED) spawnDebris(10, true); queueMicrotask(enterStage);
   const q = dive[i];
   st.active = i; saveSt(); hud();
   const index = [];
@@ -1516,6 +1599,9 @@ function record(a){
   let fresh = false;
   if (a && a.tag === 'Rare Earth'){ const s = specs(); if (!s[a.answer]){ s[a.answer] = {date:today, cat:q.category, note:a.note}; store.set(SPEC_KEY, s); fresh = true; sfx.spec(); } }
   if (a){ sfx.lock(); sfx.tier(a.rarity_tier); if (m === 1000) sfx.gem(); } else sfx.stall();
+  const now = performance.now();
+  view.mood = !a ? {k:'shrug', until:now + 2200} : a.rarity_tier >= 7 ? {k:'cheer', until:now + 2600} : null;
+  if (m !== 1000) buzz(!a ? [80] : a.rarity_tier >= 7 ? [25, 40, 25] : 15);
   if (run.twist){ view.fossilFlash = .9; if (m === 1000){ view.flash = .6; const hc = $('hudCard'); hc.classList.remove('jolt'); void hc.offsetWidth; hc.classList.add('jolt'); } }
   else drillTo(total(), {gem:m === 1000, stall:!a});
   const liveOn = LIVE && run.mode === 'daily';
@@ -1550,6 +1636,7 @@ addEventListener('keydown', e => {
   const nx = document.getElementById('nx'); if (nx && (e.key === 'n' || e.key === 'N')){ e.preventDefault(); nx.click(); }
 });
 function reveal(q, a, m, fresh, live){
+  queueMicrotask(enterStage);
   const rec = st.answers[qi] || {}, hinted = rec.h, common = rec.c, top = topOf(q), last = qi === QCOUNT - 1, same = a && a.answer === top.answer, tier = a ? rec.t || (m + (hinted ? 100 : 0)) / 100 : 0, z = zoneOf(tier * 100);
   const missed = q.answers.filter(x => x.rarity_tier >= 7 && x !== top && (!a || x.answer !== a.answer)).sort((x, y) => y.rarity_tier - x.rarity_tier || (parseInt(hashStr(x.answer), 36) % 97) - (parseInt(hashStr(y.answer), 36) % 97)).slice(0, 3);
   const tagHtml = a && a.tag === 'Too Clever' ? `<span class="tag clever">Too Clever</span>` : '';
@@ -1559,7 +1646,7 @@ function reveal(q, a, m, fresh, live){
     ${a ? `
     <div class="result">
       <div class="mute" style="font-size:14px">You answered</div>
-      <div style="font-size:22px;font-weight:700;margin-bottom:8px">${esc(a.answer)}</div>
+      <div style="font-size:22px;font-weight:700;margin-bottom:8px" aria-label="${esc(a.answer)}"><span aria-hidden="true">${chipLetters(a.answer)}</span></div>
       <div class="mrow">${iconSvg(tierOf(tier).name, 52)}<div class="m" style="--zc:${z.c}">+${fmt(m)}m</div></div>
       ${hinted ? `<div class="mute" style="font-size:13px;margin:-4px 0 6px">−100m for the hint</div>` : ''}
       ${common ? `<div class="mute" style="font-size:13px;margin:-4px 0 6px">Too common for the Weekly Challenge — tiers 1–3 score 0m</div>` : ''}
@@ -1639,6 +1726,7 @@ function summary(){
     <table><thead><tr><th>Q</th><th>Your answer</th><th class="n">Depth</th></tr></thead><tbody>${rows}</tbody></table>
     ${daily && !store.get('labrare:remindAt') ? reminderBox() : ''}
     ${daily && LIVE ? `<p class="pct" id="pct" aria-live="polite"></p><div id="board"></div><div id="feed"></div>` : ''}
+    ${tw ? '' : `<figure class="coresmp"><figcaption><b>Your core sample</b><span>One layer per answer — gold for Rare Earth, purple crystal, tan fossil, grey pebble.</span></figcaption><div id="coreSlot"></div></figure>`}
     ${tw ? `<button class="ghost" id="cp" type="button">Copy result</button>` : `<div class="shot"><img id="shot" alt="Pixel picture of this dig: ${fmt(t)}m, ${rank}"></div>
     <div class="two"><button class="primary" id="shareImg" type="button">Share image</button><button class="ghost" id="cp" type="button">Copy Dig Card</button></div>
     <p class="tiny">Or long-press / right-click the picture to save it.</p>`}
@@ -1657,6 +1745,9 @@ function summary(){
   if ($('shareImg')) $('shareImg').onclick = shareImage;
   if ($('again')) $('again').onclick = () => { if (run.mode === 'theme'){ store.del(run.key); startRun(themeRun(run.pack)); } else run.replay(); };
   bindHub(summary); bindReminder();
+  if ($('coreSlot')){ const cc = coreCanvas(); cc.className = 'px corecv'; cc.style.width = cc.width * 2 + 'px'; cc.style.height = cc.height * 2 + 'px'; cc.setAttribute('role', 'img');
+    cc.setAttribute('aria-label', 'Core sample: ' + st.answers.map((a, i) => `question ${i + 1}, ${a.a ? fmt(a.m) + ' metres' : 'missed'}`).join('; ')); $('coreSlot').appendChild(cc); }
+  enterStage();
   shotBlob = null;
   if (!tw) renderShare().then(b => { shotBlob = b; if (shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(b); const im = $('shot'); if (im) im.src = shotUrl; });
   if (daily){
@@ -1956,6 +2047,32 @@ function ptext(g, str, x, y, s, col, sh){
   }
 }
 const pw = (str, s) => String(str).length * 6 * s - s;
+/* ================= CORE SAMPLE: your 7 answers as layers of rock ================= */
+function drawCore(g, x0, y0, w, segH, answers){
+  const n = answers.length, H = n * segH;
+  g.fillStyle = '#0d0805'; g.fillRect(x0 - 2, y0 - 2, w + 4, H + 4);
+  answers.forEach((a, i) => {
+    const y = y0 + i * segH, tr = a.a ? ansTier(a) : 0, kind = !a.a ? 'miss' : tr >= 10 ? 'rare' : tr >= 7 ? 'crys' : tr >= 4 ? 'foss' : 'peb';
+    const P = {miss:['#3e3631', '#574d46', '#2e2824'], peb:['#8c8580', '#b5aea8', '#5c5652'], foss:['#b08a5a', '#8a6a40', '#d7b98a'], crys:['#3d2a5c', '#6a42c2', '#2a1a40'], rare:['#e0a020', '#ffd76a', '#b87a10']}[kind];
+    for (let yy = 0; yy < segH; yy++) for (let xx = 0; xx < w; xx++){ const r = h2(xx + i * 31, yy + 7); g.fillStyle = r < .12 ? P[1] : r > .9 ? P[2] : P[0]; g.fillRect(x0 + xx, y + yy, 1, 1); }
+    const st2 = (pat, px, py, cols) => pat.forEach((row, ry) => [...row].forEach((ch, rx) => { if (cols[ch]){ g.fillStyle = cols[ch]; g.fillRect(x0 + px + rx, y + py + ry, 1, 1); } }));
+    const mid = segH >> 1;
+    if (kind === 'peb') for (let k = 0; k < Math.max(2, w / 6 | 0); k++) st2(['.##.', '####', '.##.'], (k * 7 + i * 3) % Math.max(1, w - 4), (k * 5 + i) % Math.max(1, segH - 3), {'#':k & 1 ? '#cfc8c1' : '#6e6761'});
+    if (kind === 'foss') st2(['.###.', '#..##', '#.#.#', '#...#', '.###.'], (w >> 1) - 2, mid - 2, {'#':'#f2e3c0'});
+    if (kind === 'crys'){ st2(['..h..', '.hcs.', 'hccss', '.ccs.', '..s..'], 2, mid - 2, {h:'#efe0ff', c:'#9b6bd6', s:'#6a42c2'}); if (w > 14) st2(['.h.', 'hcs', '.s.'], w - 6, mid - 1, {h:'#e0f8ff', c:'#5cc8e0', s:'#2f8fd0'}); }
+    if (kind === 'rare'){ st2(['..w..', '.wyy.', 'wyyyo', '.yyo.', '..o..'], (w >> 1) - 2, mid - 2, {w:'#fffbe6', y:'#ffc928', o:'#e08a12'}); [[2, 2], [w - 3, segH - 3], [w - 4, 2]].forEach(([sx, sy]) => { g.fillStyle = '#ffffff'; g.fillRect(x0 + sx, y + sy, 1, 1); }); }
+    if (kind === 'miss') for (let k = 0; k < w; k += 3) { g.fillStyle = '#2a231f'; g.fillRect(x0 + k, y + mid, 2, 1); }
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x0, y + segH - 1, w, 1);
+  });
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x0, y0, 1, H); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0 + w - 1, y0, 1, H);
+}
+function coreCanvas(){
+  const segH = 18, cw = 26, W = 122, H = st.answers.length * segH + 10, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#1a120d'; g.fillRect(0, 0, W, H);
+  drawCore(g, 6, 5, cw, segH, st.answers);
+  st.answers.forEach((a, i) => { const y = 5 + i * segH + (segH >> 1) - 3; ptext(g, `Q${i + 1}`, cw + 14, y, 1, '#c2b2a3'); ptext(g, a.a ? `${fmt(a.m)}M` : 'MISS', cw + 34, y, 1, a.m >= 1000 ? '#ffc928' : a.m >= 700 ? '#c9a7ff' : '#ffffff'); });
+  return c;
+}
 function renderShare(){
   const W = 270, H = 480, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   g.imageSmoothingEnabled = false;
@@ -1975,8 +2092,9 @@ function renderShare(){
   const bx = x0 + w - 98, by = y0 + 64, bw = 92, bh = 7 * 13 + 22;
   g.fillStyle = 'rgba(26,18,13,.88)'; g.fillRect(bx, by, bw, bh);
   g.fillStyle = '#000'; g.fillRect(bx - 1, by, 1, bh); g.fillRect(bx + bw, by, 1, bh); g.fillRect(bx, by - 1, bw, 1); g.fillRect(bx, by + bh, bw, 1);
-  ptext(g, 'DEPTHS', bx + 8, by + 7, 1, '#c2b2a3');
-  st.answers.forEach((a, i) => { const yy = by + 22 + i * 13; if (a.a) drawIcon(g, tierOf(ansTier(a)).name, bx + 5, yy - 3); else { g.fillStyle = '#9a9087'; g.fillRect(bx + 7, yy + 3, 7, 1); } ptext(g, `Q${i + 1} ${a.m}M`, bx + 20, yy, 1, '#ffffff'); });
+  ptext(g, 'CORE SAMPLE', bx + 8, by + 7, 1, '#c2b2a3');
+  drawCore(g, bx + 6, by + 18, 12, 13, st.answers);
+  st.answers.forEach((a, i) => { const yy = by + 22 + i * 13; ptext(g, `Q${i + 1} ${a.m}M`, bx + 24, yy, 1, a.m >= 1000 ? '#ffc928' : '#ffffff'); });
   g.fillStyle = '#000'; g.fillRect(x0, y0 - 2, w, 2); g.fillRect(x0, y0 + h, w, 2); g.fillRect(x0 - 2, y0, 2, h); g.fillRect(x0 + w, y0, 2, h);
   // results
   const big = `${fmt(t)}M`; ptext(g, big, 12, 390, 4, '#ffffff', '#5e381c'); ptext(g, 'OF 7,000M', 18 + pw(big, 4), 412, 1, '#c2b2a3');
@@ -2057,6 +2175,30 @@ async function boot(){
   if ((m = h.match(/^#join-([A-Za-z0-9]{4,8})$/)) && LIVE) showJoin(m[1].toUpperCase());
 }
 sizeCanvases();
+/* Launch splash: the drill bores down through the logo (once per visit, skipped with reduced motion; tap to skip) */
+(() => {
+  const el = document.getElementById('splash'); if (!el) return;
+  try { sessionStorage.setItem('labrare:splash', '1'); } catch(e){}
+  const c = $('splashCv'), g = c.getContext('2d'), W = c.width, H = c.height, sc = Math.max(2, Math.min(4, Math.floor(Math.min(innerWidth / W, innerHeight / H) * .8)));
+  c.style.width = W * sc + 'px'; c.style.height = H * sc + 'px';
+  const word = 'ELEMENT', tw2 = pw(word, 3), wx = (W - tw2) >> 1, wy = 26, t0 = performance.now(), debris = [];
+  let done = false; const finish = () => { if (done) return; done = true; el.classList.add('out'); setTimeout(() => el.remove(), 400); };
+  el.addEventListener('click', finish);
+  const frame = now => {
+    if (done) return;
+    const k = Math.min(1, (now - t0) / 1000), dy = Math.round(-26 + k * 68), cx = W >> 1;
+    g.fillStyle = '#1a120d'; g.fillRect(0, 0, W, H);
+    ptext(g, word, wx, wy, 3, '#ffc928', '#7a4a26');
+    const holeBot = Math.min(H, dy + 22); if (holeBot > wy - 2){ g.fillStyle = '#0a0604'; g.fillRect(cx - 4, wy - 2, 8, Math.max(0, holeBot - wy + 2)); }
+    if (dy + 22 > wy && dy < wy + 24 && Math.random() < .9) for (let i = 0; i < 3; i++) debris.push({x:cx + (Math.random() * 6 - 3), y:dy + 22, vx:Math.random() * 2 - 1, vy:-Math.random() * 1.6, l:22, c:Math.random() < .6 ? '#ffc928' : '#7a4a26'});
+    for (const d of debris){ d.x += d.vx; d.y += d.vy; d.vy += .12; d.l--; g.fillStyle = d.c; g.fillRect(d.x | 0, d.y | 0, 1, 1); }
+    for (let i = debris.length - 1; i >= 0; i--) if (debris[i].l <= 0) debris.splice(i, 1);
+    g.drawImage((now / 60 | 0) & 1 ? SPR.drillB : SPR.drillA, cx - 8, dy);
+    ptext(g, 'THE DAILY SCIENCE DIG', (W - pw('THE DAILY SCIENCE DIG', 1)) >> 1, 58, 1, k > .6 ? '#c2b2a3' : '#1a120d');
+    if (k < 1 || now - t0 < 1350) requestAnimationFrame(frame); else finish();
+  };
+  requestAnimationFrame(frame);
+})();
 boot();
 requestAnimationFrame(loop);
 }
