@@ -1,9 +1,10 @@
 /* Element offline support.
-   - The page, question bank and icons: cache first, refreshed in the background.
+   - The page itself: network first (so updates show on the next visit), cached copy when offline.
+   - Question bank and icons: cache first, refreshed in the background.
    - Day files (days/*.json): network first, cached copy when offline.
    Bump VERSION whenever index.html or questions.js changes. */
-const VERSION = 'element-v15';
-const CORE = ['./', 'index.html', 'questions.js?v=15', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest'];
+const VERSION = 'element-v16';
+const CORE = ['./', 'index.html', 'questions.js?v=16', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'site.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -19,6 +20,11 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/days/')){
     e.respondWith(fetch(req).then(r => { if (r.ok){ const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })
       .catch(() => caches.match(req).then(r => r || new Response('null', {status:404, headers:{'Content-Type':'application/json'}}))));
+    return;
+  }
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')){
+    e.respondWith(fetch(req, {cache:'no-cache'}).then(r => { if (r.ok){ const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })
+      .catch(() => caches.match(req, {ignoreSearch:true}).then(r => r || caches.match('./'))));
     return;
   }
   e.respondWith(caches.match(req, {ignoreSearch:req.mode === 'navigate'}).then(hit => {
