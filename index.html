@@ -37,6 +37,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.dym{display:block;width:100%;margin:0 0 10px;padding:10px 12px;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:0;box-shadow:inset 0 0 0 2px var(--coral);cursor:pointer}
+.dym b{color:var(--coral)}.dym span{display:block;font-size:13px;color:var(--mute)}
 .hub .weekly{background:linear-gradient(90deg,#b07cff22,#ff5a1f22);font-weight:700}
 .badges{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:6px}
 .badges li{display:flex;align-items:center;gap:10px;padding:6px 8px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);opacity:.55;filter:grayscale(1)}
@@ -285,7 +287,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=16"></script>
+<script src="questions.js?v=17"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -404,7 +406,7 @@ const DataSource = {
     return dive_answers.filter(a => a.tag === 'Rare Earth').map(a => ({name:a.answer, note:a.note, cat:byId[a.dive_id].category}));
   }
 };
-if (SHOW_RESET) window.__qa = {DataSource};
+if (SHOW_RESET) window.__qa = {DataSource, buildIndex, match, closeTo, bankQ:id => bankQ(id), dive_answers, daily_dives, pack_dives};
 
 /* ================= HELPERS ================= */
 const $ = id => document.getElementById(id);
@@ -1099,8 +1101,7 @@ function partyPassScreen(){
 }
 function partyTurn(){
   const p = party.players[party.turn], fuse = Math.max(5, 14 - party.pass * 1.5 - (party.round - 1) * .5);
-  const q = party.q, index = [];
-  q.answers.forEach(a => { index.push({k:norm(a.answer), a}); a.aliases.forEach(al => index.push({k:norm(al), a})); });
+  const q = party.q, index = buildIndex(q);
   $('stage').innerHTML = `
     <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(p.name)}’s turn · ${esc(q.category)}</span>
     <h2>${esc(q.prompt)}</h2>
@@ -1460,15 +1461,55 @@ const lev = (a, b) => { let p = Array.from({length:b.length + 1}, (_, j) => j);
   for (let i = 1; i <= a.length; i++){ const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
   return p[b.length]; };
 const stem = k => k.replace(/(es|s)$/, '');
+/* ---- Answer matching ----
+   Accepts other names for an answer: British/American spellings, chemical formulas and common abbreviations,
+   "the"/"mount"/"lake"-style extra words, plurals and small typos. When a guess is close but not certain,
+   the game offers "Did you mean …?" instead of guessing for the player. */
+const SYN = {h2o:'water', co2:'carbondioxide', o2:'oxygen', o3:'ozone', n2:'nitrogen', h2:'hydrogen', ch4:'methane', nh3:'ammonia', nacl:'sodiumchloride', hcl:'hydrochloricacid',
+  h2so4:'sulfuricacid', naoh:'sodiumhydroxide', caco3:'calciumcarbonate', co:'carbonmonoxide', no2:'nitrogendioxide', so2:'sulfurdioxide', n2o:'nitrousoxide',
+  dna:'deoxyribonucleicacid', rna:'ribonucleicacid', atp:'adenosinetriphosphate', mri:'magneticresonanceimaging', uv:'ultraviolet', ir:'infrared', em:'electromagnetic',
+  iss:'internationalspacestation', jwst:'jameswebbspacetelescope', webb:'jameswebbspacetelescope', hst:'hubblespacetelescope', lhc:'largehadroncollider', ussr:'sovietunion',
+  vitaminc:'ascorbicacid', vitaminb12:'cobalamin', vitamind:'calciferol', tb:'tuberculosis', flu:'influenza', aids:'hiv', tnt:'trinitrotoluene', ph:'ph'};
+const FILLER = ['the', 'a', 'an', 'mount', 'mt', 'mountain', 'lake', 'river', 'planet', 'dwarf planet', 'element', 'chemical element', 'the element', 'gas', 'metal', 'species', 'common', 'giant', 'great',
+  'type of', 'kind of', 'process of', 'my', 'some', 'cell', 'cells', 'bone', 'muscle', 'gland', 'organ', 'disease', 'virus', 'bacteria', 'bacterium', 'tree', 'plant', 'bird', 'fish', 'moon', 'star', 'galaxy', 'nebula', 'constellation', 'volcano', 'desert', 'ocean', 'sea', 'acid', 'law', 'effect', 'theory', 'scale', 'unit', 'force', 'wave', 'waves', 'particle'];
+const FILLRE = new RegExp('\\b(' + FILLER.slice().sort((a, b) => b.length - a.length).map(w => w.replace(/ /g, '\\s+')).join('|') + ')\\b', 'g');
+// Spelling variants, applied the same way to the answer list and to what the player typed
+const loose = k => k.replace(/aluminium/g, 'aluminum').replace(/caesium/g, 'cesium').replace(/sulph/g, 'sulf').replace(/grey/g, 'gray').replace(/mould/g, 'mold')
+  .replace(/ae/g, 'e').replace(/oe/g, 'e').replace(/our/g, 'or').replace(/is(e|ed|ing|ation)/g, 'iz$1').replace(/ys(e|ed|is)/g, 'yz$1').replace(/tre/g, 'ter').replace(/ll/g, 'l').replace(/ph/g, 'f');
+const canon = k => SYN[k] || k;
+const plain = s => norm(String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(FILLRE, ' '));
+function buildIndex(q){
+  const index = [];
+  q.answers.forEach(a => [a.answer, ...a.aliases].forEach(nm => { const k = norm(nm); if (!k) return;
+    index.push({k, lk:loose(canon(k)), pk:loose(canon(plain(nm) || k)), words:String(nm).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !FILLER.includes(w)), a}); }));
+  return index;
+}
+// Returns the one answer that all candidates agree on, or null if they point at different answers
+const only = list => list.length && list.every(e => e.a === list[0].a) ? list[0].a : null;
 function match(index, v){
   const k = norm(v); if (!k) return null;
   const hit = index.find(e => e.k === k) || (k.length > 3 && index.find(e => e.k.length > 3 && stem(e.k) === stem(k)));
   if (hit) return hit.a;
+  const lk = loose(canon(k)), pk = loose(canon(plain(v) || k));
+  const l1 = only(index.filter(e => e.lk === lk || (lk.length > 3 && stem(e.lk) === stem(lk)))); if (l1) return l1;
+  if (pk.length >= 3){ const l2 = only(index.filter(e => e.pk === pk || e.lk === pk || (pk.length > 3 && stem(e.pk) === stem(pk)))); if (l2) return l2; }
   const tol = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0; if (!tol) return null;
-  const scored = index.filter(e => e.k.length >= 4).map(e => ({a:e.a, d:lev(k, e.k)})).filter(x => x.d <= tol).sort((x, y) => x.d - y.d);
+  const scored = index.filter(e => e.k.length >= 4).map(e => ({a:e.a, d:Math.min(lev(k, e.k), lev(lk, e.lk))})).filter(x => x.d <= tol).sort((x, y) => x.d - y.d);
   if (!scored.length) return null;
   const best = scored.filter(x => x.d === scored[0].d).map(x => x.a);
   return best.every(a => a === best[0]) ? best[0] : null;
+}
+// A likely intended answer when match() isn't sure: shared key word, a clear prefix, one name inside the other, or a near miss
+function closeTo(index, v){
+  const k = loose(canon(norm(v))); if (k.length < 4) return null;
+  const words = String(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !FILLER.includes(w));
+  const tries = [
+    () => words.length ? only(index.filter(e => words.every(x => e.words.some(w => x === w || (x.length > 4 && stem(x) === stem(w)))))) : null,
+    () => k.length >= 5 ? only(index.filter(e => e.lk.length >= 5 && e.lk.includes(k))) : null,
+    () => { const p = loose(canon(plain(v) || norm(v))); if (p.length < 4) return null; const tol = p.length >= 9 ? 3 : p.length >= 6 ? 2 : 1, sc = index.filter(e => e.pk.length >= 4).map(e => ({a:e.a, d:lev(p, e.pk)})).filter(x => x.d <= tol).sort((x, y) => x.d - y.d);
+      return sc.length ? only(sc.filter(x => x.d === sc[0].d)) : null; }];
+  for (const f of tries){ const a = f(); if (a) return a; }
+  return null;
 }
 
 /* ================= MISSING-ANSWER SUGGESTIONS ================= */
@@ -1549,8 +1590,7 @@ function ask(i){
   qi = i; if (!run.twist && !REDUCED) spawnDebris(10, true); queueMicrotask(enterStage);
   const q = dive[i];
   st.active = i; saveSt(); hud();
-  const index = [];
-  q.answers.forEach(a => { index.push({k:norm(a.answer), a}); a.aliases.forEach(al => index.push({k:norm(al), a})); });
+  const index = buildIndex(q);
   $('stage').innerHTML = `
     <span class="badge" style="--cat:${CAT[q.category] || '#2f8fd0'}">${esc(q.category)}</span>
     <h2>${esc(q.prompt)}</h2>
@@ -1558,6 +1598,7 @@ function ask(i){
       <label class="sr" for="in">Your answer</label>
       <input type="text" id="in" placeholder="Type your answer…" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false">
       <p class="hint" id="hint" role="status"></p>
+      <button class="dym" id="dymBtn" type="button" hidden></button>
       <button class="linkbtn suggest" id="sugBtn" type="button" hidden></button>
       <button class="primary" id="sub" type="submit" disabled>Lock in answer</button>
       <button class="ghost sm hintbtn" id="hintBtn" type="button" aria-describedby="hintOut"${run.hard ? ' hidden' : ''}>${st.hint === i ? 'Hint used' : 'Need a hint? (−100m)'}</button>
@@ -1566,13 +1607,17 @@ function ask(i){
   const inp = $('in'), hint = $('hint'), sub = $('sub'), sb = $('sugBtn'), hb = $('hintBtn');
   hb.disabled = st.hint === i;
   hb.onclick = () => { st.hint = i; saveSt(); hb.disabled = true; hb.textContent = 'Hint used'; $('hintOut').textContent = hintText(q); sfx.chip && sfx.chip(); inp.focus(); };
-  inp.addEventListener('input', () => { sub.disabled = !inp.value.trim(); hint.textContent = ''; sb.hidden = true; });
+  const dy = $('dymBtn');
+  inp.addEventListener('input', () => { sub.disabled = !inp.value.trim(); hint.textContent = ''; sb.hidden = true; dy.hidden = true; });
+  dy.onclick = () => { const a = q.answers.find(x => x.answer === dy.dataset.a); if (a){ track('did-you-mean'); record(a); } };
   sb.onclick = () => { const v = sb.dataset.v; suggestAnswer(q, v); sb.textContent = `Thanks — “${v}” sent for review. Keep digging!`; sb.disabled = true; inp.select(); };
   $('f').addEventListener('submit', ev => {
     ev.preventDefault();
     if (!inp.value.trim()){ hint.textContent = 'Type an answer first.'; inp.focus(); return; }
     const a = match(index, inp.value);
-    if (!a){ hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; sfx.bad();
+    if (!a){ const near = closeTo(index, inp.value);
+      if (near){ hint.textContent = 'Not quite — did you mean this?'; dy.dataset.a = near.answer; dy.innerHTML = `Did you mean <b>${esc(near.answer)}</b>? <span>Tap to lock it in</span>`; dy.hidden = false; sb.hidden = true; sfx.click(); inp.select(); return; }
+      hint.textContent = 'That one’s not on today’s list — try another answer or spelling.'; sfx.bad();
       const v = inp.value.trim().slice(0, 60), already = (st.suggest || []).some(s => s.q === q.id && norm(s.v) === norm(v));
       sb.dataset.v = v; sb.disabled = already; sb.textContent = already ? `“${v}” already suggested — try another answer.` : `Sure it’s right? Suggest “${v}” as a missing answer`; sb.hidden = !(LIVE || FEEDBACK_URL);
       inp.select(); return; }
