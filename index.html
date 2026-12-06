@@ -272,14 +272,14 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=12"></script>
+<script src="questions.js?v=13"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
 /* ================= CONFIG ================= */
 const STUDY_URL = '';     // ← optional: a link for the “Go deeper than trivia” promo (hidden while empty)
 const FEEDBACK_URL = '';  // ← optional: a feedback form or mailto: link (the “Send feedback” link and the suggestion button are hidden while empty)
-const GOATCOUNTER = '';  // ← optional visit counts: sign up free at goatcounter.com and put your code here, e.g. 'element' for element.goatcounter.com
+const GOATCOUNTER = 'elementio';  // ← optional visit counts: sign up free at goatcounter.com and put your code here, e.g. 'element' for element.goatcounter.com
 const SHARE_URL = 'https://e11ementio.github.io/';     // ← public URL used on Dig Cards and the share image
 const SHOW_RESET = location.hash === '#qa';            // QA reset shows only at yoursite/#qa
 const SECONDS = 25, LAUNCH = '2026-12-01', DIGQ = 7;
