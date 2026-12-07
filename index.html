@@ -37,6 +37,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 [hidden]{display:none!important}
+.yest{margin:12px 0 6px;padding:0;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line)}
+.yest summary{padding:10px 12px;cursor:pointer;font-size:16px;font-weight:700;list-style:none}.yest summary::-webkit-details-marker{display:none}
+.yest ol{margin:0;padding:0 12px 4px 34px}.yest li{padding:4px 0;font-size:15px}.yest li span{display:block;color:var(--mute);font-size:13px}.yest li b{color:#b07a00}
+@media (prefers-color-scheme:dark){.yest li b{color:#ffc928}}
+.yest .tiny{padding:0 12px 10px}
 .allans .tg{margin:0 10px 10px;padding:0 0 4px;border-left:4px solid var(--tc)}
 .allans .tg h4{display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;font-size:15px;background:color-mix(in srgb,var(--tc) 16%,transparent)}
 .allans .tg h4 em{font-style:normal;font-size:13px;color:var(--mute);flex:1}.allans .tg h4 i{font-style:normal;font-size:13px;color:var(--mute)}
@@ -299,7 +304,7 @@ td .ico{margin-right:6px;vertical-align:-3px}
   <button class="reset" id="reset" type="button" hidden>Reset today’s run (QA)</button>
 </div>
 
-<script src="questions.js?v=20"></script>
+<script src="questions.js?v=21"></script>
 <script>
 if (typeof SEED === 'undefined') document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:18px sans-serif">Element couldn’t load its questions. Check your connection and refresh.</p>');
 {
@@ -623,6 +628,7 @@ function drawShaftScene(g, w, h, camY, cx, drillRow, ox, oy, t, drilling){
   let spr = drilling ? (view.frame & 2 ? SPR.drillB : SPR.drillA) : heat > 0 ? SPR.drillA : (t % 4000 > 3700 ? SPR.blink : (REDUCED || t % 2400 < 1200) ? SPR.idle : SPR.breathe);
   const jump = md === 'cheer' && !REDUCED ? -((t / 160 | 0) % 2) * 2 - ((t / 160 | 0) % 4 === 1 ? 1 : 0) : 0, sx = cx - 8 + ox, sy = sprTop + jump;
   g.drawImage(spr, sx, sy);
+  if (FESTIVE) HAT.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.'){ g.fillStyle = ch === 'r' ? (yy === 0 ? '#e23a3a' : '#c81e2a') : '#ffffff'; g.fillRect(sx + 2 + xx, sy - 4 + yy, 1, 1); } }));
   // heating drill bit: glows orange → red in the last 5 seconds, then smokes
   if (heat > 0){
     const by = sprTop + 22, pulse = REDUCED ? 1 : .75 + .25 * Math.sin(t / (90 - heat * 50)), a = (.3 + heat * .5) * pulse, gr = Math.round(190 - heat * 160);
@@ -665,6 +671,8 @@ const GLOW = (() => { const c = document.createElement('canvas'); c.width = c.he
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ const d = Math.hypot(x - 7.5, y - 7.5) / 8; if (d < 1){ g.fillStyle = d < .3 ? 'rgba(255,214,90,.9)' : d < .55 ? 'rgba(255,140,40,.55)' : d < .8 ? 'rgba(255,100,30,.28)' : 'rgba(255,80,20,.12)'; g.fillRect(x, y, 1, 1); } }
   return c; })();
 /* The sky follows the player's real clock (dawn, day, dusk, night with stars and moon) and the season (snow in winter). */
+const FESTIVE = (() => { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 26; })();
+const HAT = ['.........rrW', '.......rrrr.', '.....rrrrrr.', '...rrrrrrrr.', '..WWWWWWWWWW'];
 const skyNow = (() => { let c = null, at = 0; return () => { const n = Date.now(); if (!c || n - at > 30000){ const d = new Date(); at = n;
   const hr = d.getHours() + d.getMinutes() / 60, mo = d.getMonth(), winter = mo === 11 || mo <= 1;
   const night = hr < 6 || hr >= 20.5, dawn = hr >= 6 && hr < 8, dusk = hr >= 17.5 && hr < 20.5;
@@ -692,6 +700,9 @@ function drawSkyLife(g, camY, w, t, ox = 0){
     const pat = big ? CLOUD_BIG : CLOUD_SM, cw = pat[0].length, span = w + cw * 2, x = Math.round(((bx + t * sp) % span + span) % span) - cw + ox, y = Y(by);
     pat.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.'){ g.fillStyle = ch === 'w' ? cA : cB; g.fillRect(x + xx, y + yy, 1, 1); } }));
   });
+  // December: a string of blinking festive lights along the surface
+  if (FESTIVE){ const cols = ['#ff4a4a', '#ffd23f', '#4ad66d', '#4aa8ff']; for (let x = 2, i = 0; x < w; x += 7, i++){ const yy = Y(SURF) - 4 + ((i & 1) ? 1 : 0), on = REDUCED || ((t / 450 | 0) + i) % 3 !== 0;
+    g.fillStyle = '#2a1a10'; g.fillRect(x + ox - 3, yy - 1, 7, 1); if (on){ g.fillStyle = cols[i % 4]; g.fillRect(x + ox, yy, 1, 2); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + ox - 1, yy, 3, 2); } else { g.fillStyle = '#4a3a30'; g.fillRect(x + ox, yy, 1, 2); } } }
   // winter: snow on the ground and gently falling flakes
   if (S.winter){
     for (let x = 0; x < w; x++){ const hh = h2(x, 55) < .7 ? 1 : h2(x, 56) < .5 ? 2 : 0; for (let k = 0; k < hh; k++){ g.fillStyle = k ? '#ffffff' : '#e4eef6'; g.fillRect(x + ox, Y(SURF) - 1 - k, 1, 1); } }
@@ -966,7 +977,53 @@ function showHelp(back){
       <li><b>Stats</b> — your streaks, best digs and tier breakdown.</li>
     </ul>
     <button class="primary" id="helpOk" type="button">Got it — let’s dig</button>`;
-  $('helpOk').onclick = () => { store.set('labrare:seenHelp', true); (back || goHome)(); };
+  $('helpOk').onclick = () => { store.set('labrare:seenHelp', true); if (!store.get('labrare:practiced') && back === intro) practice(intro); else (back || goHome)(); };
+}
+/* First-time practice: one easy question with no timer and no score, so new players feel how rarity works */
+const PRACTICE = {prompt:'Name a colour of the rainbow (shades count too).', answers:A_(`Red|1||Reds|Light with the longest wavelength we can see.
+Orange|1|||Between red and yellow in the rainbow.
+Yellow|1|||Our eyes are most sensitive to yellow-green light.
+Green|1|||The middle of the rainbow.
+Blue|1|||The sky looks blue because air scatters blue light most.
+Purple|2|||The everyday word for the violet end of the rainbow.
+Violet|4|||The shortest wavelength of visible light.
+Indigo|5|||Isaac Newton added indigo so the rainbow would have seven colours.
+Scarlet|6|||A bright red; any shade name counts in practice!
+Cyan|7|||A blue-green between green and blue.
+Turquoise|8|||A greenish blue named after a gemstone.
+Vermilion|10|R||An orange-red pigment once made from the mineral cinnabar.`)};
+function A_(s){ return s.split('\n').map(l => { const [answer, tier, tag, al, note] = l.split('|'); return {answer, rarity_tier:+tier, tag:tag === 'R' ? 'Rare Earth' : null, aliases:(al || '').split(';').filter(Boolean), note}; }); }
+function practice(next, round = 0, first = null){
+  stopTimer(); resetTimerUI(false);
+  const ix = buildIndex(PRACTICE);
+  $('stage').innerHTML = `
+    <span class="badge" style="--cat:#2f9e6a">Practice · no score</span>
+    <h2>${esc(PRACTICE.prompt)}</h2>
+    <p class="mute" style="font-size:15px;margin-top:-4px">${round === 0 ? 'Start with any answer — there’s no timer here.' : `“${esc(first.answer)}” dug ${fmt(first.rarity_tier * 100)}m. ${first.rarity_tier <= 3 ? 'Common answers barely move the drill. Now try a <b>rarer</b> colour!' : 'Nice and rare! Try one more.'}`}</p>
+    <form id="pf" autocomplete="off">
+      <label class="sr" for="pin">Your answer</label>
+      <input type="text" id="pin" placeholder="Type a colour…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="hint" id="phint" role="status"></p>
+      <button class="primary" type="submit">Try it</button>
+    </form>
+    <button class="linkbtn" id="pskip" type="button">Skip practice</button>`;
+  const done = () => { store.set('labrare:practiced', 1); next(); };
+  $('pskip').onclick = done; $('pin').focus({preventScroll:true});
+  $('pf').onsubmit = e => { e.preventDefault(); const v = $('pin').value; if (!v.trim()) return;
+    const a = match(ix, v) || null; if (!a){ $('phint').textContent = 'Not a rainbow colour on the list — try another.'; sfx.bad(); return; }
+    sfx.lock(); sfx.tier(a.rarity_tier); buzz(15);
+    if (round === 0){ practice(next, 1, a); return; }
+    queueMicrotask(enterStage);
+    const T = tierOf(a.rarity_tier);
+    $('stage').innerHTML = `
+      <span class="badge" style="--cat:#2f9e6a">Practice · no score</span>
+      <div class="result"><div class="mrow">${iconSvg(T.name, 52)}<div class="m" style="--zc:${zoneOf(a.rarity_tier * 100).c}">+${fmt(a.rarity_tier * 100)}m</div></div>
+      <div style="font-size:20px;font-weight:700">${esc(a.answer)}</div><p>${esc(a.note)}</p></div>
+      <p>${a.rarity_tier > first.rarity_tier ? `That’s <b>${fmt((a.rarity_tier - first.rarity_tier) * 100)}m deeper</b> than “${esc(first.answer)}”. ` : ''}That’s the whole game: <b>the rarer your answer, the deeper you dig.</b> The deepest answer on each list (like <b>Vermilion</b> here) is a 1,000m Rare Earth.</p>
+      <p class="mute" style="font-size:15px">Real questions have a 25-second timer and many more answers. Good luck!</p>
+      <button class="primary" id="pgo" type="button">Start today’s dig</button>`;
+    $('pgo').onclick = done;
+  };
 }
 
 /* ================= STATS ================= */
@@ -1597,7 +1654,9 @@ function intro(){
     ${daily || run.mode === 'class' ? RULES : ''}${run.mode === 'weekly' && !resume ? `<ol class="rules"><li>15 seconds per question.</li><li>Tier 1–3 answers score 0m. Only rarer answers count.</li><li>No hints, and one attempt this week.</li></ol>` : ''}
     ${needName ? `<label class="lbl" for="nm">Your name (your teacher will see it)</label><input type="text" id="nm" maxlength="24" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmHint"></p>` : ''}
     <button class="primary" id="go" type="button">${resume ? `Resume at Question ${resume + 1}` : daily ? 'Start today’s dig' : run.mode === 'weekly' ? 'Start the challenge' : 'Start dig'}</button>
+    ${daily ? `<details class="yest" id="yest" hidden><summary>💎 Yesterday’s Rare Earth answers</summary><ol id="yestList"></ol><p class="tiny" style="text-align:left">Missed it? Play yesterday’s dig in the Archive.</p></details>` : ''}
     ${daily ? hub() : `<button class="ghost" type="button" data-go="home">Back to today’s dig</button>`}`;
+  if (daily) yesterdayRare();
   $('go').onclick = () => {
     if (needName){ const v = $('nm').value.trim(); if (!v){ $('nmHint').textContent = 'Add your name so your teacher can see your score.'; $('nm').focus(); return; } store.set('labrare:name', v); }
     ask(resume);
@@ -1605,6 +1664,16 @@ function intro(){
   bindHub(intro);
 }
 
+// Yesterday's deepest answers (the tier-10 Rare Earth for each prompt), folded away so they don't spoil the archive
+async function yesterdayRare(){
+  try {
+    const d = new Date(today + 'T12:00:00'); d.setDate(d.getDate() - 1); const y = keyOf(d); if (dayNum(y) < dayNum(LAUNCH)) return;
+    const qs = await DataSource.getDive(y), el = $('yestList'); if (!el || !qs || !qs.length) return;
+    el.innerHTML = qs.map(q => { const r = q.answers.find(a => a.rarity_tier >= 10) || q.answers.slice().sort((a, b) => b.rarity_tier - a.rarity_tier)[0];
+      return `<li><span>${esc(q.prompt)}</span><b>${esc(r.answer)}</b></li>`; }).join('');
+    $('yest').hidden = false;
+  } catch(e){}
+}
 function enterStage(){ if (REDUCED) return; const s = $('stage'); s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter'); }
 const chipLetters = s => [...s].map((ch, i) => `<span class="chipl" style="animation-delay:${i * 45}ms">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
 function ask(i){

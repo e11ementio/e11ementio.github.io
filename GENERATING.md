@@ -28,7 +28,7 @@ Every night a scheduled Claude task writes the next days' questions into `days/Y
 }
 ```
 
-- `theme` (**Sundays only, required**): a short theme of 3–40 characters, such as `"The Ocean"`, `"Extreme Life"` or `"Light"`. On a Sunday every one of the 7 prompts must fit the theme while keeping its subject slot (for "The Ocean": ocean chemistry, diving physiology, reef ecology, ocean-world moons, plankton cells, wave physics, seafloor geology). Use a different theme each Sunday. Other days leave `theme` out.
+- `theme` (**Sundays only, required**): a short theme of 3–40 characters, such as `"The Ocean"`, `"Extreme Life"` or `"Light"`. On a Sunday every one of the 7 prompts must fit the theme while keeping its subject slot (for "The Ocean": ocean chemistry, diving physiology, reef ecology, ocean-world moons, plankton cells, wave physics, seafloor geology). Use a different theme each Sunday. Other days leave `theme` out, **except holidays**: give 24, 25 and 26 December the theme `"Christmas Science"` (the science of snow, ice, evergreen trees, reindeer, cooking, candles, stars and winter weather), and 31 December and 1 January the theme `"Year of Science"`. December Sundays should have wintry themes such as `"Winter & Ice"` or `"Light in the Dark"`.
 - `questions`: exactly **7**, in this subject order: Chemistry, Human Biology, Ecology, Astronomy, Cell Biology, Physics, Earth Science.
 - `prompt`: one sentence that starts with "Name a…" (or similar), at most 120 characters, ends with a full stop. It must be new: not used by the built-in bank, the themed packs or any earlier day file (the validator checks this).
 - `answers`: **20–40** accepted answers. Aim high: include every answer a well-read enthusiast might type, not just the famous ones.
