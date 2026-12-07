@@ -1,0 +1,1851 @@
+{
+ "date": "2026-12-08",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name a chemical compound found in food or drink.",
+   "answers": [
+    {
+     "answer": "Water",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "H2O"
+     ],
+     "note": "Most foods are mostly water — a cucumber is about 96% water."
+    },
+    {
+     "answer": "Salt",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Sodium chloride",
+      "Table salt",
+      "NaCl"
+     ],
+     "note": "Sodium chloride: the only rock humans eat on purpose."
+    },
+    {
+     "answer": "Sugar",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Sucrose",
+      "Table sugar"
+     ],
+     "note": "Table sugar is sucrose, made of glucose and fructose joined together."
+    },
+    {
+     "answer": "Caffeine",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A natural pesticide in coffee, tea and cacao plants that keeps us awake."
+    },
+    {
+     "answer": "Carbon dioxide",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "CO2"
+     ],
+     "note": "The gas that makes fizzy drinks fizz and bread rise."
+    },
+    {
+     "answer": "Alcohol",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ethanol"
+     ],
+     "note": "Ethanol is made by yeast fermenting sugars in drinks like beer and wine."
+    },
+    {
+     "answer": "Glucose",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Dextrose"
+     ],
+     "note": "The sugar your cells burn for energy; honey is rich in it."
+    },
+    {
+     "answer": "Vitamin C",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ascorbic acid"
+     ],
+     "note": "Ascorbic acid, found in citrus fruit, peppers and kiwis."
+    },
+    {
+     "answer": "Citric acid",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The sour taste of lemons and limes; also added to many sweets."
+    },
+    {
+     "answer": "Acetic acid",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Vinegar"
+     ],
+     "note": "Gives vinegar its sharp taste and smell."
+    },
+    {
+     "answer": "Fructose",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fruit sugar"
+     ],
+     "note": "Fruit sugar — the sweetest natural sugar."
+    },
+    {
+     "answer": "Lactose",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Milk sugar"
+     ],
+     "note": "The sugar in milk; many adults lose the enzyme to digest it."
+    },
+    {
+     "answer": "Sodium bicarbonate",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Baking soda",
+      "Bicarbonate of soda"
+     ],
+     "note": "Baking soda releases carbon dioxide bubbles when it meets acid."
+    },
+    {
+     "answer": "Starch",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Plants store energy as starch — potatoes, rice and bread are full of it."
+    },
+    {
+     "answer": "Capsaicin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Makes chilli peppers hot by triggering heat sensors in your mouth."
+    },
+    {
+     "answer": "Monosodium glutamate",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "MSG"
+     ],
+     "note": "Gives a savoury umami taste; found naturally in tomatoes and parmesan."
+    },
+    {
+     "answer": "Lactic acid",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Gives yoghurt and sourdough their tang, made by bacteria."
+    },
+    {
+     "answer": "Menthol",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The cooling compound in mint — it tricks cold sensors in your mouth."
+    },
+    {
+     "answer": "Vanillin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The main flavour molecule of vanilla; most is now made in factories."
+    },
+    {
+     "answer": "Theobromine",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A caffeine cousin in chocolate — the reason chocolate is toxic to dogs."
+    },
+    {
+     "answer": "Tartaric acid",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cream of tartar"
+     ],
+     "note": "Found in grapes; cream of tartar is one of its salts."
+    },
+    {
+     "answer": "Pectin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A fibre in fruit that makes jam set."
+    },
+    {
+     "answer": "Allicin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Forms when you crush garlic, giving its sharp smell."
+    },
+    {
+     "answer": "Lycopene",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The red pigment in tomatoes and watermelon."
+    },
+    {
+     "answer": "Beta-carotene",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Carotene"
+     ],
+     "note": "The orange pigment in carrots; your body turns it into vitamin A."
+    },
+    {
+     "answer": "Quinine",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The bitter taste in tonic water — it glows blue under UV light."
+    },
+    {
+     "answer": "Limonene",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "The citrus smell in orange and lemon peel."
+    },
+    {
+     "answer": "Piperine",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Gives black pepper its bite."
+    },
+    {
+     "answer": "Allyl isothiocyanate",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "The fiery compound in mustard, horseradish and wasabi that goes up your nose."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a famous medical discovery or invention.",
+   "answers": [
+    {
+     "answer": "Vaccines",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Vaccine",
+      "Vaccination"
+     ],
+     "note": "Train the immune system using a harmless version or piece of a germ."
+    },
+    {
+     "answer": "Penicillin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The first true antibiotic, noticed by Alexander Fleming in 1928."
+    },
+    {
+     "answer": "X-ray",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "X-rays",
+      "X-ray imaging"
+     ],
+     "note": "Discovered by Wilhelm Röntgen in 1895, letting doctors see bones."
+    },
+    {
+     "answer": "Antibiotics",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Antibiotic"
+     ],
+     "note": "Medicines that kill or stop bacteria; they don’t work on viruses."
+    },
+    {
+     "answer": "Insulin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "First used to treat diabetes in 1922, turning a fatal disease into a manageable one."
+    },
+    {
+     "answer": "Stethoscope",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Invented by René Laennec in 1816, starting as a rolled-up paper tube."
+    },
+    {
+     "answer": "Anaesthesia",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Anesthesia",
+      "Anaesthetic",
+      "Anesthetic"
+     ],
+     "note": "Made painless surgery possible from the 1840s."
+    },
+    {
+     "answer": "MRI",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "MRI scanner",
+      "Magnetic resonance imaging"
+     ],
+     "note": "Uses strong magnets and radio waves to image soft tissue."
+    },
+    {
+     "answer": "Pacemaker",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A small device that sends electrical pulses to keep the heart beating steadily."
+    },
+    {
+     "answer": "Organ transplant",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Transplant",
+      "Heart transplant",
+      "Kidney transplant"
+     ],
+     "note": "The first successful kidney transplant was in 1954, between identical twins."
+    },
+    {
+     "answer": "Blood transfusion",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Transfusion"
+     ],
+     "note": "Became safe after Karl Landsteiner discovered blood groups in 1901."
+    },
+    {
+     "answer": "Smallpox vaccine",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Edward Jenner’s 1796 vaccine led to smallpox’s eradication in 1980."
+    },
+    {
+     "answer": "Germ theory",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The idea that microbes cause many diseases, proven in the 1800s."
+    },
+    {
+     "answer": "Ultrasound",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Ultrasound scan"
+     ],
+     "note": "Uses high-pitched sound echoes to see babies and organs."
+    },
+    {
+     "answer": "CT scan",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "CAT scan",
+      "Computed tomography"
+     ],
+     "note": "Combines many X-rays to build up slices of the body."
+    },
+    {
+     "answer": "Defibrillator",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Defib"
+     ],
+     "note": "Delivers a shock that can restart a heart in a dangerous rhythm."
+    },
+    {
+     "answer": "Aspirin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Based on salicin from willow bark, used against pain for thousands of years."
+    },
+    {
+     "answer": "Antiseptic",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Antiseptics",
+      "Antiseptic surgery"
+     ],
+     "note": "Joseph Lister used carbolic acid from 1867 to stop wound infections."
+    },
+    {
+     "answer": "Blood groups",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Blood types",
+      "ABO blood groups"
+     ],
+     "note": "Discovered by Karl Landsteiner in 1901."
+    },
+    {
+     "answer": "Dialysis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Dialysis machine",
+      "Kidney dialysis"
+     ],
+     "note": "Cleans the blood when the kidneys fail."
+    },
+    {
+     "answer": "IVF",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "In vitro fertilisation",
+      "In vitro fertilization"
+     ],
+     "note": "The first IVF baby, Louise Brown, was born in 1978."
+    },
+    {
+     "answer": "Polio vaccine",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Jonas Salk’s vaccine was announced safe and effective in 1955."
+    },
+    {
+     "answer": "Chemotherapy",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Drugs that kill fast-dividing cancer cells."
+    },
+    {
+     "answer": "Hypodermic syringe",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Syringe",
+      "Hypodermic needle"
+     ],
+     "note": "Hollow-needle injections arrived in the 1850s."
+    },
+    {
+     "answer": "Cochlear implant",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Gives a sense of sound to some deaf people by stimulating the hearing nerve."
+    },
+    {
+     "answer": "Endoscope",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Endoscopy"
+     ],
+     "note": "A flexible camera that looks inside the body."
+    },
+    {
+     "answer": "Iron lung",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A big tank that helped polio patients breathe in the 1930s–50s."
+    },
+    {
+     "answer": "CRISPR",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "CRISPR-Cas9",
+      "Gene editing"
+     ],
+     "note": "A gene-editing tool that won the 2020 Nobel Prize in Chemistry."
+    },
+    {
+     "answer": "Statins",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Statin"
+     ],
+     "note": "Lower blood cholesterol and are among the most prescribed drugs."
+    },
+    {
+     "answer": "Heart-lung machine",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Bypass machine"
+     ],
+     "note": "Takes over breathing and pumping during open-heart surgery."
+    },
+    {
+     "answer": "Oral rehydration therapy",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "ORS",
+      "Oral rehydration solution"
+     ],
+     "note": "Water, salt and sugar that saves millions of children with diarrhoea."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name an animal that lives in fresh water.",
+   "answers": [
+    {
+     "answer": "Frog",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Frogs",
+      "Tadpole"
+     ],
+     "note": "Lays eggs in water; tadpoles breathe with gills."
+    },
+    {
+     "answer": "Duck",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ducks"
+     ],
+     "note": "Waterproof feathers and webbed feet make ducks at home on lakes."
+    },
+    {
+     "answer": "Trout",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A cold-water fish that needs clean, oxygen-rich streams."
+    },
+    {
+     "answer": "Beaver",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Beavers"
+     ],
+     "note": "Builds dams that create ponds and wetlands for other species."
+    },
+    {
+     "answer": "Otter",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "River otter",
+      "Otters"
+     ],
+     "note": "Its thick, dense fur traps air to keep it warm in cold water."
+    },
+    {
+     "answer": "Hippo",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Hippopotamus"
+     ],
+     "note": "Spends the day in rivers and lakes, grazing on land at night."
+    },
+    {
+     "answer": "Crocodile",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Nile crocodile",
+      "Crocodiles"
+     ],
+     "note": "Nile crocodiles live in African rivers and lakes."
+    },
+    {
+     "answer": "Salmon",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Hatches in rivers, grows at sea, then returns to breed."
+    },
+    {
+     "answer": "Pike",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "An ambush predator of European and North American lakes."
+    },
+    {
+     "answer": "Carp",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Introduced around the world; can live for decades."
+    },
+    {
+     "answer": "Catfish",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Named for their whisker-like barbels used to taste the water."
+    },
+    {
+     "answer": "Piranha",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "South American river fish with razor-sharp teeth."
+    },
+    {
+     "answer": "Swan",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Swans",
+      "Mute swan"
+     ],
+     "note": "Large waterbirds that can live over 20 years."
+    },
+    {
+     "answer": "Heron",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Grey heron",
+      "Great blue heron"
+     ],
+     "note": "Stands still in shallows, then spears fish with its beak."
+    },
+    {
+     "answer": "Kingfisher",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Dives head-first to catch small fish."
+    },
+    {
+     "answer": "Newt",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Newts"
+     ],
+     "note": "Small amphibians that return to ponds to breed in spring."
+    },
+    {
+     "answer": "Platypus",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "An egg-laying mammal that hunts in Australian streams with its eyes shut."
+    },
+    {
+     "answer": "Crayfish",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Crawfish",
+      "Crawdad"
+     ],
+     "note": "Freshwater relatives of lobsters."
+    },
+    {
+     "answer": "Dragonfly",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Dragonfly nymph"
+     ],
+     "note": "Spends most of its life as an underwater nymph."
+    },
+    {
+     "answer": "Water vole",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A riverbank rodent that has declined across Britain."
+    },
+    {
+     "answer": "Axolotl",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A Mexican salamander that keeps its gills all its life."
+    },
+    {
+     "answer": "Leech",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Leeches"
+     ],
+     "note": "Many freshwater leeches eat snails and worms, not blood."
+    },
+    {
+     "answer": "Pond skater",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Water strider"
+     ],
+     "note": "Walks on the water’s surface thanks to surface tension."
+    },
+    {
+     "answer": "Electric eel",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Can produce shocks of over 800 volts; it’s really a knifefish."
+    },
+    {
+     "answer": "River dolphin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Amazon river dolphin",
+      "Boto",
+      "Ganges river dolphin"
+     ],
+     "note": "Pink Amazon river dolphins live in flooded forests."
+    },
+    {
+     "answer": "Arapaima",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Pirarucu"
+     ],
+     "note": "One of the largest freshwater fish; it gulps air at the surface."
+    },
+    {
+     "answer": "Snapping turtle",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Has a powerful bite and lurks on muddy river bottoms."
+    },
+    {
+     "answer": "Freshwater mussel",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Mussel",
+      "Mussels"
+     ],
+     "note": "Their larvae ride on fish gills before settling down."
+    },
+    {
+     "answer": "Mayfly",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Mayflies"
+     ],
+     "note": "Lives underwater for months or years; adults may live only a day."
+    },
+    {
+     "answer": "Hellbender",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "North America’s largest salamander, breathing through wrinkly skin."
+    },
+    {
+     "answer": "Baikal seal",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Nerpa"
+     ],
+     "note": "The only seal living only in fresh water, in Lake Baikal."
+    },
+    {
+     "answer": "Caddisfly",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Caddis fly",
+      "Caddis larva"
+     ],
+     "note": "Its larvae build protective cases from sand and twigs."
+    },
+    {
+     "answer": "Olm",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Proteus"
+     ],
+     "note": "A blind cave salamander from the Balkans that can live over 100 years."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name an astronaut or cosmonaut.",
+   "answers": [
+    {
+     "answer": "Neil Armstrong",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Armstrong"
+     ],
+     "note": "The first person to walk on the Moon, in July 1969."
+    },
+    {
+     "answer": "Buzz Aldrin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Aldrin"
+     ],
+     "note": "Followed Armstrong onto the Moon on Apollo 11."
+    },
+    {
+     "answer": "Yuri Gagarin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Gagarin"
+     ],
+     "note": "The first human in space, on 12 April 1961."
+    },
+    {
+     "answer": "Valentina Tereshkova",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Tereshkova"
+     ],
+     "note": "The first woman in space, in 1963."
+    },
+    {
+     "answer": "Sally Ride",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ride"
+     ],
+     "note": "The first American woman in space, in 1983."
+    },
+    {
+     "answer": "John Glenn",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Glenn"
+     ],
+     "note": "The first American to orbit Earth, in 1962; flew again aged 77."
+    },
+    {
+     "answer": "Michael Collins",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Orbited the Moon alone while Apollo 11’s crew walked on it."
+    },
+    {
+     "answer": "Chris Hadfield",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hadfield"
+     ],
+     "note": "Canadian astronaut famous for playing guitar on the ISS."
+    },
+    {
+     "answer": "Tim Peake",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Peake"
+     ],
+     "note": "The first British ESA astronaut, launched in 2015."
+    },
+    {
+     "answer": "Alan Shepard",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Shepard"
+     ],
+     "note": "The first American in space; he later hit golf balls on the Moon."
+    },
+    {
+     "answer": "Mae Jemison",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Jemison"
+     ],
+     "note": "The first African American woman in space, in 1992."
+    },
+    {
+     "answer": "Scott Kelly",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Spent nearly a year on the ISS while his twin stayed on Earth."
+    },
+    {
+     "answer": "Alexei Leonov",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Leonov"
+     ],
+     "note": "Made the first spacewalk, in 1965."
+    },
+    {
+     "answer": "Jim Lovell",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Lovell"
+     ],
+     "note": "Commanded the Apollo 13 mission that returned safely after an explosion."
+    },
+    {
+     "answer": "Samantha Cristoforetti",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Cristoforetti"
+     ],
+     "note": "An Italian astronaut who became ESA’s first European woman ISS commander."
+    },
+    {
+     "answer": "Thomas Pesquet",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Pesquet"
+     ],
+     "note": "French ESA astronaut who has flown two long missions to the ISS."
+    },
+    {
+     "answer": "Peggy Whitson",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Whitson"
+     ],
+     "note": "Holds the American record for total time in space."
+    },
+    {
+     "answer": "Christina Koch",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Took part in the first all-woman spacewalk, in 2019."
+    },
+    {
+     "answer": "Eugene Cernan",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Gene Cernan",
+      "Cernan"
+     ],
+     "note": "The last person to walk on the Moon, in December 1972."
+    },
+    {
+     "answer": "Yang Liwei",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "China’s first astronaut, launched in 2003."
+    },
+    {
+     "answer": "Helen Sharman",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Sharman"
+     ],
+     "note": "The first Briton in space, in 1991."
+    },
+    {
+     "answer": "Kalpana Chawla",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Chawla"
+     ],
+     "note": "The first woman of Indian origin in space."
+    },
+    {
+     "answer": "Eileen Collins",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The first woman to command a Space Shuttle mission."
+    },
+    {
+     "answer": "Claude Nicollier",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Nicollier"
+     ],
+     "note": "Switzerland’s only astronaut; he helped repair the Hubble telescope."
+    },
+    {
+     "answer": "Sunita Williams",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Suni Williams"
+     ],
+     "note": "Spent months longer than planned on the ISS in 2024–25."
+    },
+    {
+     "answer": "Svetlana Savitskaya",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Savitskaya"
+     ],
+     "note": "The first woman to make a spacewalk, in 1984."
+    },
+    {
+     "answer": "Ed White",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The first American to walk in space, in 1965."
+    },
+    {
+     "answer": "Harrison Schmitt",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Schmitt"
+     ],
+     "note": "A geologist and the only professional scientist to walk on the Moon."
+    },
+    {
+     "answer": "Rakesh Sharma",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The first Indian citizen in space, in 1984."
+    },
+    {
+     "answer": "Valeri Polyakov",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Polyakov"
+     ],
+     "note": "Holds the record for the longest single spaceflight: 437 days on Mir."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a molecule or structure involved in making proteins.",
+   "answers": [
+    {
+     "answer": "Ribosome",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ribosomes"
+     ],
+     "note": "The cell’s protein factory, reading mRNA and joining amino acids."
+    },
+    {
+     "answer": "DNA",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Holds the genes that carry the instructions for each protein."
+    },
+    {
+     "answer": "mRNA",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Messenger RNA"
+     ],
+     "note": "Carries a gene’s message from the nucleus to the ribosomes."
+    },
+    {
+     "answer": "Amino acid",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Amino acids"
+     ],
+     "note": "The building blocks of proteins; 20 standard ones are used."
+    },
+    {
+     "answer": "Nucleus",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Where genes are copied into mRNA in plant and animal cells."
+    },
+    {
+     "answer": "tRNA",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Transfer RNA"
+     ],
+     "note": "Brings the right amino acid to the ribosome."
+    },
+    {
+     "answer": "Gene",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Genes"
+     ],
+     "note": "A stretch of DNA that codes for a protein or RNA."
+    },
+    {
+     "answer": "Codon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Codons"
+     ],
+     "note": "Three bases of mRNA that stand for one amino acid."
+    },
+    {
+     "answer": "Peptide bond",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The bond that links amino acids into a chain."
+    },
+    {
+     "answer": "RNA polymerase",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The enzyme that copies DNA into RNA during transcription."
+    },
+    {
+     "answer": "Rough endoplasmic reticulum",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Rough ER",
+      "Endoplasmic reticulum",
+      "ER"
+     ],
+     "note": "Studded with ribosomes that make proteins for export."
+    },
+    {
+     "answer": "Golgi apparatus",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Golgi",
+      "Golgi body"
+     ],
+     "note": "Packages and labels proteins for their destination."
+    },
+    {
+     "answer": "Anticodon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Three bases on tRNA that pair with an mRNA codon."
+    },
+    {
+     "answer": "rRNA",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Ribosomal RNA"
+     ],
+     "note": "Forms the core of the ribosome and joins amino acids."
+    },
+    {
+     "answer": "Start codon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "AUG"
+     ],
+     "note": "AUG signals where to start — it codes for methionine."
+    },
+    {
+     "answer": "Stop codon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Stop codons"
+     ],
+     "note": "UAA, UAG or UGA tell the ribosome to stop."
+    },
+    {
+     "answer": "Polypeptide",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A chain of amino acids that folds into a protein."
+    },
+    {
+     "answer": "Intron",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Introns"
+     ],
+     "note": "Parts of a gene that are cut out of the RNA before it is used."
+    },
+    {
+     "answer": "Exon",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Exons"
+     ],
+     "note": "The parts of a gene kept in the final mRNA."
+    },
+    {
+     "answer": "Promoter",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A DNA region where RNA polymerase binds to start a gene."
+    },
+    {
+     "answer": "Transcription factor",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Transcription factors"
+     ],
+     "note": "Proteins that switch genes on or off."
+    },
+    {
+     "answer": "Spliceosome",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Cuts introns out of RNA and joins exons together."
+    },
+    {
+     "answer": "Methionine",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The first amino acid in almost every new protein in our cells."
+    },
+    {
+     "answer": "Chaperone",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Chaperones",
+      "Chaperone protein"
+     ],
+     "note": "Helps new proteins fold into the right shape."
+    },
+    {
+     "answer": "Signal peptide",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A short tag that sends a protein to the right place in the cell."
+    },
+    {
+     "answer": "Poly-A tail",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Poly(A) tail"
+     ],
+     "note": "A string of adenines protecting the end of mRNA."
+    },
+    {
+     "answer": "Polysome",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Polyribosome"
+     ],
+     "note": "Several ribosomes reading one mRNA at the same time."
+    },
+    {
+     "answer": "Elongation factor",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Elongation factors"
+     ],
+     "note": "Helps the ribosome move along the mRNA."
+    },
+    {
+     "answer": "Aminoacyl-tRNA synthetase",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "tRNA synthetase"
+     ],
+     "note": "Enzymes that load each tRNA with its correct amino acid."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name a famous physics experiment.",
+   "answers": [
+    {
+     "answer": "Double-slit experiment",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Double slit",
+      "Young's double-slit experiment",
+      "Young's experiment"
+     ],
+     "note": "Showed light behaves like a wave, by Thomas Young around 1801."
+    },
+    {
+     "answer": "Galileo’s Leaning Tower experiment",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Leaning Tower of Pisa",
+      "Galileo's falling bodies"
+     ],
+     "note": "Said to show heavy and light objects fall at the same rate."
+    },
+    {
+     "answer": "Gold foil experiment",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Rutherford gold foil",
+      "Geiger–Marsden experiment",
+      "Rutherford experiment"
+     ],
+     "note": "Revealed that atoms have a tiny, dense nucleus."
+    },
+    {
+     "answer": "Newton’s prism experiment",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Newton's prism",
+      "Prism experiment"
+     ],
+     "note": "Split white light into a rainbow of colours in the 1660s."
+    },
+    {
+     "answer": "Foucault pendulum",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Foucault's pendulum"
+     ],
+     "note": "A swinging pendulum that shows Earth is rotating."
+    },
+    {
+     "answer": "Benjamin Franklin’s kite experiment",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Franklin's kite",
+      "Kite experiment"
+     ],
+     "note": "Showed lightning is electricity, in 1752."
+    },
+    {
+     "answer": "Millikan oil drop experiment",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Oil drop experiment",
+      "Millikan"
+     ],
+     "note": "Measured the charge of a single electron."
+    },
+    {
+     "answer": "Michelson–Morley experiment",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Michelson-Morley"
+     ],
+     "note": "Found no sign of an “aether”, paving the way for relativity."
+    },
+    {
+     "answer": "Cavendish experiment",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Cavendish"
+     ],
+     "note": "Weighed the Earth by measuring gravity between lead balls, in 1798."
+    },
+    {
+     "answer": "Cathode ray experiment",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Thomson's cathode ray",
+      "J. J. Thomson"
+     ],
+     "note": "Led J. J. Thomson to discover the electron in 1897."
+    },
+    {
+     "answer": "Eddington’s eclipse experiment",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "1919 eclipse",
+      "Eddington experiment"
+     ],
+     "note": "Showed starlight bending around the Sun, as Einstein predicted."
+    },
+    {
+     "answer": "Faraday’s induction experiment",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Electromagnetic induction",
+      "Faraday's ring"
+     ],
+     "note": "Moving magnets made electric currents, in 1831."
+    },
+    {
+     "answer": "Ørsted’s compass experiment",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Oersted",
+      "Ørsted"
+     ],
+     "note": "A current bent a compass needle, linking electricity and magnetism."
+    },
+    {
+     "answer": "Photoelectric effect",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Photoelectric experiment"
+     ],
+     "note": "Light knocks electrons off metal, explained by Einstein."
+    },
+    {
+     "answer": "Joule’s paddle wheel",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Joule's experiment",
+      "Paddle wheel experiment"
+     ],
+     "note": "Showed work turns into heat, measuring their link."
+    },
+    {
+     "answer": "Magdeburg hemispheres",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Magdeburg"
+     ],
+     "note": "Horses couldn’t pull apart two metal half-spheres held by air pressure."
+    },
+    {
+     "answer": "Torricelli’s barometer",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Torricelli",
+      "Mercury barometer"
+     ],
+     "note": "Invented the barometer and measured air pressure, in 1643."
+    },
+    {
+     "answer": "Stern–Gerlach experiment",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Stern-Gerlach"
+     ],
+     "note": "Showed particles have quantised spin."
+    },
+    {
+     "answer": "Chadwick’s neutron experiment",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Discovery of the neutron",
+      "Chadwick"
+     ],
+     "note": "Discovered the neutron in 1932."
+    },
+    {
+     "answer": "Pitch drop experiment",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pitch drop"
+     ],
+     "note": "Running since 1927; a drop of tar-like pitch falls every decade or so."
+    },
+    {
+     "answer": "Davisson–Germer experiment",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Davisson-Germer"
+     ],
+     "note": "Showed electrons can behave like waves."
+    },
+    {
+     "answer": "Compton scattering",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Compton effect"
+     ],
+     "note": "X-rays bounce off electrons like particles."
+    },
+    {
+     "answer": "Hertz’s radio wave experiment",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Hertz experiment",
+      "Hertz radio waves"
+     ],
+     "note": "Proved radio waves exist, in the 1880s."
+    },
+    {
+     "answer": "Wu experiment",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Chien-Shiung Wu"
+     ],
+     "note": "Showed nature can tell left from right in radioactive decay."
+    },
+    {
+     "answer": "Hafele–Keating experiment",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Hafele-Keating"
+     ],
+     "note": "Atomic clocks flown on planes showed time dilation, in 1971."
+    },
+    {
+     "answer": "Cowan–Reines neutrino experiment",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Cowan-Reines"
+     ],
+     "note": "First detected neutrinos, near a nuclear reactor in 1956."
+    },
+    {
+     "answer": "Pound–Rebka experiment",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Pound-Rebka"
+     ],
+     "note": "Showed in 1959 that gravity shifts the frequency of light, using a 22.5m tower."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a glacier feature or a landform made by glaciers.",
+   "answers": [
+    {
+     "answer": "Iceberg",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Icebergs"
+     ],
+     "note": "Breaks off a glacier into the sea; most of it is hidden underwater."
+    },
+    {
+     "answer": "Fjord",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Fjords",
+      "Fiord"
+     ],
+     "note": "A deep sea inlet carved by a glacier, common in Norway."
+    },
+    {
+     "answer": "Crevasse",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Crevasses"
+     ],
+     "note": "A deep crack in a glacier’s surface."
+    },
+    {
+     "answer": "Moraine",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Moraines"
+     ],
+     "note": "A ridge of rocks and soil left by a glacier."
+    },
+    {
+     "answer": "U-shaped valley",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Glacial valley",
+      "U valley"
+     ],
+     "note": "Glaciers carve valleys with steep sides and flat floors."
+    },
+    {
+     "answer": "Ice sheet",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ice sheets"
+     ],
+     "note": "A huge glacier covering land; Greenland and Antarctica have them."
+    },
+    {
+     "answer": "Ice cap",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A dome of ice smaller than an ice sheet."
+    },
+    {
+     "answer": "Cirque",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Corrie",
+      "Cwm"
+     ],
+     "note": "A bowl-shaped hollow where a glacier begins."
+    },
+    {
+     "answer": "Ice shelf",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Floating ice attached to land, like the Ross Ice Shelf."
+    },
+    {
+     "answer": "Hanging valley",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hanging valleys"
+     ],
+     "note": "A side valley left high above the main one, often with waterfalls."
+    },
+    {
+     "answer": "Arête",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Arete"
+     ],
+     "note": "A sharp ridge between two cirques."
+    },
+    {
+     "answer": "Erratic",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Glacial erratic",
+      "Erratics"
+     ],
+     "note": "A boulder carried far from home by ice."
+    },
+    {
+     "answer": "Horn",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Pyramidal peak"
+     ],
+     "note": "A sharp peak carved on several sides — the Matterhorn is one."
+    },
+    {
+     "answer": "Drumlin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Drumlins"
+     ],
+     "note": "A smooth, egg-shaped hill shaped under moving ice."
+    },
+    {
+     "answer": "Esker",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Eskers"
+     ],
+     "note": "A winding ridge of gravel left by a river under a glacier."
+    },
+    {
+     "answer": "Tarn",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A small lake in a cirque."
+    },
+    {
+     "answer": "Kettle hole",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Kettle",
+      "Kettle lake"
+     ],
+     "note": "Forms where a block of buried ice melts."
+    },
+    {
+     "answer": "Striations",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Glacial striations"
+     ],
+     "note": "Scratches on rock made by stones dragged under ice."
+    },
+    {
+     "answer": "Outwash plain",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Sandur"
+     ],
+     "note": "A flat area of sand and gravel spread by meltwater."
+    },
+    {
+     "answer": "Serac",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Seracs"
+     ],
+     "note": "A tower of ice on a broken-up glacier surface."
+    },
+    {
+     "answer": "Moulin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Moulins"
+     ],
+     "note": "A shaft where meltwater plunges down into a glacier."
+    },
+    {
+     "answer": "Roche moutonnée",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Roche moutonnee"
+     ],
+     "note": "A rock smoothed on one side and plucked rough on the other."
+    },
+    {
+     "answer": "Firn",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Névé",
+      "Neve"
+     ],
+     "note": "Old granular snow on its way to becoming glacier ice."
+    },
+    {
+     "answer": "Kame",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Kames"
+     ],
+     "note": "A hummock of sand and gravel dropped by melting ice."
+    },
+    {
+     "answer": "Nunatak",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Nunataks"
+     ],
+     "note": "A mountain peak poking up through an ice sheet."
+    },
+    {
+     "answer": "Piedmont glacier",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Spreads out like a fan where it leaves the mountains."
+    },
+    {
+     "answer": "Rock glacier",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A slow-flowing mix of rock and ice found in many Alpine valleys."
+    },
+    {
+     "answer": "Bergschrund",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "The crack at the top of a glacier where it pulls away from the rock."
+    },
+    {
+     "answer": "Ogive",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Ogives"
+     ],
+     "note": "Light and dark wave-like bands that form below an icefall."
+    }
+   ]
+  }
+ ]
+}
