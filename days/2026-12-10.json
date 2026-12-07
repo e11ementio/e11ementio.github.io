@@ -1,0 +1,1704 @@
+{
+ "date": "2026-12-10",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name a substance or material that glows under UV light or in the dark.",
+   "answers": [
+    {
+     "answer": "Glow stick",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Glow sticks"
+     ],
+     "note": "Two chemicals mix and give off light — chemiluminescence."
+    },
+    {
+     "answer": "Highlighter ink",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Highlighter"
+     ],
+     "note": "Contains fluorescent dyes that glow under UV."
+    },
+    {
+     "answer": "Glow-in-the-dark stars",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Glow in the dark paint",
+      "Glow-in-the-dark paint"
+     ],
+     "note": "Use phosphors that store light and release it slowly."
+    },
+    {
+     "answer": "Tonic water",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Quinine"
+     ],
+     "note": "The quinine in tonic glows blue under UV light."
+    },
+    {
+     "answer": "Phosphorus",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "White phosphorus"
+     ],
+     "note": "Glows faintly as it reacts with oxygen; named for “light-bearer.”"
+    },
+    {
+     "answer": "Radium paint",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Radium"
+     ],
+     "note": "Used on old watch dials before its dangers were known."
+    },
+    {
+     "answer": "Banknote ink",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Banknotes",
+      "Money"
+     ],
+     "note": "Security features on banknotes glow under UV."
+    },
+    {
+     "answer": "Luciferin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The molecule fireflies use to make light."
+    },
+    {
+     "answer": "Tritium",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Radioactive hydrogen used in glowing watch hands and exit signs."
+    },
+    {
+     "answer": "Laundry detergent",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Optical brighteners",
+      "Washing powder"
+     ],
+     "note": "Optical brighteners make whites look brighter."
+    },
+    {
+     "answer": "Teeth",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tooth enamel"
+     ],
+     "note": "Natural teeth glow under UV light."
+    },
+    {
+     "answer": "Scorpion",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Scorpions"
+     ],
+     "note": "Their shells glow blue-green under UV, for unknown reasons."
+    },
+    {
+     "answer": "Uranium glass",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Vaseline glass"
+     ],
+     "note": "Glows bright green under UV light."
+    },
+    {
+     "answer": "Luminol",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Used by crime labs; glows blue when it meets iron in blood."
+    },
+    {
+     "answer": "Fluorescein",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A dye used to trace water and check eyes for scratches."
+    },
+    {
+     "answer": "Fluorite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Fluorspar"
+     ],
+     "note": "Gave its name to “fluorescence.”"
+    },
+    {
+     "answer": "Green fluorescent protein",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "GFP"
+     ],
+     "note": "A jellyfish protein used to light up cells in research."
+    },
+    {
+     "answer": "Zinc sulfide",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Zinc sulphide"
+     ],
+     "note": "A classic phosphor used in old TV screens and glow toys."
+    },
+    {
+     "answer": "Strontium aluminate",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Modern glow-in-the-dark powder that glows for hours."
+    },
+    {
+     "answer": "Chlorophyll",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Glows red under UV light."
+    },
+    {
+     "answer": "Vitamin B2",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Riboflavin"
+     ],
+     "note": "Riboflavin glows yellow-green under UV."
+    },
+    {
+     "answer": "Bioluminescent plankton",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Dinoflagellates",
+      "Sea sparkle"
+     ],
+     "note": "Makes waves glow blue at night."
+    },
+    {
+     "answer": "Ruby",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Rubies"
+     ],
+     "note": "Glows red under UV because of chromium."
+    },
+    {
+     "answer": "Calcite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Some calcite glows red or orange under UV."
+    },
+    {
+     "answer": "Quantum dots",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Quantum dot"
+     ],
+     "note": "Tiny crystals whose colour depends on their size."
+    },
+    {
+     "answer": "Europium compounds",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Europium"
+     ],
+     "note": "Give the red glow in screens and euro banknotes."
+    },
+    {
+     "answer": "Scheelite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A tungsten mineral that glows bright blue-white under UV."
+    },
+    {
+     "answer": "Autunite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A uranium mineral that glows bright yellow-green."
+    },
+    {
+     "answer": "Willemite",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A zinc mineral that glows vivid green; famous from Franklin, New Jersey."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a famous doctor or medical scientist.",
+   "answers": [
+    {
+     "answer": "Florence Nightingale",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Nightingale"
+     ],
+     "note": "Founded modern nursing; known as the “Lady with the Lamp.”"
+    },
+    {
+     "answer": "Hippocrates",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The ancient Greek “father of medicine.”"
+    },
+    {
+     "answer": "Louis Pasteur",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Pasteur"
+     ],
+     "note": "Proved germs cause disease and made the rabies vaccine."
+    },
+    {
+     "answer": "Alexander Fleming",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Fleming"
+     ],
+     "note": "Discovered penicillin in 1928."
+    },
+    {
+     "answer": "Edward Jenner",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Jenner"
+     ],
+     "note": "Created the first vaccine, against smallpox, in 1796."
+    },
+    {
+     "answer": "Marie Curie",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Curie"
+     ],
+     "note": "Her research on radioactivity led to cancer treatments."
+    },
+    {
+     "answer": "Sigmund Freud",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Freud"
+     ],
+     "note": "Founded psychoanalysis."
+    },
+    {
+     "answer": "Jonas Salk",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Salk"
+     ],
+     "note": "Developed the first effective polio vaccine."
+    },
+    {
+     "answer": "Joseph Lister",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Lister"
+     ],
+     "note": "Pioneered antiseptic surgery."
+    },
+    {
+     "answer": "William Harvey",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Harvey"
+     ],
+     "note": "Showed blood circulates around the body, in 1628."
+    },
+    {
+     "answer": "Galen",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A Roman-era doctor whose ideas ruled medicine for 1,400 years."
+    },
+    {
+     "answer": "Andreas Vesalius",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Vesalius"
+     ],
+     "note": "Wrote a detailed, accurate atlas of human anatomy in 1543."
+    },
+    {
+     "answer": "Elizabeth Blackwell",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Blackwell"
+     ],
+     "note": "The first woman to earn a medical degree in the USA."
+    },
+    {
+     "answer": "Mary Seacole",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Seacole"
+     ],
+     "note": "Nursed soldiers in the Crimean War."
+    },
+    {
+     "answer": "Christiaan Barnard",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Barnard"
+     ],
+     "note": "Performed the first human heart transplant, in 1967."
+    },
+    {
+     "answer": "Ignaz Semmelweis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Semmelweis"
+     ],
+     "note": "Showed that handwashing saved mothers’ lives."
+    },
+    {
+     "answer": "Frederick Banting",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Banting"
+     ],
+     "note": "Co-discovered insulin."
+    },
+    {
+     "answer": "Paracelsus",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A Swiss-born doctor who said “the dose makes the poison.”"
+    },
+    {
+     "answer": "Avicenna",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Ibn Sina"
+     ],
+     "note": "Wrote the Canon of Medicine, used for centuries."
+    },
+    {
+     "answer": "Robert Koch",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Koch"
+     ],
+     "note": "Found the germs that cause tuberculosis and cholera."
+    },
+    {
+     "answer": "Wilhelm Röntgen",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Roentgen",
+      "Röntgen"
+     ],
+     "note": "Discovered X-rays in 1895 and won the first Nobel Prize in Physics."
+    },
+    {
+     "answer": "René Laennec",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Laennec"
+     ],
+     "note": "Invented the stethoscope."
+    },
+    {
+     "answer": "Elizabeth Garrett Anderson",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Garrett Anderson"
+     ],
+     "note": "The first woman to qualify as a doctor in Britain."
+    },
+    {
+     "answer": "Virginia Apgar",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Apgar"
+     ],
+     "note": "Created the Apgar score for newborn babies."
+    },
+    {
+     "answer": "Ambroise Paré",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pare",
+      "Paré"
+     ],
+     "note": "A French surgeon who improved how wounds were treated."
+    },
+    {
+     "answer": "Theodor Kocher",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Kocher"
+     ],
+     "note": "A Swiss surgeon who won the 1909 Nobel Prize for thyroid surgery."
+    },
+    {
+     "answer": "Henry Gray",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Wrote “Gray’s Anatomy,” still used today."
+    },
+    {
+     "answer": "Patrick Steptoe",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Steptoe"
+     ],
+     "note": "Co-developed IVF with Robert Edwards."
+    },
+    {
+     "answer": "Ibn al-Nafis",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Described blood flowing through the lungs in the 1200s."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name an animal that lives high in the mountains.",
+   "answers": [
+    {
+     "answer": "Mountain goat",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Climbs steep cliffs in North America."
+    },
+    {
+     "answer": "Snow leopard",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A big cat of Central Asian mountains with a long, thick tail."
+    },
+    {
+     "answer": "Yak",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Yaks"
+     ],
+     "note": "Thrives in the thin air of the Tibetan plateau."
+    },
+    {
+     "answer": "Ibex",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Alpine ibex"
+     ],
+     "note": "Climbs near-vertical rock in the Alps."
+    },
+    {
+     "answer": "Llama",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Llamas"
+     ],
+     "note": "Kept in the Andes for wool and carrying loads."
+    },
+    {
+     "answer": "Golden eagle",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Hunts marmots and hares above the treeline."
+    },
+    {
+     "answer": "Marmot",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Marmots",
+      "Alpine marmot"
+     ],
+     "note": "Whistles a warning and hibernates for months."
+    },
+    {
+     "answer": "Chamois",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A nimble goat-antelope of the Alps."
+    },
+    {
+     "answer": "Alpaca",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Bred in the Andes for its soft wool."
+    },
+    {
+     "answer": "Andean condor",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Condor"
+     ],
+     "note": "Soars over the Andes on enormous wings."
+    },
+    {
+     "answer": "Mountain gorilla",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Lives in cloudy forests on volcanoes in central Africa."
+    },
+    {
+     "answer": "Brown bear",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Bear",
+      "Grizzly bear"
+     ],
+     "note": "Lives in many mountain ranges."
+    },
+    {
+     "answer": "Mountain hare",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Snow hare",
+      "Alpine hare"
+     ],
+     "note": "Turns white in winter."
+    },
+    {
+     "answer": "Bighorn sheep",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Bighorn"
+     ],
+     "note": "Rams clash horns in the Rocky Mountains."
+    },
+    {
+     "answer": "Red panda",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Lives in mountain forests of the Himalayas."
+    },
+    {
+     "answer": "Vicuña",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Vicuna"
+     ],
+     "note": "A wild relative of the llama with very fine wool."
+    },
+    {
+     "answer": "Ptarmigan",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A grouse that turns white in winter."
+    },
+    {
+     "answer": "Wolf",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Grey wolf",
+      "Gray wolf"
+     ],
+     "note": "Wolves have returned to the Swiss Alps."
+    },
+    {
+     "answer": "Lynx",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Eurasian lynx"
+     ],
+     "note": "A shy cat reintroduced to Swiss mountain forests."
+    },
+    {
+     "answer": "Pika",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Pikas"
+     ],
+     "note": "A small cousin of rabbits that gathers “haystacks” for winter."
+    },
+    {
+     "answer": "Alpine chough",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Chough"
+     ],
+     "note": "A black crow with a yellow beak that follows hikers."
+    },
+    {
+     "answer": "Himalayan tahr",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Tahr"
+     ],
+     "note": "A wild goat with a shaggy mane."
+    },
+    {
+     "answer": "Takin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A big goat-antelope from the eastern Himalayas."
+    },
+    {
+     "answer": "Markhor",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A wild goat with corkscrew-shaped horns."
+    },
+    {
+     "answer": "Apollo butterfly",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Apollo"
+     ],
+     "note": "A white mountain butterfly with red eyespots."
+    },
+    {
+     "answer": "Alpine salamander",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Gives birth to live young after a pregnancy of 2 to 4 years."
+    },
+    {
+     "answer": "Snowfinch",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "White-winged snowfinch"
+     ],
+     "note": "A sparrow-like bird living above the treeline."
+    },
+    {
+     "answer": "Bearded vulture",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lammergeier"
+     ],
+     "note": "Drops bones on rocks to crack them."
+    },
+    {
+     "answer": "Wallcreeper",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A grey bird with crimson wings that flits up cliff faces like a butterfly."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name a phase of the Moon or something the Moon causes.",
+   "answers": [
+    {
+     "answer": "Full moon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The whole sunlit side faces Earth."
+    },
+    {
+     "answer": "New moon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The Moon is between Earth and the Sun, so it’s dark."
+    },
+    {
+     "answer": "Tides",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Tide"
+     ],
+     "note": "The Moon’s gravity pulls the oceans, making them rise and fall."
+    },
+    {
+     "answer": "Crescent moon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Crescent"
+     ],
+     "note": "A thin sliver of the lit Moon."
+    },
+    {
+     "answer": "Half moon",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "First quarter",
+      "Last quarter",
+      "Third quarter"
+     ],
+     "note": "Called a “quarter” because the Moon is a quarter of the way round."
+    },
+    {
+     "answer": "Gibbous moon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Gibbous"
+     ],
+     "note": "More than half but less than full."
+    },
+    {
+     "answer": "Waxing moon",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Waxing"
+     ],
+     "note": "The lit part is growing."
+    },
+    {
+     "answer": "Waning moon",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Waning"
+     ],
+     "note": "The lit part is shrinking."
+    },
+    {
+     "answer": "Lunar eclipse",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Earth’s shadow falls on the Moon."
+    },
+    {
+     "answer": "Solar eclipse",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The Moon blocks the Sun."
+    },
+    {
+     "answer": "Blood moon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The Moon turns red during a total lunar eclipse."
+    },
+    {
+     "answer": "Supermoon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A full moon near the Moon’s closest point to Earth."
+    },
+    {
+     "answer": "Blue moon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A second full moon in one month."
+    },
+    {
+     "answer": "Harvest moon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The full moon nearest the autumn equinox."
+    },
+    {
+     "answer": "Spring tide",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Spring tides"
+     ],
+     "note": "Extra-high tides when Sun and Moon line up."
+    },
+    {
+     "answer": "Neap tide",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Neap tides"
+     ],
+     "note": "Smaller tides at half moon."
+    },
+    {
+     "answer": "Moonlight",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Sunlight reflected off the Moon."
+    },
+    {
+     "answer": "Tidal bore",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Bore"
+     ],
+     "note": "A wave rushing up a river with the rising tide."
+    },
+    {
+     "answer": "Moonbow",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lunar rainbow"
+     ],
+     "note": "A faint rainbow made by moonlight."
+    },
+    {
+     "answer": "Moon halo",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lunar halo"
+     ],
+     "note": "A ring around the Moon from ice crystals."
+    },
+    {
+     "answer": "King tide",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The highest tides of the year."
+    },
+    {
+     "answer": "Micromoon",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A full moon at the Moon’s farthest point."
+    },
+    {
+     "answer": "Libration",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A wobble that lets us see 59% of the Moon’s surface."
+    },
+    {
+     "answer": "Tidal locking",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Synchronous rotation"
+     ],
+     "note": "Why we always see the same side of the Moon."
+    },
+    {
+     "answer": "Lunar month",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Synodic month"
+     ],
+     "note": "About 29.5 days from one new moon to the next."
+    },
+    {
+     "answer": "Saros cycle",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Saros"
+     ],
+     "note": "Eclipses repeat every 18 years and 11 days."
+    },
+    {
+     "answer": "Tidal braking",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Longer days",
+      "Slowing of Earth's rotation"
+     ],
+     "note": "The tides slowly slow Earth’s spin: days get about 2 ms longer per century."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a type of cell found in plants.",
+   "answers": [
+    {
+     "answer": "Guard cell",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Guard cells"
+     ],
+     "note": "Pairs of cells that open and close the pores in leaves."
+    },
+    {
+     "answer": "Root hair cell",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Root hair"
+     ],
+     "note": "Long thin cells that take up water from soil."
+    },
+    {
+     "answer": "Palisade cell",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Palisade mesophyll"
+     ],
+     "note": "Packed with chloroplasts under the top of a leaf."
+    },
+    {
+     "answer": "Xylem",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Xylem vessel"
+     ],
+     "note": "Dead, hollow cells that carry water up the plant."
+    },
+    {
+     "answer": "Phloem",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Sieve tube",
+      "Phloem sieve tube"
+     ],
+     "note": "Living cells that carry sugars around the plant."
+    },
+    {
+     "answer": "Epidermal cell",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Epidermis"
+     ],
+     "note": "Form the plant’s protective outer skin."
+    },
+    {
+     "answer": "Pollen",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Pollen grain"
+     ],
+     "note": "Carries the male sex cells."
+    },
+    {
+     "answer": "Egg cell",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Ovule",
+      "Egg"
+     ],
+     "note": "The female sex cell, inside the ovule."
+    },
+    {
+     "answer": "Companion cell",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Companion cells"
+     ],
+     "note": "Keep sieve tube cells alive."
+    },
+    {
+     "answer": "Spongy mesophyll",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Spongy cell"
+     ],
+     "note": "Loosely packed cells with air spaces for gases."
+    },
+    {
+     "answer": "Meristem cell",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Meristem"
+     ],
+     "note": "Dividing cells at root and shoot tips."
+    },
+    {
+     "answer": "Parenchyma",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Simple, all-purpose cells that store food."
+    },
+    {
+     "answer": "Collenchyma",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Flexible support cells, like the strings in celery."
+    },
+    {
+     "answer": "Sclerenchyma",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Hard, thick-walled cells that give support."
+    },
+    {
+     "answer": "Tracheid",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tracheids"
+     ],
+     "note": "Long water-carrying cells in conifers."
+    },
+    {
+     "answer": "Cork cell",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Cork"
+     ],
+     "note": "Dead cells with waxy walls that make bark."
+    },
+    {
+     "answer": "Trichome",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Leaf hair",
+      "Trichomes"
+     ],
+     "note": "Hairs on leaves; some sting, like nettles."
+    },
+    {
+     "answer": "Cambium cell",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cambium"
+     ],
+     "note": "Makes new xylem and phloem so stems grow wider."
+    },
+    {
+     "answer": "Stone cell",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Sclereid"
+     ],
+     "note": "The gritty bits in pears."
+    },
+    {
+     "answer": "Endodermis",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Endodermal cell"
+     ],
+     "note": "A ring of cells in roots that controls water entry."
+    },
+    {
+     "answer": "Root cap cell",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Root cap"
+     ],
+     "note": "Protects the growing root tip."
+    },
+    {
+     "answer": "Fibre",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Plant fibre",
+      "Fiber"
+     ],
+     "note": "Long cells used for linen and rope."
+    },
+    {
+     "answer": "Bundle sheath cell",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Bundle sheath"
+     ],
+     "note": "Ring the veins in leaves of maize."
+    },
+    {
+     "answer": "Aleurone cell",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Aleurone"
+     ],
+     "note": "Release enzymes when a seed sprouts."
+    },
+    {
+     "answer": "Pericycle",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Root cells that make side roots."
+    },
+    {
+     "answer": "Synergid",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Synergids"
+     ],
+     "note": "Cells beside the egg that guide the pollen tube."
+    },
+    {
+     "answer": "Laticifer",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Cells that make latex — the milky sap of rubber trees and dandelions."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name something to do with sound.",
+   "answers": [
+    {
+     "answer": "Echo",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Sound bouncing back off a surface."
+    },
+    {
+     "answer": "Pitch",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "How high or low a sound is."
+    },
+    {
+     "answer": "Volume",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Loudness"
+     ],
+     "note": "How loud a sound is."
+    },
+    {
+     "answer": "Vibration",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Vibrations"
+     ],
+     "note": "All sounds start with something vibrating."
+    },
+    {
+     "answer": "Decibel",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "dB",
+      "Decibels"
+     ],
+     "note": "The unit for loudness; every 10 dB is ten times the power."
+    },
+    {
+     "answer": "Frequency",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Vibrations per second, measured in hertz."
+    },
+    {
+     "answer": "Ultrasound",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Too high for us to hear; used in scans."
+    },
+    {
+     "answer": "Sonar",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Uses echoes to find objects underwater."
+    },
+    {
+     "answer": "Echolocation",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "How bats and dolphins “see” with sound."
+    },
+    {
+     "answer": "Sonic boom",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A loud bang when something goes faster than sound."
+    },
+    {
+     "answer": "Speed of sound",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "About 343 m/s in air."
+    },
+    {
+     "answer": "Hertz",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hz"
+     ],
+     "note": "One vibration per second."
+    },
+    {
+     "answer": "Infrasound",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Too low for us to hear; elephants use it."
+    },
+    {
+     "answer": "Doppler effect",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Doppler shift"
+     ],
+     "note": "A siren sounds higher as it comes towards you."
+    },
+    {
+     "answer": "Resonance",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Vibrations build up when matched to an object’s natural frequency."
+    },
+    {
+     "answer": "Amplitude",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The size of a sound wave’s vibration."
+    },
+    {
+     "answer": "Acoustics",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The science of sound, and how rooms sound."
+    },
+    {
+     "answer": "Mach number",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Mach",
+      "Mach 1"
+     ],
+     "note": "Speed compared to the speed of sound."
+    },
+    {
+     "answer": "Timbre",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Why a piano and a violin sound different on the same note."
+    },
+    {
+     "answer": "Harmonics",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Overtones",
+      "Harmonic"
+     ],
+     "note": "Extra frequencies that give instruments their colour."
+    },
+    {
+     "answer": "Reverberation",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Reverb"
+     ],
+     "note": "Sound lingering as it bounces around a room."
+    },
+    {
+     "answer": "Tuning fork",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Vibrates at one exact pitch."
+    },
+    {
+     "answer": "Feedback",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Audio feedback",
+      "Larsen effect"
+     ],
+     "note": "The squeal when a microphone hears its own speaker."
+    },
+    {
+     "answer": "Standing wave",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Standing waves"
+     ],
+     "note": "Waves that seem to stay still, as on a guitar string."
+    },
+    {
+     "answer": "Beats",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A wobble when two close notes play together."
+    },
+    {
+     "answer": "Anechoic chamber",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A room with no echoes; one of the quietest places on Earth."
+    },
+    {
+     "answer": "Shepard tone",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "An illusion of a note that seems to rise forever."
+    },
+    {
+     "answer": "Phonon",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Phonons"
+     ],
+     "note": "A packet of vibration in a solid — like a particle of sound."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a famous cave or something that forms in caves.",
+   "answers": [
+    {
+     "answer": "Stalactite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Stalactites"
+     ],
+     "note": "Hangs from the ceiling — it holds “tight.”"
+    },
+    {
+     "answer": "Stalagmite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Stalagmites"
+     ],
+     "note": "Grows up from the floor."
+    },
+    {
+     "answer": "Column",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Pillar"
+     ],
+     "note": "Forms when a stalactite and stalagmite meet."
+    },
+    {
+     "answer": "Lascaux",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Lascaux Cave"
+     ],
+     "note": "French cave with paintings around 17,000 years old."
+    },
+    {
+     "answer": "Mammoth Cave",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The world’s longest known cave system, in Kentucky."
+    },
+    {
+     "answer": "Carlsbad Caverns",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Carlsbad"
+     ],
+     "note": "Home to huge chambers and bat colonies in New Mexico."
+    },
+    {
+     "answer": "Son Doong",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hang Son Doong"
+     ],
+     "note": "A Vietnamese cave with its own jungle and clouds."
+    },
+    {
+     "answer": "Blue Grotto",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Grotta Azzurra"
+     ],
+     "note": "A sea cave in Capri lit blue by sunlight."
+    },
+    {
+     "answer": "Flowstone",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Sheets of rock formed by water flowing down walls."
+    },
+    {
+     "answer": "Waitomo Caves",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Waitomo"
+     ],
+     "note": "New Zealand caves lit by glow-worms."
+    },
+    {
+     "answer": "Fingal’s Cave",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Fingal's Cave"
+     ],
+     "note": "A Scottish sea cave of six-sided basalt columns."
+    },
+    {
+     "answer": "Cave of the Crystals",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Naica"
+     ],
+     "note": "Mexican cave with selenite crystals over 10 m long."
+    },
+    {
+     "answer": "Soda straw",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Soda straws"
+     ],
+     "note": "A thin, hollow young stalactite."
+    },
+    {
+     "answer": "Curtain",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Drapery"
+     ],
+     "note": "A thin, wavy sheet hanging from a sloping ceiling."
+    },
+    {
+     "answer": "Cave pearl",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cave pearls"
+     ],
+     "note": "Round stones formed in dripping pools."
+    },
+    {
+     "answer": "Rimstone pool",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Gour",
+      "Rimstone"
+     ],
+     "note": "Terraced pools with stone rims."
+    },
+    {
+     "answer": "Helictite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Helictites"
+     ],
+     "note": "Twists in odd directions, defying gravity."
+    },
+    {
+     "answer": "Postojna Cave",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Postojna"
+     ],
+     "note": "A Slovenian cave home to the olm."
+    },
+    {
+     "answer": "Eisriesenwelt",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The world’s largest ice cave, in Austria."
+    },
+    {
+     "answer": "Škocjan Caves",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Skocjan"
+     ],
+     "note": "A huge underground canyon in Slovenia."
+    },
+    {
+     "answer": "Jenolan Caves",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Jenolan"
+     ],
+     "note": "Very old caves in Australia."
+    },
+    {
+     "answer": "Veryovkina Cave",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Veryovkina"
+     ],
+     "note": "The deepest known cave, over 2,200 m."
+    },
+    {
+     "answer": "Cave popcorn",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Popcorn"
+     ],
+     "note": "Knobbly lumps on cave walls."
+    },
+    {
+     "answer": "Moonmilk",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A soft, white paste that forms in caves."
+    },
+    {
+     "answer": "Anthodite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Anthodites"
+     ],
+     "note": "Needle-like clusters, like cave flowers."
+    },
+    {
+     "answer": "Sac Actun",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Sistema Sac Actun"
+     ],
+     "note": "A huge underwater cave system in Mexico."
+    },
+    {
+     "answer": "Hölloch",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Holloch",
+      "Hoelloch"
+     ],
+     "note": "A Swiss cave in Muotathal, one of the longest known caves in the world."
+    }
+   ]
+  }
+ ]
+}
