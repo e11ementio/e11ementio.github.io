@@ -1,0 +1,1786 @@
+{
+ "date": "2026-12-09",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name a metal or alloy used in coins or jewellery.",
+   "answers": [
+    {
+     "answer": "Gold",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Au"
+     ],
+     "note": "Doesn’t rust or tarnish, which is why it was used for coins for thousands of years."
+    },
+    {
+     "answer": "Silver",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ag"
+     ],
+     "note": "Silver coins were common until the 1960s in many countries."
+    },
+    {
+     "answer": "Copper",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Cu"
+     ],
+     "note": "Many “copper” coins are really copper-plated steel today."
+    },
+    {
+     "answer": "Platinum",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Pt"
+     ],
+     "note": "Rarer than gold and popular for wedding rings."
+    },
+    {
+     "answer": "Nickel",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ni"
+     ],
+     "note": "The US five-cent coin is called a nickel, though it’s mostly copper."
+    },
+    {
+     "answer": "Brass",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Copper and zinc; used for many pound and euro coins."
+    },
+    {
+     "answer": "Bronze",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Copper and tin; the first metal used for coins in many places."
+    },
+    {
+     "answer": "Steel",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Stainless steel"
+     ],
+     "note": "Many modern coins are steel plated with copper or nickel."
+    },
+    {
+     "answer": "Zinc",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Zn"
+     ],
+     "note": "US pennies have been mostly zinc since 1982."
+    },
+    {
+     "answer": "Titanium",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Ti"
+     ],
+     "note": "Light and strong, used for rings and watches."
+    },
+    {
+     "answer": "Aluminium",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Aluminum",
+      "Al"
+     ],
+     "note": "Used for some light coins, like Japan’s 1-yen coin."
+    },
+    {
+     "answer": "Palladium",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Pd"
+     ],
+     "note": "A platinum-group metal used in white gold and jewellery."
+    },
+    {
+     "answer": "Sterling silver",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "92.5% silver, usually mixed with copper for strength."
+    },
+    {
+     "answer": "White gold",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Gold mixed with white metals like palladium, often plated with rhodium."
+    },
+    {
+     "answer": "Rose gold",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Red gold"
+     ],
+     "note": "Gold mixed with copper for a pink colour."
+    },
+    {
+     "answer": "Tungsten",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tungsten carbide",
+      "W"
+     ],
+     "note": "Very hard; tungsten carbide rings are nearly scratch-proof."
+    },
+    {
+     "answer": "Tin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Sn"
+     ],
+     "note": "Used in bronze and pewter, and in some old coins."
+    },
+    {
+     "answer": "Cupronickel",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Copper and nickel; makes many “silver-coloured” coins."
+    },
+    {
+     "answer": "Pewter",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Mostly tin; used for medals, jewellery and tankards."
+    },
+    {
+     "answer": "Rhodium",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Rh"
+     ],
+     "note": "Plated on white gold to make it bright and shiny."
+    },
+    {
+     "answer": "Iron",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Fe"
+     ],
+     "note": "Some ancient and wartime coins were made of iron."
+    },
+    {
+     "answer": "Cobalt",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Co",
+      "Cobalt chrome"
+     ],
+     "note": "Cobalt-chrome rings are hard and bright white."
+    },
+    {
+     "answer": "Electrum",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A natural gold–silver mix used for the very first coins, in Lydia."
+    },
+    {
+     "answer": "Manganese",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Mn"
+     ],
+     "note": "Gives the US golden dollar coin its colour."
+    },
+    {
+     "answer": "Niobium",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Nb"
+     ],
+     "note": "Can be coloured; Austria made coins with niobium centres."
+    },
+    {
+     "answer": "Tantalum",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Ta"
+     ],
+     "note": "A dark grey metal used in modern rings."
+    },
+    {
+     "answer": "Iridium",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Ir"
+     ],
+     "note": "Added to platinum to make it harder."
+    },
+    {
+     "answer": "Nordic gold",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Used in 10–50 euro cent coins — it contains no gold at all."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a part of the foot or leg.",
+   "answers": [
+    {
+     "answer": "Knee",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The body’s largest joint."
+    },
+    {
+     "answer": "Ankle",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Joins the leg to the foot."
+    },
+    {
+     "answer": "Toe",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Toes"
+     ],
+     "note": "We have 14 toe bones in each foot."
+    },
+    {
+     "answer": "Heel",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes the first impact with each step."
+    },
+    {
+     "answer": "Thigh",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Contains the femur, the body’s longest bone."
+    },
+    {
+     "answer": "Calf",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Calves"
+     ],
+     "note": "The muscle at the back of the lower leg."
+    },
+    {
+     "answer": "Shin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The front of the lower leg, over the tibia."
+    },
+    {
+     "answer": "Kneecap",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Patella"
+     ],
+     "note": "A bone inside a tendon that protects the knee."
+    },
+    {
+     "answer": "Sole",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The bottom of the foot, with thick skin."
+    },
+    {
+     "answer": "Big toe",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hallux"
+     ],
+     "note": "Carries much of your weight when you push off."
+    },
+    {
+     "answer": "Femur",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Thigh bone"
+     ],
+     "note": "The strongest bone in the body."
+    },
+    {
+     "answer": "Tibia",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Shinbone",
+      "Shin bone"
+     ],
+     "note": "The larger of the two lower leg bones."
+    },
+    {
+     "answer": "Achilles tendon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Achilles",
+      "Heel cord"
+     ],
+     "note": "The strongest tendon, linking calf muscles to the heel."
+    },
+    {
+     "answer": "Arch",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Arch of the foot"
+     ],
+     "note": "Acts like a spring when you walk."
+    },
+    {
+     "answer": "Hamstring",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hamstrings"
+     ],
+     "note": "Muscles at the back of the thigh that bend the knee."
+    },
+    {
+     "answer": "Quadriceps",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Quads",
+      "Quadricep"
+     ],
+     "note": "Four muscles at the front of the thigh."
+    },
+    {
+     "answer": "Fibula",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The thin outer bone of the lower leg."
+    },
+    {
+     "answer": "Toenail",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Toenails"
+     ],
+     "note": "Made of keratin, like hair."
+    },
+    {
+     "answer": "Ball of the foot",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The padded area just behind the toes."
+    },
+    {
+     "answer": "Instep",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The arched top of the foot."
+    },
+    {
+     "answer": "Metatarsals",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Metatarsal"
+     ],
+     "note": "Five long bones in the middle of the foot."
+    },
+    {
+     "answer": "Tarsals",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tarsal bones"
+     ],
+     "note": "Seven bones in the ankle and back of the foot."
+    },
+    {
+     "answer": "Calcaneus",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Heel bone"
+     ],
+     "note": "The largest bone in the foot."
+    },
+    {
+     "answer": "Meniscus",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Menisci"
+     ],
+     "note": "Rubbery cartilage cushions in the knee."
+    },
+    {
+     "answer": "ACL",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Anterior cruciate ligament",
+      "Cruciate ligament"
+     ],
+     "note": "A knee ligament often injured in sport."
+    },
+    {
+     "answer": "Talus",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Ankle bone"
+     ],
+     "note": "Connects the leg to the foot; no muscles attach to it."
+    },
+    {
+     "answer": "Plantar fascia",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A tough band under the foot that supports the arch."
+    },
+    {
+     "answer": "Gastrocnemius",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The big two-headed calf muscle."
+    },
+    {
+     "answer": "Soleus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A flat calf muscle under the gastrocnemius; key for standing."
+    },
+    {
+     "answer": "Malleolus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Malleoli"
+     ],
+     "note": "The bony bumps on each side of the ankle."
+    },
+    {
+     "answer": "Navicular",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Navicular bone"
+     ],
+     "note": "A boat-shaped bone in the middle of the foot."
+    },
+    {
+     "answer": "Popliteal fossa",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "The diamond-shaped hollow at the back of the knee."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name a bird of prey.",
+   "answers": [
+    {
+     "answer": "Eagle",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Eagles"
+     ],
+     "note": "Has eyesight several times sharper than ours."
+    },
+    {
+     "answer": "Owl",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Owls"
+     ],
+     "note": "Hunts at night, with soft feathers for silent flight."
+    },
+    {
+     "answer": "Hawk",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Hawks"
+     ],
+     "note": "A broad name for many day-hunting birds of prey."
+    },
+    {
+     "answer": "Falcon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Falcons"
+     ],
+     "note": "Fast flyers with pointed wings."
+    },
+    {
+     "answer": "Vulture",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Vultures"
+     ],
+     "note": "Clean up carcasses; their stomach acid kills many germs."
+    },
+    {
+     "answer": "Peregrine falcon",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Peregrine"
+     ],
+     "note": "Dives at over 300 km/h — the fastest animal on Earth."
+    },
+    {
+     "answer": "Bald eagle",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The national bird of the USA, a fish-eating sea eagle."
+    },
+    {
+     "answer": "Golden eagle",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Hunts hares and marmots in the Alps and other mountains."
+    },
+    {
+     "answer": "Kestrel",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Kestrels"
+     ],
+     "note": "Hovers in the air while it scans for voles."
+    },
+    {
+     "answer": "Osprey",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Plunges feet-first into water to catch fish."
+    },
+    {
+     "answer": "Buzzard",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Common buzzard"
+     ],
+     "note": "One of Europe’s most common birds of prey."
+    },
+    {
+     "answer": "Condor",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Andean condor",
+      "California condor"
+     ],
+     "note": "Andean condors have wingspans over 3 m."
+    },
+    {
+     "answer": "Barn owl",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Can hunt in total darkness using hearing alone."
+    },
+    {
+     "answer": "Red kite",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Kite"
+     ],
+     "note": "Recognised by its forked tail; has recovered well in Europe."
+    },
+    {
+     "answer": "Sparrowhawk",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Chases small birds through woods and gardens."
+    },
+    {
+     "answer": "Snowy owl",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A white Arctic owl that hunts in daylight."
+    },
+    {
+     "answer": "Harrier",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Hen harrier",
+      "Marsh harrier"
+     ],
+     "note": "Flies low over fields and marshes."
+    },
+    {
+     "answer": "Goshawk",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A powerful forest hawk."
+    },
+    {
+     "answer": "Eagle owl",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Eurasian eagle-owl"
+     ],
+     "note": "One of the world’s largest owls."
+    },
+    {
+     "answer": "Harpy eagle",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Catches sloths and monkeys in rainforests."
+    },
+    {
+     "answer": "Secretary bird",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Stamps on snakes with its long legs."
+    },
+    {
+     "answer": "Merlin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A small, fast falcon of moors and coasts."
+    },
+    {
+     "answer": "Bearded vulture",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lammergeier"
+     ],
+     "note": "Eats bones; it was returned to the Alps in the 1980s."
+    },
+    {
+     "answer": "Gyrfalcon",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The largest falcon, from the Arctic."
+    },
+    {
+     "answer": "Philippine eagle",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "One of the rarest and largest eagles."
+    },
+    {
+     "answer": "Hobby",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Eurasian hobby"
+     ],
+     "note": "A small falcon that catches dragonflies in flight."
+    },
+    {
+     "answer": "Caracara",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Crested caracara"
+     ],
+     "note": "A falcon that often walks on the ground."
+    },
+    {
+     "answer": "Steller’s sea eagle",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Steller's sea eagle"
+     ],
+     "note": "A huge eagle from Russia’s Pacific coast."
+    },
+    {
+     "answer": "Honey buzzard",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Digs up wasp nests to eat the larvae."
+    },
+    {
+     "answer": "Martial eagle",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Africa’s largest eagle."
+    },
+    {
+     "answer": "Laughing falcon",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Named for its loud call; it eats mostly snakes."
+    },
+    {
+     "answer": "Snail kite",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Eats almost nothing but apple snails, using its hooked beak."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name a famous meteorite or an impact crater on Earth.",
+   "answers": [
+    {
+     "answer": "Chicxulub crater",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Chicxulub"
+     ],
+     "note": "The impact linked to the dinosaurs’ extinction, 66 million years ago."
+    },
+    {
+     "answer": "Meteor Crater",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Barringer Crater",
+      "Arizona crater"
+     ],
+     "note": "A 1.2 km-wide crater in Arizona, about 50,000 years old."
+    },
+    {
+     "answer": "Tunguska event",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Tunguska"
+     ],
+     "note": "A blast in Siberia in 1908 that flattened 2,000 km² of forest."
+    },
+    {
+     "answer": "Chelyabinsk meteor",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Chelyabinsk"
+     ],
+     "note": "Exploded over Russia in 2013, shattering windows."
+    },
+    {
+     "answer": "Hoba meteorite",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hoba"
+     ],
+     "note": "The largest known meteorite: about 60 tonnes, still in Namibia."
+    },
+    {
+     "answer": "Vredefort crater",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Vredefort"
+     ],
+     "note": "In South Africa; the largest confirmed impact structure on Earth."
+    },
+    {
+     "answer": "Sudbury Basin",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Sudbury"
+     ],
+     "note": "A huge Canadian crater rich in nickel ore."
+    },
+    {
+     "answer": "Willamette meteorite",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Willamette"
+     ],
+     "note": "The largest meteorite found in the USA."
+    },
+    {
+     "answer": "Ries crater",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Nördlinger Ries",
+      "Nordlinger Ries"
+     ],
+     "note": "A German crater with a whole town, Nördlingen, inside."
+    },
+    {
+     "answer": "Manicouagan crater",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Manicouagan"
+     ],
+     "note": "A ring-shaped lake in Canada, visible from space."
+    },
+    {
+     "answer": "Wolfe Creek crater",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Wolfe Creek"
+     ],
+     "note": "A well-preserved crater in the Australian outback."
+    },
+    {
+     "answer": "Murchison meteorite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Murchison"
+     ],
+     "note": "Fell in Australia in 1969, carrying amino acids."
+    },
+    {
+     "answer": "Allende meteorite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Allende"
+     ],
+     "note": "Fell in Mexico in 1969 with some of the oldest solids in the Solar System."
+    },
+    {
+     "answer": "ALH84001",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Allan Hills 84001"
+     ],
+     "note": "A Mars meteorite once claimed to hold signs of life."
+    },
+    {
+     "answer": "Canyon Diablo meteorite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Canyon Diablo"
+     ],
+     "note": "Fragments of the iron meteorite that made Meteor Crater."
+    },
+    {
+     "answer": "Popigai crater",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Popigai"
+     ],
+     "note": "A Siberian crater full of impact diamonds."
+    },
+    {
+     "answer": "Chesapeake Bay crater",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Buried beneath the bay on the US east coast."
+    },
+    {
+     "answer": "Sikhote-Alin meteorite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Sikhote-Alin"
+     ],
+     "note": "A huge iron meteorite shower over Russia in 1947."
+    },
+    {
+     "answer": "Campo del Cielo",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A field of iron meteorites in Argentina."
+    },
+    {
+     "answer": "Gibeon meteorite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Gibeon"
+     ],
+     "note": "Its iron shows criss-cross crystal patterns when etched."
+    },
+    {
+     "answer": "Cape York meteorite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cape York",
+      "Ahnighito"
+     ],
+     "note": "Inuit used its iron for tools for centuries."
+    },
+    {
+     "answer": "Lonar Lake",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Lonar crater"
+     ],
+     "note": "A crater lake in India formed in basalt."
+    },
+    {
+     "answer": "Kaali crater",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Kaali"
+     ],
+     "note": "A small crater field in Estonia."
+    },
+    {
+     "answer": "Ensisheim meteorite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Ensisheim"
+     ],
+     "note": "Fell in Alsace in 1492 — one of the oldest recorded falls with a surviving specimen."
+    },
+    {
+     "answer": "Lake Bosumtwi",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Bosumtwi"
+     ],
+     "note": "A crater lake in Ghana."
+    },
+    {
+     "answer": "Gosses Bluff",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The eroded remains of a crater in central Australia."
+    },
+    {
+     "answer": "Pingualuit crater",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pingualuit"
+     ],
+     "note": "A round, deep crater lake in northern Quebec."
+    },
+    {
+     "answer": "Hodges meteorite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Sylacauga meteorite"
+     ],
+     "note": "In 1954 it crashed through a roof and bruised Ann Hodges."
+    },
+    {
+     "answer": "Twannberg meteorite",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Twannberg"
+     ],
+     "note": "Switzerland’s largest meteorite, found above Lake Biel in the Bernese Jura."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a living thing used as a model organism in research.",
+   "answers": [
+    {
+     "answer": "Mouse",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Mice",
+      "Lab mouse"
+     ],
+     "note": "The most widely used mammal in medical research."
+    },
+    {
+     "answer": "Fruit fly",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Drosophila"
+     ],
+     "note": "Studied for over 100 years to understand genes."
+    },
+    {
+     "answer": "Rat",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Rats"
+     ],
+     "note": "Used to study behaviour, diet and medicines."
+    },
+    {
+     "answer": "Zebrafish",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "See-through embryos let scientists watch organs form."
+    },
+    {
+     "answer": "Yeast",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Baker's yeast",
+      "Brewer's yeast",
+      "Saccharomyces"
+     ],
+     "note": "A single-celled fungus used to study how cells divide."
+    },
+    {
+     "answer": "E. coli",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Escherichia coli"
+     ],
+     "note": "The workhorse bacterium of molecular biology."
+    },
+    {
+     "answer": "Pea plant",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Pea",
+      "Peas"
+     ],
+     "note": "Gregor Mendel worked out the rules of heredity with peas."
+    },
+    {
+     "answer": "Frog",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Xenopus",
+      "African clawed frog"
+     ],
+     "note": "Big frog eggs are easy to study and inject."
+    },
+    {
+     "answer": "Chicken",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Chick embryo",
+      "Chicken egg"
+     ],
+     "note": "Developing chick embryos can be watched inside the egg."
+    },
+    {
+     "answer": "Thale cress",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Arabidopsis"
+     ],
+     "note": "A small weed with a short life cycle and tiny genome."
+    },
+    {
+     "answer": "Nematode worm",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "C. elegans",
+      "Caenorhabditis elegans",
+      "Roundworm"
+     ],
+     "note": "Has exactly 959 body cells in the adult hermaphrodite."
+    },
+    {
+     "answer": "Guinea pig",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Used in early research on vitamin C and vaccines."
+    },
+    {
+     "answer": "Monkey",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Rhesus monkey",
+      "Macaque"
+     ],
+     "note": "Used to study brains and vaccines."
+    },
+    {
+     "answer": "Maize",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Corn"
+     ],
+     "note": "Barbara McClintock discovered “jumping genes” in maize."
+    },
+    {
+     "answer": "Axolotl",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Can regrow whole limbs and parts of its brain."
+    },
+    {
+     "answer": "Bacteriophage",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Phage",
+      "T4 phage",
+      "Lambda phage"
+     ],
+     "note": "Viruses of bacteria that helped prove DNA carries genes."
+    },
+    {
+     "answer": "Sea urchin",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Its eggs revealed how fertilisation works."
+    },
+    {
+     "answer": "Planarian",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Flatworm"
+     ],
+     "note": "Can regrow a whole body from a small piece."
+    },
+    {
+     "answer": "Tobacco plant",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tobacco"
+     ],
+     "note": "Used to study plant viruses and to make medicines."
+    },
+    {
+     "answer": "Fission yeast",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Helped reveal how the cell cycle is controlled."
+    },
+    {
+     "answer": "Squid",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Giant squid axon"
+     ],
+     "note": "Its giant nerve fibres revealed how nerve signals work."
+    },
+    {
+     "answer": "Slime mould",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Dictyostelium",
+      "Slime mold"
+     ],
+     "note": "Single cells that gather to form a multicellular slug."
+    },
+    {
+     "answer": "Hydra",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A tiny freshwater animal that doesn’t seem to age."
+    },
+    {
+     "answer": "Naked mole rat",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Rarely gets cancer and lives over 30 years."
+    },
+    {
+     "answer": "Bacillus subtilis",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A soil bacterium used to study spores and biofilms."
+    },
+    {
+     "answer": "Bread mould",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Neurospora"
+     ],
+     "note": "Showed that one gene makes one enzyme."
+    },
+    {
+     "answer": "Chlamydomonas",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A green alga used to study flagella and photosynthesis."
+    },
+    {
+     "answer": "Medaka",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Japanese rice fish"
+     ],
+     "note": "A small fish that has flown in space for research."
+    },
+    {
+     "answer": "Tetrahymena",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Led to the discovery of telomerase."
+    },
+    {
+     "answer": "Aplysia",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Sea hare",
+      "Sea slug"
+     ],
+     "note": "A sea slug whose big nerve cells helped reveal how memory works."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name something that uses a laser.",
+   "answers": [
+    {
+     "answer": "Barcode scanner",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Barcode reader",
+      "Supermarket scanner"
+     ],
+     "note": "Reads the stripes of a barcode from reflected laser light."
+    },
+    {
+     "answer": "Laser pointer",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A small laser used in talks and to play with cats."
+    },
+    {
+     "answer": "CD player",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "CD",
+      "DVD player",
+      "Blu-ray player"
+     ],
+     "note": "Reads tiny pits on a spinning disc."
+    },
+    {
+     "answer": "Laser printer",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A laser draws the page onto a drum that picks up toner."
+    },
+    {
+     "answer": "Laser eye surgery",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "LASIK",
+      "Eye surgery"
+     ],
+     "note": "Reshapes the cornea to correct vision."
+    },
+    {
+     "answer": "Laser cutter",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Laser cutting"
+     ],
+     "note": "Cuts metal, wood or fabric precisely."
+    },
+    {
+     "answer": "Laser tag",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Players hit sensors with infrared beams — often not true lasers."
+    },
+    {
+     "answer": "Light show",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Laser show"
+     ],
+     "note": "Concerts use laser beams for lighting effects."
+    },
+    {
+     "answer": "Fibre-optic internet",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fibre optics",
+      "Fiber optics",
+      "Optical fibre"
+     ],
+     "note": "Laser pulses carry data through glass fibres."
+    },
+    {
+     "answer": "Speed gun",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Police speed camera",
+      "Lidar gun"
+     ],
+     "note": "Laser speed guns time reflected pulses."
+    },
+    {
+     "answer": "Laser hair removal",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hair removal"
+     ],
+     "note": "Heats the pigment in hair roots."
+    },
+    {
+     "answer": "Tattoo removal",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Breaks ink into tiny pieces the body can clear."
+    },
+    {
+     "answer": "Laser level",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Projects a straight line for builders."
+    },
+    {
+     "answer": "Lidar",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "LiDAR"
+     ],
+     "note": "Measures distances with laser pulses; used by self-driving cars."
+    },
+    {
+     "answer": "Rangefinder",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Laser rangefinder",
+      "Laser distance meter"
+     ],
+     "note": "Measures distance by timing light."
+    },
+    {
+     "answer": "Hologram",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Holograms",
+      "Holography"
+     ],
+     "note": "Recording a hologram needs the steady light of a laser."
+    },
+    {
+     "answer": "Laser welding",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Joins metal with a focused beam."
+    },
+    {
+     "answer": "Engraving",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Laser engraving"
+     ],
+     "note": "Burns designs into wood, glass or metal."
+    },
+    {
+     "answer": "3D scanner",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "3D scanning"
+     ],
+     "note": "Maps objects by sweeping a laser across them."
+    },
+    {
+     "answer": "Dentist",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Dental laser"
+     ],
+     "note": "Lasers can treat gums and cavities."
+    },
+    {
+     "answer": "LIGO",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Gravitational wave detector"
+     ],
+     "note": "Uses laser beams to detect gravitational waves."
+    },
+    {
+     "answer": "Atomic clock",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Optical clock"
+     ],
+     "note": "The newest optical clocks use lasers to read atoms."
+    },
+    {
+     "answer": "Optical tweezers",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Hold and move single cells with light."
+    },
+    {
+     "answer": "Laser cooling",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Slows atoms to near absolute zero."
+    },
+    {
+     "answer": "Spectroscopy",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Laser spectroscopy"
+     ],
+     "note": "Identifies chemicals from how they absorb light."
+    },
+    {
+     "answer": "Fusion research",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "National Ignition Facility",
+      "NIF",
+      "Laser fusion"
+     ],
+     "note": "192 lasers squeeze a fuel pellet to start fusion."
+    },
+    {
+     "answer": "Lunar laser ranging",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Lasers bounced off mirrors left on the Moon measure its distance to millimetres."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a famous wind or a type of wind.",
+   "answers": [
+    {
+     "answer": "Monsoon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A seasonal wind that brings heavy rains to South Asia."
+    },
+    {
+     "answer": "Trade winds",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Trade wind"
+     ],
+     "note": "Steady easterly winds near the tropics used by sailing ships."
+    },
+    {
+     "answer": "Jet stream",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A fast river of air about 10 km up."
+    },
+    {
+     "answer": "Breeze",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Sea breeze",
+      "Land breeze"
+     ],
+     "note": "Sea breezes blow onshore on sunny afternoons."
+    },
+    {
+     "answer": "Westerlies",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Prevailing westerlies"
+     ],
+     "note": "Blow from the west across mid-latitudes, including Europe."
+    },
+    {
+     "answer": "Föhn",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Foehn",
+      "Fohn"
+     ],
+     "note": "A warm, dry wind on the downwind side of the Alps."
+    },
+    {
+     "answer": "Mistral",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A cold, strong wind blowing down the Rhône valley in France."
+    },
+    {
+     "answer": "Sirocco",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Scirocco"
+     ],
+     "note": "A hot wind from the Sahara toward southern Europe."
+    },
+    {
+     "answer": "Chinook",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Its sudden warmth melts snow fast in the Rockies."
+    },
+    {
+     "answer": "Santa Ana winds",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Santa Ana"
+     ],
+     "note": "Hot, dry winds that worsen wildfires in California."
+    },
+    {
+     "answer": "Polar easterlies",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Cold winds blowing away from the poles."
+    },
+    {
+     "answer": "Roaring Forties",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Strong westerly winds between 40° and 50° south."
+    },
+    {
+     "answer": "Katabatic wind",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Katabatic"
+     ],
+     "note": "Cold air flowing downhill, very strong in Antarctica."
+    },
+    {
+     "answer": "Bise",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A cold northeasterly wind across the Swiss plateau."
+    },
+    {
+     "answer": "Harmattan",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A dry, dusty wind from the Sahara over West Africa."
+    },
+    {
+     "answer": "Haboob",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A wall-like dust storm pushed by thunderstorm winds."
+    },
+    {
+     "answer": "Bora",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A cold, gusty wind on the Adriatic coast."
+    },
+    {
+     "answer": "Tramontane",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Tramontana"
+     ],
+     "note": "A cold north wind in Spain, France and Italy."
+    },
+    {
+     "answer": "Khamsin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A hot, dusty wind in Egypt in spring."
+    },
+    {
+     "answer": "Simoom",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Simoon"
+     ],
+     "note": "A hot, dry desert wind that can cause heatstroke."
+    },
+    {
+     "answer": "Doldrums",
+     "tier": 6,
+     "tag": "C",
+     "aliases": [],
+     "note": "The calm zone near the equator where the wind often drops away."
+    },
+    {
+     "answer": "Etesian winds",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Meltemi",
+      "Etesians"
+     ],
+     "note": "Dry summer winds over the Aegean Sea."
+    },
+    {
+     "answer": "Zonda",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A warm, dry wind on the Argentine side of the Andes."
+    },
+    {
+     "answer": "Pampero",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A cold burst of wind across the Argentine pampas."
+    },
+    {
+     "answer": "Levanter",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "An easterly wind through the Strait of Gibraltar."
+    },
+    {
+     "answer": "Brickfielder",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A hot, dusty wind in southern Australia."
+    },
+    {
+     "answer": "Southerly buster",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A sudden cool change on Australia’s southeast coast."
+    },
+    {
+     "answer": "Williwaw",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A sudden, violent wind that sweeps down mountains to the sea in Alaska and Patagonia."
+    }
+   ]
+  }
+ ]
+}
