@@ -131,7 +131,31 @@ Hyperion|7|||A sponge-like moon that tumbles chaotically.
 Janus|8|||Swaps orbits with Epimetheus every four years.
 Epimetheus|9|||Shares an orbit with Janus — they trade places every four years.
 Pan|9|||A ravioli-shaped moon that sweeps a gap in Saturn’s rings.
-Metis|9|||Jupiter’s innermost moon.`},
+Metis|9|||Jupiter’s innermost moon.
+Pandora|9|||A small shepherd moon that helps keep Saturn’s F ring narrow.
+Prometheus|9|||Shepherds Saturn’s F ring, pulling streamers out of it.
+Atlas|9|||A tiny flying-saucer-shaped moon at the edge of Saturn’s A ring.
+Calypso|9|||Shares an orbit with Tethys, trailing behind it.
+Telesto|9|||Shares Tethys’s orbit, leading the way ahead of it.
+Helene|9|||Shares an orbit with Dione.
+Daphnis|9|||Makes waves in the edges of a gap in Saturn’s rings.
+Thebe|9|||A small inner moon of Jupiter.
+Adrastea|9|||One of Jupiter’s innermost moons, feeding its faint rings.
+Elara|9|||One of Jupiter’s outer irregular moons.
+Larissa|9|||A small, irregular inner moon of Neptune.
+Galatea|9|||A small inner moon of Neptune near its rings.
+Despina|9|||A small inner moon of Neptune.
+Naiad|9|||Neptune’s innermost moon.
+Sycorax|9|||The largest irregular moon of Uranus.
+Caliban|9|||An irregular moon of Uranus on a backwards orbit.
+Cordelia|9|||Uranus’s innermost moon, a shepherd of its rings.
+Ophelia|9|||A shepherd moon of Uranus’s brightest ring.
+Portia|9|||The second-largest inner moon of Uranus.
+Dysnomia|9|||The moon of the dwarf planet Eris.
+Hiʻiaka|9||Hiiaka|The larger moon of the dwarf planet Haumea.
+Namaka|9|||The smaller moon of the dwarf planet Haumea.
+Vanth|9|||The moon of Orcus, a large object beyond Neptune.
+Weywot|9|||The moon of Quaoar, a large object beyond Neptune.`},
   {cat:'Cell Biology',prompt:'Name an organelle found in eukaryotic cells.',a:`Nucleus|1|||Holds most of the cell’s DNA.
 Mitochondrion|1||Mitochondria|Makes most of the cell’s ATP and carries its own small genome.
 Chloroplast|2||Chloroplasts|Captures sunlight for photosynthesis; descended from ancient cyanobacteria.
@@ -166,7 +190,10 @@ Lipid droplet|8|||The cell’s fat store.
 Eyespot|9||Stigma|A light-sensing spot that lets Euglena swim toward light.
 Proteasome|8|||Shreds unwanted proteins.
 Melanosome|9|||Makes and stores the pigment melanin.
-Acrosome|9|||An enzyme-filled cap on sperm for getting into the egg.`},
+Acrosome|9|||An enzyme-filled cap on sperm for getting into the egg.
+Glycosome|9|||A peroxisome-like organelle in trypanosome parasites.
+Plasmodesmata|8||Plasmodesma|Channels through plant cell walls that connect neighbouring cells.
+Tonoplast|9|||The membrane around a plant cell’s central vacuole.`},
   {cat:'Physics',prompt:'Name an SI unit named after a scientist.',a:`Newton|1||N|One newton is roughly the weight of a small apple.
 Watt|1||W|Named for James Watt, who made steam engines far more efficient.
 Volt|2||V|Named after Alessandro Volta, who built the first battery in 1800.
@@ -223,7 +250,12 @@ Serpentinite|8|||A greenish, slippery rock formed when mantle rock meets water.
 Kimberlite|8|||The volcanic rock that carries diamonds up from the mantle.
 Eclogite|9|||A dense red-and-green rock formed deep in subduction zones.
 Migmatite|9|||A partly melted rock with swirling light and dark bands.
-Greywacke|9||Graywacke|A dark, gritty sandstone laid down by underwater avalanches.`}]},
+Greywacke|9||Graywacke|A dark, gritty sandstone laid down by underwater avalanches.
+Chalk|3|||A soft white limestone made of tiny plankton shells, like the White Cliffs of Dover.
+Soapstone|7||Steatite|A soft, soapy-feeling rock used for carvings.
+Dolerite|7||Diabase|A dark igneous rock often found in dykes; Stonehenge’s bluestones are mostly dolerite.
+Ignimbrite|8|||Rock left by a scorching flow of volcanic ash and gas.
+Lava|4|C|Lava rock|Cooled lava becomes volcanic rock such as basalt.`}]},
  {slot:1, questions:[
   {cat:'Chemistry',prompt:'Name a noble gas or a halogen.',a:`Helium|1||He|Spotted in the Sun’s light in 1868, decades before it was found on Earth.
 Chlorine|1||Cl|Used to disinfect drinking water and swimming pools.
@@ -273,7 +305,19 @@ Atrial natriuretic peptide|9||ANP|Released by the heart to lower blood pressure.
 Thymosin|9|||Made by the thymus to help T cells mature.
 Relaxin|9|||Loosens ligaments during pregnancy.
 Adiponectin|9|||A fat-cell hormone that helps the body respond to insulin.
-Inhibin|9|||Damps down the release of FSH.`},
+Inhibin|9|||Damps down the release of FSH.
+Serotonin|3|||Best known as a brain chemical, but most of the body’s serotonin is made in the gut.
+Dopamine|3|||Works as a hormone too: it stops the pituitary releasing prolactin.
+Endorphins|4||Endorphin|The body’s natural painkillers, released during hard exercise.
+GLP-1|6||Glucagon-like peptide-1|A gut hormone that boosts insulin; modern weight-loss drugs copy it.
+Angiotensin|7||Angiotensin II|Narrows blood vessels to raise blood pressure.
+Calcitriol|7||Active vitamin D|The active form of vitamin D, made in the kidneys.
+DHEA|7||Dehydroepiandrosterone|Made by the adrenal glands; levels fall with age.
+GnRH|7||Gonadotropin-releasing hormone|Released by the brain to start puberty.
+TRH|8||Thyrotropin-releasing hormone|The brain’s first signal in the chain that controls the thyroid.
+CRH|8||Corticotropin-releasing hormone|Starts the body’s stress-hormone chain in the brain.
+Renin|8|||Released by the kidneys when blood pressure drops.
+Motilin|9|||A gut hormone that drives the “housekeeping” waves between meals.`},
   {cat:'Ecology',prompt:'Name a biome or major ecosystem type.',a:`Desert|1|||Defined by low rainfall, not heat — Antarctica counts as a desert.
 Tropical rainforest|1||Rainforest;Rain forest|A small slice of Earth’s land, but home to over half of known species.
 Tundra|2|||Its ground holds permafrost that stays frozen all year.
@@ -346,20 +390,20 @@ Delphinus|7|||The dolphin, small but easy to spot.
 Aquila|6|||The eagle, home of Altair.
 Vulpecula|8|||The little fox.
 Sagitta|8|||The arrow, the third-smallest constellation.
-Lupus|7|||The wolf.
+Lupus|7|||The wolf, lying in the Milky Way next to Centaurus.
 Carina|7|||The keel of the ship Argo, home of Canopus.
 Vela|7|||The sails of the ship Argo.
 Puppis|8|||The stern of the ship Argo.
 Eridanus|7|||A long winding river of stars.
 Lepus|7|||The hare, at Orion’s feet.
-Columba|8|||The dove.
+Columba|8|||The dove, said to be Noah’s dove, near Canis Major.
 Hydra|6|||The water snake — the largest constellation of all.
-Corvus|7|||The crow.
-Crater|8|||The cup.
+Corvus|7|||The crow, a neat quadrilateral of four stars in spring.
+Crater|8|||The cup, perched on the back of Hydra the water snake.
 Phoenix|7|||The mythical firebird.
 Tucana|8|||The toucan; home of the Small Magellanic Cloud.
 Pavo|8|||The peacock.
-Musca|8|||The fly.
+Musca|8|||The fly, just south of the Southern Cross.
 Chamaeleon|9|||The chameleon.
 Volans|9|||The flying fish.
 Mensa|9|||Table Mountain — the faintest constellation.
@@ -371,19 +415,19 @@ Norma|9|||The carpenter’s square.
 Circinus|9|||The drawing compass.
 Telescopium|9|||The telescope.
 Horologium|9|||The pendulum clock.
-Caelum|9|||The chisel.
+Caelum|9|||The chisel, one of the faintest constellations.
 Reticulum|9|||The small net — a crosshair in a telescope.
 Octans|9|||The octant; it contains the south celestial pole.
 Lynx|8|||Named because you need a lynx’s eyes to see it.
 Leo Minor|8|||The little lion.
-Lacerta|8|||The lizard.
+Lacerta|8|||The lizard, a faint zigzag between Cygnus and Andromeda.
 Triangulum|7|||The triangle, home of the Triangulum Galaxy.
 Equuleus|9|||The little horse, the second-smallest constellation.
-Indus|9|||The Indian.
-Grus|8|||The crane.
-Ara|8|||The altar.
+Indus|9|||A faint southern constellation added in the 1590s.
+Grus|8|||The crane, a long-necked bird in the southern sky.
+Ara|8|||The altar, a small constellation in the southern Milky Way.
 Serpens|7|||The serpent — the only constellation split in two.
-Scutum|8|||The shield.
+Scutum|8|||The shield, home of the Wild Duck Cluster.
 Coma Berenices|8|||Berenice’s hair.
 Canes Venatici|8|||The hunting dogs; home of the Whirlpool Galaxy.
 Apus|9|||The bird of paradise.
@@ -485,7 +529,8 @@ Van Allen belts|7||Van Allen radiation belts|Doughnuts of trapped radiation arou
 Kármán line|7||Karman line|The conventional edge of space, 100 km up.
 Homosphere|9|||The lower atmosphere, where gases are well mixed.
 Heterosphere|9|||Above about 100 km, where gases separate into layers by weight.
-Low-velocity zone|8|||A soft layer in the upper mantle where seismic waves slow down.`}]},
+Low-velocity zone|8|||A soft layer in the upper mantle where seismic waves slow down.
+Core|1||Earth's core;Earth’s core|Mostly iron and nickel, about the size of Mars.`}]},
  {slot:2, questions:[
   {cat:'Chemistry',prompt:'Name an element named after a person.',a:`Einsteinium|1||Es|First found in the debris of the 1952 “Ivy Mike” hydrogen bomb test.
 Curium|2||Cm|Honours Marie and Pierre Curie; curium-244 powers X-ray spectrometers on Mars rovers.
@@ -568,7 +613,9 @@ Polar bear|6|||Only pregnant females den up for winter.
 European hamster|7||Hamster|A wild hamster that hibernates in its burrow.
 Mourning cloak|9||Mourning cloak butterfly|A butterfly that spends the winter as an adult, frozen in tree bark.
 Tenrec|9||Common tenrec|A Madagascan mammal that can hibernate for months.
-Mountain pygmy possum|9||Pygmy possum|Australia’s only alpine marsupial hibernates under snow.`},
+Mountain pygmy possum|9||Pygmy possum|Australia’s only alpine marsupial hibernates under snow.
+Tortoise|5||Tortoises|Many pet tortoises hibernate for several months in a cool box or burrow.
+Frog|4||Frogs|Many frogs spend winter buried in mud or under logs.`},
   {cat:'Astronomy',prompt:'Name a planet or dwarf planet in our solar system.',a:`Earth|1|||The only planet in English not named after a god.
 Mars|1|||Home to Olympus Mons, the tallest volcano in the solar system.
 Jupiter|1|||More than twice as massive as all the other planets combined.
@@ -582,7 +629,7 @@ Ceres|6|C||The only dwarf planet in the asteroid belt, visited by NASA’s Dawn.
 Eris|7|||Its discovery in 2005 helped trigger Pluto’s reclassification.
 Makemake|9|||Named after the creator god of Rapa Nui (Easter Island).
 Haumea|10|R||Egg-shaped, spins once every four hours, and has a ring.
-Sedna|8|||A distant world with a 11,000-year orbit, widely considered a dwarf planet.
+Sedna|8|||A distant world with an 11,000-year orbit, widely considered a dwarf planet.
 Quaoar|9|||A ringed trans-Neptunian world, often counted as a dwarf planet.
 Gonggong|9|||A distant reddish world widely considered a dwarf planet.
 Orcus|9|||Sometimes called the “anti-Pluto” for its mirror-image orbit.`},
@@ -760,7 +807,10 @@ Temporalis|8|||A fan-shaped chewing muscle on the side of your head.
 Zygomaticus|8||Zygomaticus major|Pulls the corners of your mouth into a smile.
 Frontalis|8|||Raises your eyebrows and wrinkles your forehead.
 Brachioradialis|8|||A forearm muscle that bends your elbow.
-Buccinator|9|||The cheek muscle used for blowing and whistling.`},
+Buccinator|9|||The cheek muscle used for blowing and whistling.
+Orbicularis oris|8|||The ring of muscle around your lips, used for kissing and whistling.
+Gracilis|8|||A long, thin inner-thigh muscle surgeons sometimes borrow for repairs.
+Pelvic floor|6||Pelvic floor muscles|A sling of muscles that supports the bladder and bowel.`},
   {cat:'Ecology',prompt:'Name a decomposer or detritivore.',a:`Earthworm|1||Worm;Earthworms;Worms|Darwin spent decades studying how worms turn over soil.
 Fungus|1||Fungi;Mushroom;Mushrooms;Mould;Mold|Fungi are among the few organisms that can break down wood’s tough lignin.
 Bacteria|1||Bacterium|A teaspoon of healthy soil can hold hundreds of millions of them.
@@ -819,7 +869,15 @@ Hinode|9|||A Japanese-led solar telescope.
 Spektr-RG|9||eROSITA|Its eROSITA telescope mapped the X-ray sky.
 IXPE|9|||Measures the polarisation of X-rays.
 XRISM|9|||A Japanese-led X-ray mission launched in 2023.
-Einstein Probe|9|||A wide-field X-ray telescope launched in 2024.`},
+Einstein Probe|9|||A wide-field X-ray telescope launched in 2024.
+WMAP|7||Wilkinson Microwave Anisotropy Probe|Measured the age of the universe as about 13.8 billion years.
+CoRoT|8||Corot|A French-led telescope that pioneered finding exoplanets from space.
+ROSAT|8||Röntgensatellit|A German X-ray telescope that mapped the X-ray sky in the 1990s.
+IUE|9||International Ultraviolet Explorer|An ultraviolet telescope that worked for almost 19 years.
+Akari|9|||A Japanese infrared telescope that mapped the whole sky.
+Suzaku|9|||A Japanese X-ray observatory launched in 2005.
+AstroSat|9||Astrosat|India’s first dedicated space observatory, launched in 2015.
+FUSE|9||Far Ultraviolet Spectroscopic Explorer|Studied far-ultraviolet light from 1999 to 2007.`},
   {cat:'Cell Biology',prompt:'Name an enzyme.',a:`Amylase|1||Salivary amylase;Ptyalin|Starts digesting starch in your mouth — bread tastes sweeter if you chew it long.
 Pepsin|2|||Works in stomach acid, snipping proteins into pieces.
 Lipase|2||Lipases|Breaks fats into fatty acids and glycerol.
@@ -910,7 +968,24 @@ Kip Thorne|8||Thorne|Helped found LIGO, which detected gravitational waves.
 Freeman Dyson|8||Dyson|Helped build quantum electrodynamics.
 Hideki Yukawa|9||Yukawa|Predicted the pion, a particle that carries the nuclear force.
 Andrea Ghez|9||Ghez|Showed there’s a supermassive black hole at our galaxy’s centre.
-Donna Strickland|9||Strickland|Co-invented a way to make ultra-short, intense laser pulses.`},
+Donna Strickland|9||Strickland|Co-invented a way to make ultra-short, intense laser pulses.
+Wilhelm Röntgen|5||Röntgen;Roentgen;Wilhelm Roentgen|Discovered X-rays and won the first Nobel Prize in Physics, in 1901.
+Pierre Curie|5|||Shared the 1903 Nobel Prize with Marie Curie and Henri Becquerel.
+Henri Becquerel|6||Becquerel|Discovered radioactivity in 1896.
+Neil deGrasse Tyson|4||Neil Tyson;deGrasse Tyson|An astrophysicist and popular science presenter.
+Brian Cox|5|||A particle physicist and TV presenter who worked at CERN.
+Michio Kaku|5||Kaku|A theoretical physicist known for popular books on the future.
+Benjamin Franklin|5||Franklin;Ben Franklin|Showed that lightning is electricity.
+Robert Boyle|6||Boyle|Boyle’s law links the pressure and volume of a gas.
+Christian Doppler|7||Doppler|Explained why a siren’s pitch changes as it passes.
+Daniel Bernoulli|7||Bernoulli|Explained how faster-moving fluids have lower pressure.
+Ernst Mach|7||Mach|The Mach number for speed is named after him.
+Gustav Kirchhoff|8||Kirchhoff|Wrote the rules for electric circuits and studied light spectra.
+Hans Geiger|8||Geiger|Co-invented the Geiger counter.
+Fritz Zwicky|8||Zwicky|A Swiss astrophysicist who first proposed dark matter, in 1933.
+Auguste Piccard|8||Piccard|A Swiss physicist who rode a balloon into the stratosphere in 1931.
+Lisa Randall|8||Randall|A theoretical physicist who studies extra dimensions.
+Carlo Rovelli|8||Rovelli|A physicist known for loop quantum gravity and popular books.`},
   {cat:'Earth Science',prompt:'Name a type of cloud.',a:`Cumulus|1||Cumulus cloud|Puffy fair-weather clouds — a big one holds hundreds of tonnes of water.
 Cirrus|2||Cirrus cloud|Wispy ice-crystal clouds high in the sky.
 Stratus|2||Stratus cloud|Flat grey layers that bring drizzle.
@@ -1100,7 +1175,11 @@ Sadr|8|||The heart of Cygnus the swan.
 Wolf 359|8|||One of the closest stars, a small red dwarf.
 Stephenson 2-18|8|||A contender for the largest known star.
 R136a1|9|||The most massive star known, around 200 times the Sun’s mass.
-Rasalhague|9|||The head of Ophiuchus.`},
+Rasalhague|9|||The head of Ophiuchus.
+TRAPPIST-1|6||Trappist 1|A small red dwarf with seven Earth-sized planets.
+Tabby’s Star|8||Tabby's Star;Tabbys Star;KIC 8462852;Boyajian's Star|Dims in strange, irregular dips that puzzled astronomers.
+Gacrux|8|||The red giant at the top of the Southern Cross.
+Pistol Star|9|||One of the most luminous stars known, hidden behind dust near our galaxy’s centre.`},
   {cat:'Cell Biology',prompt:'Name a scientist famous for cell biology or genetics.',a:`Gregor Mendel|1||Mendel|Bred thousands of pea plants to find the rules of heredity.
 Robert Hooke|2||Hooke|Coined the word “cell” in 1665 after looking at cork.
 James Watson|2||Watson|Co-discovered DNA’s double helix in 1953.
@@ -1139,7 +1218,11 @@ Christian de Duve|9||de Duve|Discovered lysosomes and peroxisomes.
 George Palade|9||Palade|Discovered ribosomes with the electron microscope.
 Har Gobind Khorana|9||Khorana|Helped crack the genetic code.
 Marshall Nirenberg|9||Nirenberg|Cracked the first word of the genetic code.
-Hugo de Vries|9||de Vries|Rediscovered Mendel’s work and coined “mutation.”`},
+Hugo de Vries|9||de Vries|Rediscovered Mendel’s work and coined “mutation.”
+Hans Krebs|7||Krebs|Worked out the Krebs cycle that powers cells.
+Peter Mitchell|9|||Explained how mitochondria use a proton gradient to make ATP.
+Tim Hunt|9|||Discovered cyclins, the proteins that drive the cell cycle.
+Rita Levi-Montalcini|9||Levi-Montalcini|Discovered nerve growth factor.`},
   {cat:'Physics',prompt:'Name a form of energy.',a:`Kinetic energy|1||Kinetic|Double your speed and your kinetic energy quadruples.
 Potential energy|1||Potential|Stored energy waiting to be released.
 Thermal energy|1||Thermal;Heat;Heat energy|The jiggling of atoms and molecules.
@@ -1203,7 +1286,8 @@ Algal bloom|8||Red tide|Explosive algae growth that poisons water.
 Volcanic winter|8|||Cooling after a huge eruption fills the sky with ash.
 Land subsidence|8||Subsidence|Ground sinking as water is pumped from below.
 Jökulhlaup|9||Jokulhlaup;Glacial outburst flood;Glacial lake outburst flood|An Icelandic word for a sudden flood bursting from a glacier.
-Seiche|9|||A standing wave sloshing back and forth in a lake or bay.`}]},
+Seiche|9|||A standing wave sloshing back and forth in a lake or bay.
+Epidemic|6|C|Pandemic|Many disaster agencies count disease outbreaks as natural disasters.`}]},
  {slot:5, questions:[
   {cat:'Chemistry',prompt:'Name a form (allotrope) of carbon.',a:`Diamond|1||Diamonds|Each carbon bonds to four others in a rigid 3D lattice.
 Graphite|1||Pencil lead|Pencil “lead” is graphite mixed with clay.
@@ -1296,7 +1380,12 @@ Saiga antelope|8||Saiga|A big-nosed antelope that roams the Central Asian steppe
 Red knot|8|||A shorebird that flies from the Arctic to the tip of South America.
 Short-tailed shearwater|8||Shearwater|Loops around the whole Pacific every year.
 Spiny lobster|8|||Marches across the seafloor in single-file lines.
-Blackpoll warbler|9|||A tiny songbird that flies nonstop over the Atlantic in autumn.`},
+Blackpoll warbler|9|||A tiny songbird that flies nonstop over the Atlantic in autumn.
+Duck|3||Ducks|Many ducks fly south for the winter in large flocks.
+Emperor penguin|5||Penguin;Penguins|Walks up to 100 km across sea ice to reach its breeding colony.
+Albatross|6||Wandering albatross|Can circle the whole Southern Ocean, barely flapping its wings.
+Cuckoo|6||Common cuckoo|Flies from Europe to central Africa each autumn, travelling alone.
+Osprey|6||Ospreys|Fish hawks that fly between Europe and West Africa.`},
   {cat:'Astronomy',prompt:'Name a crewed space mission or space station.',a:`Apollo 11|1||Apollo XI;Moon landing|The first Moon landing, on 20 July 1969.
 International Space Station|1||ISS;Space station|Continuously crewed since November 2000.
 Apollo 13|2||Apollo XIII|“Houston, we’ve had a problem” — the crew looped the Moon and made it home.
@@ -1447,7 +1536,20 @@ Toba|7||Lake Toba|Its huge eruption about 74,000 years ago left a giant lake.
 Surtsey|8|||An island born from the sea off Iceland in 1963.
 Novarupta|8|||Made the 20th century’s largest eruption, in Alaska in 1912.
 Laki|8|||Its 1783 eruption caused famine across Iceland.
-Mount Unzen|8||Unzen|A Japanese volcano whose 1991 flows were deadly.`}]},
+Mount Unzen|8||Unzen|A Japanese volcano whose 1991 flows were deadly.
+Vulcano|7|||An Italian island volcano that gave us the word “volcano.”
+Mount Kenya|7|||An extinct volcano and Africa’s second-highest mountain.
+Soufrière Hills|7||Soufriere Hills;Montserrat|Its eruptions since 1995 buried Montserrat’s capital, Plymouth.
+Cumbre Vieja|7||La Palma|Its 2021 eruption on La Palma lasted 85 days.
+Fagradalsfjall|7||Reykjanes|Woke up in 2021, starting a run of eruptions near Reykjavík.
+Arenal|7|||A cone-shaped volcano in Costa Rica.
+Nevado del Ruiz|7||Ruiz|Its 1985 mudflows buried the town of Armero.
+Ruapehu|7||Mount Ruapehu|New Zealand’s largest active volcano, with ski fields on its slopes.
+Grímsvötn|8||Grimsvotn|Iceland’s most often erupting volcano, under the Vatnajökull ice cap.
+Klyuchevskaya Sopka|8||Klyuchevskoy|The highest active volcano in Asia, in Kamchatka.
+Mount Aso|8||Aso|Has one of the largest calderas in the world, in Japan.
+Mount Cameroon|8|||One of Africa’s most active volcanoes.
+Villarrica|8|||A Chilean volcano with a lava lake in its crater.`}]},
  {slot:6, questions:[
   {cat:'Chemistry',prompt:'Name a type of chemical bond or intermolecular force.',a:`Covalent bond|1||Covalent|Atoms share pairs of electrons.
 Ionic bond|1||Ionic|One atom hands electrons to another — table salt is held together this way.
@@ -1697,790 +1799,797 @@ Bering Sea|6||Bering|Its shallow neighbour was once a land bridge between Asia a
 Arabian Sea|6||Arabian|Carries the summer monsoon winds toward South Asia.
 Weddell Sea|8||Weddell|Where Shackleton’s ship Endurance sank; its wreck was found in 2022.
 Sargasso Sea|10|R|Sargasso|The only sea with no coastline — it’s bounded by ocean currents in the Atlantic.
-Sea of Japan|6||East Sea|
-East China Sea|6|||
+Sea of Japan|6||East Sea|Lies between Japan, Korea and Russia; its deep water is very cold.
+East China Sea|6|||A shallow sea between China, Korea and Japan.
 Yellow Sea|6|||Named for the sand that colours its water.
 Coral Sea|6|||Home of much of the Great Barrier Reef.
 Tasman Sea|6|||Between Australia and New Zealand.
-Norwegian Sea|6|||
-Irish Sea|6|||
-Adriatic Sea|6||Adriatic|
+Norwegian Sea|6|||Warm Atlantic water flows through it, keeping Norway’s coast ice-free.
+Irish Sea|6|||Separates Ireland from Great Britain.
+Adriatic Sea|6||Adriatic|Lies between Italy and the Balkans; Venice sits at its top.
 Aegean Sea|6||Aegean|Dotted with thousands of Greek islands.
 Aral Sea|6|||A lake that shrank by about 90% after its rivers were diverted.
-Sea of Okhotsk|7||Okhotsk|
+Sea of Okhotsk|7||Okhotsk|The southernmost sea in the world to freeze over in winter.
 Ross Sea|7|||One of the least disturbed ocean ecosystems on Earth.
-Barents Sea|7|||
-Beaufort Sea|7|||
-Labrador Sea|7|||
-Celtic Sea|7|||
-Ionian Sea|7|||
-Tyrrhenian Sea|7|||
-Philippine Sea|7|||
-Java Sea|7|||
-Andaman Sea|7|||
-Greenland Sea|7|||
+Barents Sea|7|||An Arctic sea kept partly ice-free by the warm North Atlantic Current.
+Beaufort Sea|7|||An icy Arctic sea north of Alaska and Canada.
+Labrador Sea|7|||Where surface water sinks, helping drive the global ocean conveyor.
+Celtic Sea|7|||Lies south of Ireland and west of Cornwall.
+Ionian Sea|7|||Holds the deepest point of the Mediterranean, over 5 km down.
+Tyrrhenian Sea|7|||Lies between Italy, Sicily, Sardinia and Corsica.
+Philippine Sea|7|||Its eastern edge holds the Mariana Trench, the deepest place in the ocean.
+Java Sea|7|||A shallow sea between the Indonesian islands of Java and Borneo.
+Andaman Sea|7|||Lies west of Thailand and Myanmar.
+Greenland Sea|7|||One of the places where cold water sinks to the ocean floor.
 Sea of Galilee|7||Lake Tiberias|Despite the name, a freshwater lake — the lowest in the world.
-Kara Sea|8|||
-Laptev Sea|8|||
-Ligurian Sea|8|||
+Kara Sea|8|||An Arctic sea north of Siberia, frozen most of the year.
+Laptev Sea|8|||A Siberian sea where much of the Arctic’s sea ice is born.
+Ligurian Sea|8|||Lies off Genoa and Monaco and is a sanctuary for whales.
 Sea of Marmara|8||Marmara|Connects the Black Sea and the Aegean.
 Sea of Azov|8||Azov|The shallowest sea in the world.
 Salton Sea|8|||A salty lake accidentally created in California in 1905.
-Banda Sea|8|||
-Sulu Sea|8|||
-Scotia Sea|8|||
-Amundsen Sea|8|||
-Chukchi Sea|8|||
-Bismarck Sea|9|||
-Bellingshausen Sea|9|||`}]}
+Banda Sea|8|||A deep sea in eastern Indonesia, home of the old Spice Islands.
+Sulu Sea|8|||Holds the Tubbataha Reefs, a World Heritage Site.
+Scotia Sea|8|||Between South America and Antarctica, rich in krill.
+Amundsen Sea|8|||Its fast-melting glaciers, like Thwaites, are watched closely by scientists.
+Chukchi Sea|8|||An Arctic sea between Alaska and Siberia.
+Bismarck Sea|9|||Lies north of Papua New Guinea.
+Bellingshausen Sea|9|||An Antarctic sea west of the Antarctic Peninsula.
+Gulf of Mexico|4|C|Gulf of America|A large ocean basin bordered by the USA, Mexico and Cuba.
+Gulf of California|7||Sea of Cortez|A narrow sea in Mexico, once called “the world’s aquarium.”
+Wadden Sea|8|||A tidal mudflat sea along the Dutch, German and Danish coasts.
+Salish Sea|8|||The inland sea around Seattle and Vancouver, home to orcas.
+Celebes Sea|8||Sulawesi Sea|A deep sea between the Philippines and Indonesia.
+Timor Sea|8|||Lies between Timor and northern Australia.
+White Sea|8|||An inlet of the Arctic Ocean in northwest Russia.`}]}
 ];
 
 /* ================= EXTRA DAILY PROMPTS =================
    Used only by the built-in daily mix (on days with no days/*.json file), so the mix
    has at least 20 prompts per subject and goes weeks without repeating. */
 const EXTRA = [
-  {cat:'Physics',prompt:'Name a device that turns one form of energy into another.',a:`Light bulb|1||Lamp;Bulb|
-Battery|1|||
-Solar panel|1||Solar cell;Photovoltaic cell|
-Wind turbine|1|||
-Electric motor|2||Motor|
-Generator|2||Dynamo|
-Speaker|2||Loudspeaker|
-Microphone|2|||
-Engine|2||Car engine;Petrol engine|
-Toaster|3|||
-Kettle|3|||
-Microwave|3||Microwave oven|
-Television|3||TV|
-Steam turbine|4||Turbine|
-Fuel cell|4|||
-Thermocouple|5|||
-LED|3||Light-emitting diode|
-Hydroelectric dam|4||Dam|
-Nuclear reactor|4|||
-Candle|3|||
-Hair dryer|4|||
-Electric guitar pickup|6||Pickup|
-Piezoelectric crystal|6||Piezo|
-Peltier cell|7||Peltier element;Thermoelectric cooler|
-Solar water heater|5|||
-Glow stick|5|C||
-Wave power generator|6||Wave energy converter|
+  {cat:'Physics',prompt:'Name a device that turns one form of energy into another.',a:`Light bulb|1||Lamp;Bulb|Turns electrical energy into light — old filament bulbs wasted about 90% as heat.
+Battery|1|||Stores chemical energy and releases it as electricity.
+Solar panel|1||Solar cell;Photovoltaic cell|Turns sunlight directly into electricity using silicon cells.
+Wind turbine|1|||Turns the kinetic energy of moving air into electricity.
+Electric motor|2||Motor|Turns electrical energy into motion using magnets.
+Generator|2||Dynamo|Turns motion into electricity by spinning coils near magnets.
+Speaker|2||Loudspeaker|Turns electrical signals into sound by vibrating a cone.
+Microphone|2|||Turns sound vibrations into electrical signals.
+Engine|2||Car engine;Petrol engine|Burns fuel to turn chemical energy into motion.
+Toaster|3|||Turns electricity into heat using glowing wires.
+Kettle|3|||Turns electrical energy into heat to boil water.
+Microwave|3||Microwave oven|Turns electricity into microwaves that heat the water in food.
+Television|3||TV|Turns electrical signals into light and sound.
+Steam turbine|4||Turbine|Turns the energy of hot, high-pressure steam into spinning motion.
+Fuel cell|4|||Combines hydrogen and oxygen to make electricity, with water as waste.
+Thermocouple|5|||Two different metals joined together make a voltage when heated.
+LED|3||Light-emitting diode|Turns electricity into light far more efficiently than old bulbs.
+Hydroelectric dam|4||Dam|Turns the energy of falling water into electricity.
+Nuclear reactor|4|||Splits atoms to release heat, which drives turbines.
+Candle|3|||Turns the chemical energy in wax into light and heat.
+Hair dryer|4|||Turns electricity into heat and moving air.
+Electric guitar pickup|6||Pickup|Turns the vibration of steel strings into an electrical signal.
+Piezoelectric crystal|6||Piezo|Squeeze it and it makes a voltage — it lights some gas lighters.
+Peltier cell|7||Peltier element;Thermoelectric cooler|Uses electricity to move heat, cooling one side and warming the other.
+Solar water heater|5|||Absorbs sunlight to heat water directly.
+Glow stick|5|C||Turns chemical energy into light without heat.
+Wave power generator|6||Wave energy converter|Captures the up-and-down motion of ocean waves.
 Radioisotope thermoelectric generator|10|R|RTG|Nuclear batteries that power deep-space probes like Voyager.`},
-  {cat:'Physics',prompt:'Name a property or part of a wave.',a:`Wavelength|1|||
-Frequency|1|||
-Amplitude|1|||
-Crest|2||Peak|
-Trough|2|||
-Speed|2||Wave speed;Velocity|
-Period|3||Time period|
-Hertz|4|C||
-Phase|4|||
-Compression|4|||
-Rarefaction|5|||
-Node|5|||
-Antinode|6|||
-Wavefront|5|||
-Pitch|4|||
-Intensity|5|||
-Polarisation|6||Polarization|
-Interference|5|||
-Diffraction|5|||
-Refraction|4|||
-Reflection|3|||
-Harmonic|6||Harmonics;Overtone|
-Doppler shift|6||Doppler effect|
-Wavenumber|8|||
-Group velocity|8|||
-Phase velocity|8|||
-Dispersion|7|||
+  {cat:'Physics',prompt:'Name a property or part of a wave.',a:`Wavelength|1|||The distance from one wave crest to the next.
+Frequency|1|||How many waves pass a point each second, measured in hertz.
+Amplitude|1|||The height of a wave; for sound it sets the loudness.
+Crest|2||Peak|The highest point of a wave.
+Trough|2|||The lowest point of a wave.
+Speed|2||Wave speed;Velocity|Wave speed equals frequency times wavelength.
+Period|3||Time period|The time it takes for one complete wave to pass.
+Hertz|4|C||The unit of frequency: one wave per second.
+Phase|4|||Where a wave is in its cycle at a given moment.
+Compression|4|||Where particles bunch together in a sound wave.
+Rarefaction|5|||Where particles spread apart in a sound wave.
+Node|5|||A point on a standing wave that doesn’t move.
+Antinode|6|||A point on a standing wave that moves the most.
+Wavefront|5|||A line joining points of a wave that are in step.
+Pitch|4|||How high or low a sound seems, set by its frequency.
+Intensity|5|||How much energy a wave carries through an area each second.
+Polarisation|6||Polarization|Light waves vibrating in one direction; polarised sunglasses use it.
+Interference|5|||Two waves adding up or cancelling out where they meet.
+Diffraction|5|||Waves spreading out as they pass through a gap or around an edge.
+Refraction|4|||Waves bending as they change speed between materials.
+Reflection|3|||Waves bouncing off a surface.
+Harmonic|6||Harmonics;Overtone|A frequency that is a whole-number multiple of the lowest one.
+Doppler shift|6||Doppler effect|A change in frequency when the source or listener moves.
+Wavenumber|8|||How many waves fit into a unit of distance.
+Group velocity|8|||The speed at which a group of waves, and its energy, travels.
+Phase velocity|8|||The speed at which a single crest moves.
+Dispersion|7|||Different wavelengths travelling at different speeds, splitting light into colours.
 Coherence|10|R||How steadily waves keep in step — lasers are highly coherent.`},
-  {cat:'Physics',prompt:'Name a good electrical conductor or a good insulator.',a:`Copper|1|||
-Rubber|1|||
-Plastic|1|||
-Metal|1|||
-Silver|2|||
-Gold|2|||
-Aluminium|2||Aluminum|
-Glass|2|||
-Wood|2|||
-Iron|3|||
-Water|3||Salt water|
-Graphite|3||Carbon|
-Ceramic|3||Porcelain|
-Air|3|||
-Paper|4|||
-Steel|3|||
-Cotton|4||Cloth|
-Mercury|5|||
-Diamond|5|||
-Mica|6|||
-Teflon|6||PTFE|
-Graphene|6|||
-Human body|5||Skin|
-Bakelite|7|||
-Vacuum|7|C||
-Sulfur hexafluoride|9||SF6|
-Superconductor|7|||
-Plasma|7|||
+  {cat:'Physics',prompt:'Name a good electrical conductor or a good insulator.',a:`Copper|1|||The standard metal for household wiring because it conducts so well.
+Rubber|1|||A classic insulator used to coat wires and make gloves for electricians.
+Plastic|1|||Most plastics insulate, so they cover wires and plugs.
+Metal|1|||Metals conduct because their electrons can move freely.
+Silver|2|||The best electrical conductor of all metals.
+Gold|2|||Doesn’t corrode, so it plates connectors in electronics.
+Aluminium|2||Aluminum|Light and conductive; used in overhead power lines.
+Glass|2|||An excellent insulator, once used on telegraph poles.
+Wood|2|||Dry wood is an insulator; damp wood conducts a little.
+Iron|3|||Conducts electricity, though not as well as copper.
+Water|3||Salt water|Pure water barely conducts — the salts dissolved in it carry the current.
+Graphite|3||Carbon|A form of carbon that conducts; used in pencils and electrodes.
+Ceramic|3||Porcelain|Ceramic insulators hold up high-voltage power lines.
+Air|3|||Insulates — until lightning rips through it.
+Paper|4|||A good insulator when dry; once used inside cables.
+Steel|3|||Conducts electricity; used in the cores of some power lines.
+Cotton|4||Cloth|Dry cotton insulates; it once wrapped wires.
+Mercury|5|||A metal that conducts while liquid; used in old tilt switches.
+Diamond|5|||An excellent electrical insulator, though it conducts heat superbly.
+Mica|6|||A mineral that insulates and withstands heat, used in toasters.
+Teflon|6||PTFE|An insulator used to coat high-performance wires.
+Graphene|6|||A single layer of carbon that conducts extremely well.
+Human body|5||Skin|Conducts electricity, which is why electric shocks are dangerous.
+Bakelite|7|||An early plastic used for plugs, switches and old phones.
+Vacuum|7|C||Empty space has nothing to carry a current — the ultimate insulator.
+Sulfur hexafluoride|9||SF6|An insulating gas used inside high-voltage switchgear.
+Superconductor|7|||Some materials lose all electrical resistance when very cold.
+Plasma|7|||Hot, charged gas that conducts electricity, as in lightning.
 Ebonite|10|R||Hard rubber once used to insulate early telephones and electrical gear.`},
-  {cat:'Physics',prompt:'Name a state of matter or a change of state.',a:`Solid|1|||
-Liquid|1|||
-Gas|1|||
-Melting|1|||
-Freezing|1|||
-Evaporation|1||Evaporating|
-Condensation|2|||
-Boiling|2|||
-Plasma|2|||
-Sublimation|3|||
-Deposition|4|||
-Vaporisation|4||Vaporization|
-Solidification|4|||
-Bose–Einstein condensate|4||Bose-Einstein condensate;BEC|
-Supercritical fluid|6|||
-Ionisation|6||Ionization|
-Recombination|7|||
-Liquid crystal|6|||
-Superfluid|6|||
-Glass|7|C||
-Fermionic condensate|8|||
-Quark–gluon plasma|7||Quark-gluon plasma|
-Neutron-degenerate matter|9||Degenerate matter|
-Time crystal|8|||
+  {cat:'Physics',prompt:'Name a state of matter or a change of state.',a:`Solid|1|||Particles locked in place, so solids keep their shape.
+Liquid|1|||Particles slide past each other, so liquids take the shape of their container.
+Gas|1|||Particles fly about freely and fill any space.
+Melting|1|||Solid turning to liquid; ice melts at 0 °C.
+Freezing|1|||Liquid turning to solid.
+Evaporation|1||Evaporating|Liquid turning to gas at its surface, even below boiling point.
+Condensation|2|||Gas turning to liquid, like water on a cold window.
+Boiling|2|||Liquid turning to gas throughout, at its boiling point.
+Plasma|2|||Gas so hot its atoms lose electrons; stars are made of it.
+Sublimation|3|||Solid turning straight into gas, like dry ice.
+Deposition|4|||Gas turning straight into solid, like frost.
+Vaporisation|4||Vaporization|Any change from liquid to gas.
+Solidification|4|||Another word for a liquid turning solid.
+Bose–Einstein condensate|4||Bose-Einstein condensate;BEC|Atoms cooled near absolute zero that act as one; first made in 1995.
+Supercritical fluid|6|||Beyond a certain temperature and pressure, liquid and gas become one.
+Ionisation|6||Ionization|Atoms losing or gaining electrons — the step that turns gas into plasma.
+Recombination|7|||Ions and electrons joining back into neutral atoms.
+Liquid crystal|6|||Flows like a liquid but lines up like a crystal — used in LCD screens.
+Superfluid|6|||A liquid that flows with no friction, like helium near absolute zero.
+Glass|7|C||An amorphous solid: rigid like a solid, but disordered like a liquid.
+Fermionic condensate|8|||A cousin of the Bose–Einstein condensate, first made in 2003.
+Quark–gluon plasma|7||Quark-gluon plasma|A soup of quarks and gluons that filled the early universe.
+Neutron-degenerate matter|9||Degenerate matter|Matter crushed so tightly it is mostly neutrons, inside neutron stars.
+Time crystal|8|||A system whose structure repeats in time; first made in 2016–17.
 Supersolid|10|R||A strange state that is both solid and flows without friction, first made in 2019.`},
-  {cat:'Physics',prompt:'Name a type of force.',a:`Gravity|1||Gravitational force;Weight|
-Friction|1|||
-Magnetism|2||Magnetic force|
-Air resistance|2||Drag|
-Push|2|||
-Pull|2|||
-Tension|3|||
-Upthrust|3||Buoyancy|
-Electrostatic force|4||Static electricity;Electric force|
-Normal force|4||Reaction force;Contact force|
-Thrust|3|||
-Lift|4|||
-Centripetal force|4|||
-Strong nuclear force|4||Strong force|
-Weak nuclear force|5||Weak force|
-Electromagnetic force|5|||
-Spring force|5||Elastic force|
-Torque|5|C||
-Centrifugal force|5|C||
-Shear force|6|||
-Compression|5|||
-Coriolis force|6||Coriolis effect|
-Van der Waals force|7||Van der Waals|
-Surface tension|7|||
-Lorentz force|7|||
+  {cat:'Physics',prompt:'Name a type of force.',a:`Gravity|1||Gravitational force;Weight|Pulls everything with mass towards everything else.
+Friction|1|||Resists sliding between surfaces; it lets you walk without slipping.
+Magnetism|2||Magnetic force|Pulls or pushes magnets and some metals.
+Air resistance|2||Drag|Friction from air that slows falling and moving things.
+Push|2|||Any force that moves something away from you.
+Pull|2|||Any force that moves something towards you.
+Tension|3|||The pulling force in a stretched rope or string.
+Upthrust|3||Buoyancy|The upward push from a fluid that makes things float.
+Electrostatic force|4||Static electricity;Electric force|Attraction or repulsion between electric charges.
+Normal force|4||Reaction force;Contact force|The push from a surface holding you up.
+Thrust|3|||The force that drives rockets and planes forward.
+Lift|4|||The upward force on a wing as air flows over it.
+Centripetal force|4|||The inward force that keeps something moving in a circle.
+Strong nuclear force|4||Strong force|The strongest force, binding quarks and atomic nuclei together.
+Weak nuclear force|5||Weak force|Causes some radioactive decay and helps power the Sun.
+Electromagnetic force|5|||Holds atoms together and gives us light, electricity and magnetism.
+Spring force|5||Elastic force|The push or pull from a squashed or stretched spring.
+Torque|5|C||A turning force — what makes a spanner work.
+Centrifugal force|5|C||The outward push you feel when turning — physicists call it a “fictitious” force.
+Shear force|6|||Forces pushing parts of something in opposite directions, like scissors.
+Compression|5|||A squeezing force that pushes material together.
+Coriolis force|6||Coriolis effect|Earth’s spin makes winds and currents curve.
+Van der Waals force|7||Van der Waals|Weak attraction between molecules; it helps geckos stick to walls.
+Surface tension|7|||Pulls a liquid’s surface tight, letting insects walk on water.
+Lorentz force|7|||The push on a charged particle moving through a magnetic field.
 Casimir force|10|R|Casimir effect|Two metal plates in a vacuum are pushed together by empty space itself.`},
-  {cat:'Physics',prompt:'Name a particle accelerator, detector or big physics experiment.',a:`Large Hadron Collider|1||LHC|
-CERN|2|C||
-LIGO|3|||
-ATLAS|3|||
-CMS|4||Compact Muon Solenoid|
-Fermilab|4|||
-Tevatron|5|||
-IceCube|5|||
-Super-Kamiokande|5||Super Kamiokande;Kamiokande|
-ITER|5|||
-SLAC|5|||
-ALICE|5|||
-LHCb|6|||
-Diamond Light Source|6||Diamond|
-Large Electron–Positron Collider|6||LEP;Large Electron-Positron Collider|
-Relativistic Heavy Ion Collider|6||RHIC|
-DUNE|6||Deep Underground Neutrino Experiment|
-Virgo|6|||
-KATRIN|7|||
-Cyclotron|5|||
-European XFEL|7||XFEL|
-Belle II|7|||
-JET|7||Joint European Torus|
-National Ignition Facility|6||NIF|
-SNOLAB|7||Sudbury Neutrino Observatory|
-Borexino|8|||
-Muon g-2|8||g-2|
+  {cat:'Physics',prompt:'Name a particle accelerator, detector or big physics experiment.',a:`Large Hadron Collider|1||LHC|The world’s largest particle collider: a 27 km ring under the Swiss–French border.
+CERN|2|C||The European physics lab near Geneva where the web was invented in 1989.
+LIGO|3|||Detected gravitational waves for the first time, in 2015.
+ATLAS|3|||One of the two detectors at CERN that found the Higgs boson.
+CMS|4||Compact Muon Solenoid|The other big CERN detector that found the Higgs boson.
+Fermilab|4|||America’s top particle physics lab, near Chicago.
+Tevatron|5|||Fermilab’s collider, where the top quark was discovered in 1995.
+IceCube|5|||Detects neutrinos using a cubic kilometre of Antarctic ice.
+Super-Kamiokande|5||Super Kamiokande;Kamiokande|A giant tank of ultra-pure water under a Japanese mountain that detects neutrinos.
+ITER|5|||A giant fusion experiment being built in southern France.
+SLAC|5|||A Californian lab with a 3 km-long particle accelerator.
+ALICE|5|||A CERN detector that studies quark–gluon plasma.
+LHCb|6|||A CERN detector studying why the universe has more matter than antimatter.
+Diamond Light Source|6||Diamond|The UK’s synchrotron, making bright X-rays for research.
+Large Electron–Positron Collider|6||LEP;Large Electron-Positron Collider|CERN’s collider before the LHC, using the same tunnel.
+Relativistic Heavy Ion Collider|6||RHIC|Smashes gold nuclei together in New York.
+DUNE|6||Deep Underground Neutrino Experiment|Will fire neutrinos 1,300 km underground from Illinois to South Dakota.
+Virgo|6|||A gravitational-wave detector near Pisa, Italy.
+KATRIN|7|||Weighs the neutrino using a giant spectrometer in Germany.
+Cyclotron|5|||A spiral particle accelerator invented by Ernest Lawrence in the early 1930s.
+European XFEL|7||XFEL|A 3.4 km X-ray laser in Hamburg that films molecules.
+Belle II|7|||A Japanese detector hunting for new physics in B mesons.
+JET|7||Joint European Torus|A fusion reactor in England that set fusion energy records.
+National Ignition Facility|6||NIF|Used lasers to get more energy out of fusion than went in, in 2022.
+SNOLAB|7||Sudbury Neutrino Observatory|An underground lab 2 km down a Canadian mine.
+Borexino|8|||Measured neutrinos from the Sun’s core, under Italy’s Gran Sasso mountain.
+Muon g-2|8||g-2|Measured how muons wobble in a magnetic field with extreme precision.
 Cockcroft–Walton generator|10|R|Cockcroft-Walton|The accelerator that split the atom artificially for the first time, in 1932.`},
-  {cat:'Physics',prompt:'Name an optical instrument or something that bends or reflects light.',a:`Mirror|1|||
-Lens|1|||
-Glasses|1||Spectacles|
-Telescope|1|||
-Microscope|1|||
-Prism|2|||
-Magnifying glass|2|||
-Camera|2|||
-Binoculars|2|||
-Contact lens|3||Contact lenses|
-Periscope|3|||
-Water|3|||
-Optical fibre|4||Optical fiber;Fibre optic|
-Kaleidoscope|4|||
-Projector|4|||
-Raindrop|4|C|Raindrops|
-Diffraction grating|5|||
-Spectroscope|5||Spectrometer|
-Retroreflector|6||Cat's eye;Cat’s eye|
-Fresnel lens|6|||
-Beam splitter|6|||
-Endoscope|5|||
-Camera obscura|5|||
-Interferometer|6|||
-Sextant|6|||
-Heliostat|7|||
-Gravitational lens|7|C||
-Zoetrope|8|||
+  {cat:'Physics',prompt:'Name an optical instrument or something that bends or reflects light.',a:`Mirror|1|||Reflects light so well you can see an image in it.
+Lens|1|||Curved glass or plastic that bends light to focus it.
+Glasses|1||Spectacles|Lenses that correct short or long sight.
+Telescope|1|||Gathers and focuses light from distant objects.
+Microscope|1|||Uses lenses to magnify tiny things.
+Prism|2|||Splits white light into a rainbow.
+Magnifying glass|2|||A single convex lens that makes things look bigger.
+Camera|2|||Uses a lens to focus an image onto a sensor or film.
+Binoculars|2|||Two telescopes side by side, with prisms to shorten them.
+Contact lens|3||Contact lenses|A thin lens that sits right on your eye.
+Periscope|3|||Uses two mirrors to see over walls or out of submarines.
+Water|3|||Bends light, making a straw look broken in a glass.
+Optical fibre|4||Optical fiber;Fibre optic|Traps light inside by total internal reflection.
+Kaleidoscope|4|||Angled mirrors make repeating patterns.
+Projector|4|||Uses a lens to throw an enlarged image onto a screen.
+Raindrop|4|C|Raindrops|Each drop bends and reflects sunlight to make a rainbow.
+Diffraction grating|5|||Thousands of fine lines split light into colours, like on a CD.
+Spectroscope|5||Spectrometer|Splits light into a spectrum to identify chemicals.
+Retroreflector|6||Cat's eye;Cat’s eye|Sends light straight back where it came from — cat’s eyes on roads use this.
+Fresnel lens|6|||A flat lens of rings, invented for lighthouses.
+Beam splitter|6|||Lets some light through and reflects the rest.
+Endoscope|5|||A flexible tube of optical fibres to see inside the body.
+Camera obscura|5|||A dark room with a pinhole that projects an upside-down image.
+Interferometer|6|||Combines light beams to measure tiny distances.
+Sextant|6|||Uses mirrors to measure the angle of the Sun or stars for navigation.
+Heliostat|7|||A mirror that turns to keep reflecting sunlight onto a target.
+Gravitational lens|7|C||Gravity from a galaxy can bend light like a giant lens.
+Zoetrope|8|||A spinning drum with slits that makes pictures seem to move.
 Nicol prism|10|R||A calcite crystal cut to make polarised light, used in early microscopes.`},
-  {cat:'Physics',prompt:'Name a component of an electric circuit.',a:`Battery|1||Cell|
-Wire|1|||
-Switch|1|||
-Bulb|1||Lamp|
-Resistor|2|||
-Fuse|2|||
-Capacitor|3|||
-LED|3|||
-Motor|3|||
-Diode|3|||
-Transistor|3|||
-Buzzer|3|||
-Ammeter|4|||
-Voltmeter|4|||
-Variable resistor|4||Rheostat;Potentiometer|
-Thermistor|5|||
-LDR|5||Light-dependent resistor|
-Inductor|5||Coil|
-Transformer|5|||
-Relay|5|||
-Circuit breaker|5|||
-Microchip|5||Integrated circuit|
-Earth wire|6||Ground|
-Solder|6|C||
-Oscillator|7|||
-Varistor|7|||
-Memristor|9|||
-Thyristor|8|||
-Crystal oscillator|8|||
+  {cat:'Physics',prompt:'Name a component of an electric circuit.',a:`Battery|1||Cell|Supplies the voltage that pushes current around the circuit.
+Wire|1|||Carries current between components, usually copper.
+Switch|1|||Opens or closes a circuit.
+Bulb|1||Lamp|Glows when current flows through it.
+Resistor|2|||Limits how much current flows.
+Fuse|2|||A thin wire that melts if too much current flows.
+Capacitor|3|||Stores charge and releases it quickly, as in a camera flash.
+LED|3|||A light-emitting diode that only lets current flow one way.
+Motor|3|||Turns electrical energy into movement.
+Diode|3|||Lets current flow in only one direction.
+Transistor|3|||A tiny switch or amplifier; a phone chip holds billions.
+Buzzer|3|||Makes a sound when current flows.
+Ammeter|4|||Measures current, connected in series.
+Voltmeter|4|||Measures voltage, connected in parallel.
+Variable resistor|4||Rheostat;Potentiometer|A resistor you can adjust, like a dimmer switch.
+Thermistor|5|||Its resistance changes with temperature.
+LDR|5||Light-dependent resistor|A light-dependent resistor: its resistance drops in bright light.
+Inductor|5||Coil|A coil that resists changes in current.
+Transformer|5|||Steps voltage up or down using two coils.
+Relay|5|||An electrically operated switch.
+Circuit breaker|5|||A switch that trips off automatically when current gets too high.
+Microchip|5||Integrated circuit|A whole circuit packed onto a sliver of silicon.
+Earth wire|6||Ground|A safety wire that carries stray current safely into the ground.
+Solder|6|C||A low-melting metal used to join components — not a component itself.
+Oscillator|7|||Makes a repeating signal, like a clock tick.
+Varistor|7|||Protects circuits from sudden voltage spikes.
+Memristor|9|||A resistor that remembers how much current has passed through it.
+Thyristor|8|||A heavy-duty electronic switch used in power control.
+Crystal oscillator|8|||A quartz crystal that keeps time in watches and computers.
 Reed switch|10|R||A switch with two metal reeds in glass that snap shut near a magnet.`},
-  {cat:'Physics',prompt:'Name a source of energy.',a:`Solar|1||Sun;Solar power|
-Wind|1||Wind power|
-Coal|1|||
-Oil|1||Petroleum|
-Natural gas|1||Gas|
-Nuclear|1||Nuclear power;Uranium|
-Hydroelectric|2||Hydro;Water|
-Geothermal|2|||
-Wood|2|||
-Tidal|2||Tidal power|
-Biomass|3|||
-Wave power|3||Waves|
-Biofuel|3||Biodiesel|
-Food|3|C||
-Hydrogen|4|||
-Fusion|4||Nuclear fusion|
-Peat|5|||
-Ethanol|5|||
-Biogas|5||Methane|
-Batteries|5|C|Battery|
-Propane|6|||
-Oil shale|6||Shale oil|
-Ocean thermal|7||OTEC|
-Dung|6||Animal dung|
-Osmotic power|9||Blue energy;Salinity gradient power|
-Antimatter|7|C||
-Thorium|7|||
+  {cat:'Physics',prompt:'Name a source of energy.',a:`Solar|1||Sun;Solar power|Sunlight, turned into electricity or heat.
+Wind|1||Wind power|Moving air spins turbines to make electricity.
+Coal|1|||A fossil fuel made from ancient plants.
+Oil|1||Petroleum|A fossil fuel made from ancient marine life.
+Natural gas|1||Gas|A fossil fuel that is mostly methane.
+Nuclear|1||Nuclear power;Uranium|Energy released by splitting uranium atoms.
+Hydroelectric|2||Hydro;Water|Falling water turning turbines.
+Geothermal|2|||Heat from deep inside the Earth; Iceland uses lots of it.
+Wood|2|||The oldest fuel humans have used.
+Tidal|2||Tidal power|Uses the rise and fall of the tides.
+Biomass|3|||Plants and waste burned or turned into fuel.
+Wave power|3||Waves|Captures the motion of ocean waves.
+Biofuel|3||Biodiesel|Fuel made from plants, like ethanol or biodiesel.
+Food|3|C||Your body runs on the chemical energy in food.
+Hydrogen|4|||Burns or powers fuel cells, leaving only water.
+Fusion|4||Nuclear fusion|Joining atoms together, as the Sun does.
+Peat|5|||Partly rotted plants, dug up and burned as fuel.
+Ethanol|5|||An alcohol fuel made from crops like sugar cane.
+Biogas|5||Methane|Methane made by microbes breaking down waste.
+Batteries|5|C|Battery|They store energy rather than produce it.
+Propane|6|||A bottled gas used for barbecues and heaters.
+Oil shale|6||Shale oil|Rock that can be heated to release oil.
+Ocean thermal|7||OTEC|Uses the temperature difference between warm and cold seawater.
+Dung|6||Animal dung|Dried animal dung is burned for cooking in many places.
+Osmotic power|9||Blue energy;Salinity gradient power|Makes electricity where fresh river water meets salty seawater.
+Antimatter|7|C||Would release huge energy — but it costs far more to make than it gives.
+Thorium|7|||A radioactive metal that could fuel future nuclear reactors.
 Space-based solar power|10|R|Space solar power|Collecting sunlight in orbit and beaming it down as microwaves.`},
-  {cat:'Physics',prompt:'Name an optical effect or light phenomenon.',a:`Rainbow|1|||
-Reflection|1|||
-Refraction|1|||
-Shadow|2|||
-Mirage|2|||
-Eclipse|2|||
-Diffraction|3|||
-Aurora|3||Northern lights|
-Dispersion|3|||
-Total internal reflection|4|||
-Scattering|4||Rayleigh scattering|
-Interference|4|||
-Polarisation|4||Polarization|
-Fluorescence|4|||
-Phosphorescence|5|||
-Iridescence|5|||
-Halo|5|||
-Sun dog|6||Parhelion|
-Glory|7|||
-Fata Morgana|7|||
-Bioluminescence|5|||
-Lens flare|5|||
-Chromatic aberration|6|||
-Green flash|6|||
-Cherenkov radiation|7|||
-Brocken spectre|8||Brocken specter|
-Moiré pattern|8||Moire|
-Birefringence|8|||
+  {cat:'Physics',prompt:'Name an optical effect or light phenomenon.',a:`Rainbow|1|||Sunlight bent and reflected inside raindrops.
+Reflection|1|||Light bouncing off a surface.
+Refraction|1|||Light bending as it passes between materials.
+Shadow|2|||Forms where an object blocks light.
+Mirage|2|||Hot air bends light, making “water” appear on hot roads.
+Eclipse|2|||One body moving into another’s shadow.
+Diffraction|3|||Light spreading as it passes edges or tiny gaps.
+Aurora|3||Northern lights|Glowing curtains of light made by solar particles hitting the air.
+Dispersion|3|||White light splitting into its colours.
+Total internal reflection|4|||Light trapped inside glass or water; it makes diamonds sparkle.
+Scattering|4||Rayleigh scattering|Air scatters blue light most, which is why the sky is blue.
+Interference|4|||Light waves adding up or cancelling, as in soap bubble colours.
+Polarisation|4||Polarization|Light vibrating in one direction; polarised sunglasses cut glare.
+Fluorescence|4|||Glowing while lit by UV light.
+Phosphorescence|5|||Glowing on after the light is switched off.
+Iridescence|5|||Colours that shift with viewing angle, like on a butterfly wing.
+Halo|5|||A ring around the Sun or Moon made by ice crystals.
+Sun dog|6||Parhelion|Bright spots either side of the Sun, made by ice crystals.
+Glory|7|||Coloured rings around your shadow on a cloud below you.
+Fata Morgana|7|||A complex mirage that makes ships appear to float.
+Bioluminescence|5|||Light made by living things, like fireflies.
+Lens flare|5|||Bright streaks from light bouncing inside a camera lens.
+Chromatic aberration|6|||Coloured fringes caused by a lens bending colours differently.
+Green flash|6|||A brief green spot as the Sun sets over the sea.
+Cherenkov radiation|7|||Blue glow when particles outrun light in water.
+Brocken spectre|8||Brocken specter|Your giant shadow cast on mist, often with a glory around it.
+Moiré pattern|8||Moire|Wavy patterns when two fine grids overlap.
+Birefringence|8|||Some crystals split light into two, making double images.
 Novaya Zemlya effect|10|R||A polar mirage that makes the Sun appear before it has actually risen.`},
-  {cat:'Physics',prompt:'Name something that is magnetic or uses magnets.',a:`Fridge magnet|1||Magnet|
-Compass|1|||
-Iron|1|||
-Earth|2|||
-Electric motor|2||Motor|
-Speaker|2||Loudspeaker|
-MRI scanner|2||MRI|
-Nickel|3|||
-Cobalt|3|||
-Hard drive|3|||
-Credit card|3||Magnetic stripe|
-Generator|3|||
-Maglev train|3||Maglev|
-Steel|3|||
-Electromagnet|3|||
-Scrapyard crane|4||Crane|
-Headphones|4|||
-Microwave oven|5|||
-Induction hob|5||Induction cooker|
-Lodestone|5||Magnetite|
-Cassette tape|5|||
-Neodymium|5|||
-Particle accelerator|6|||
-Sun|6|||
-Magnetar|6|||
-Pigeons|7||Birds|
-Magnetotactic bacteria|8|||
-Ferrofluid|7|||
-Gadolinium|8|||
+  {cat:'Physics',prompt:'Name something that is magnetic or uses magnets.',a:`Fridge magnet|1||Magnet|A permanent magnet; many use flexible strips with alternating poles.
+Compass|1|||A magnetised needle that lines up with Earth’s magnetic field.
+Iron|1|||The classic magnetic metal.
+Earth|2|||Its liquid iron outer core makes a giant magnetic field.
+Electric motor|2||Motor|Magnets and electric currents push against each other to spin it.
+Speaker|2||Loudspeaker|A magnet and coil turn electrical signals into sound.
+MRI scanner|2||MRI|Uses a magnet tens of thousands of times stronger than Earth’s field.
+Nickel|3|||One of the few metals that is magnetic at room temperature.
+Cobalt|3|||A magnetic metal used in strong permanent magnets.
+Hard drive|3|||Stores data as tiny magnetised regions on a spinning disc.
+Credit card|3||Magnetic stripe|The black stripe on the back is magnetic.
+Generator|3|||Spins coils near magnets to make electricity.
+Maglev train|3||Maglev|Floats above the track on magnets — the fastest reach over 600 km/h.
+Steel|3|||Most steels are magnetic, though some stainless steels aren’t.
+Electromagnet|3|||A coil of wire that becomes a magnet when current flows.
+Scrapyard crane|4||Crane|Uses a huge electromagnet to lift cars.
+Headphones|4|||Tiny magnets and coils make the sound.
+Microwave oven|5|||Its magnetron uses magnets to make microwaves.
+Induction hob|5||Induction cooker|A changing magnetic field heats the pan directly.
+Lodestone|5||Magnetite|A naturally magnetised rock, used in the first compasses.
+Cassette tape|5|||Stores sound on magnetised tape.
+Neodymium|5|||Makes the strongest permanent magnets you can buy.
+Particle accelerator|6|||Powerful magnets steer and focus particle beams.
+Sun|6|||Its tangled magnetic field causes sunspots and solar flares.
+Magnetar|6|||A neutron star with the strongest magnetic fields known.
+Pigeons|7||Birds|Homing pigeons may sense Earth’s magnetic field to navigate.
+Magnetotactic bacteria|8|||Bacteria that grow tiny magnet crystals to steer by.
+Ferrofluid|7|||A liquid full of magnetic particles that forms spikes near a magnet.
+Gadolinium|8|||Magnetic only below about 20 °C — it switches with temperature.
 Mu-metal|10|R||A nickel-iron alloy used to shield sensitive equipment from magnetic fields.`},
-  {cat:'Physics',prompt:'Name a famous thought experiment or paradox in physics.',a:`Schrödinger’s cat|1||Schrodinger's cat;Schrödinger's cat|
-Twin paradox|2|||
-Grandfather paradox|2|||
-Maxwell’s demon|3||Maxwell's demon|
-Newton’s cannonball|4||Newton's cannonball|
-Zeno’s paradoxes|4||Zeno's paradox;Zeno's paradoxes|
-Fermi paradox|3|||
-Olbers’ paradox|5||Olbers' paradox;Olbers paradox|
-Ladder paradox|5||Barn-pole paradox|
-EPR paradox|5||Einstein–Podolsky–Rosen|
-Einstein’s elevator|5||Einstein's elevator|
-Galileo’s falling bodies|5||Leaning Tower of Pisa|
-Quantum suicide|6|||
-Wigner’s friend|6||Wigner's friend|
-Bootstrap paradox|5|||
-Black hole information paradox|6||Information paradox|
-Bell’s spaceship paradox|7||Bell's spaceship paradox|
-Laplace’s demon|7||Laplace's demon|
-Boltzmann brain|7|||
-Heisenberg’s microscope|7||Heisenberg's microscope|
-Ehrenfest paradox|8|||
-Feynman’s sprinkler|8||Feynman's sprinkler|
-Mpemba effect|7|C||
-Gibbs paradox|8|||
-Brownian ratchet|8||Feynman ratchet|
+  {cat:'Physics',prompt:'Name a famous thought experiment or paradox in physics.',a:`Schrödinger’s cat|1||Schrodinger's cat;Schrödinger's cat|A cat in a box both alive and dead, to show how odd quantum physics is.
+Twin paradox|2|||A space-travelling twin comes home younger than the one who stayed.
+Grandfather paradox|2|||What happens if you go back in time and stop your own birth?
+Maxwell’s demon|3||Maxwell's demon|An imagined being that seems to beat the second law of thermodynamics.
+Newton’s cannonball|4||Newton's cannonball|A cannonball fired fast enough would fall around Earth forever — an orbit.
+Zeno’s paradoxes|4||Zeno's paradox;Zeno's paradoxes|Ancient puzzles claiming that motion is impossible.
+Fermi paradox|3|||If aliens are likely, where is everybody?
+Olbers’ paradox|5||Olbers' paradox;Olbers paradox|If the universe is endless, why is the night sky dark?
+Ladder paradox|5||Barn-pole paradox|A ladder that seems both to fit and not fit in a barn, thanks to relativity.
+EPR paradox|5||Einstein–Podolsky–Rosen|Einstein’s challenge to quantum entanglement, published in 1935.
+Einstein’s elevator|5||Einstein's elevator|You can’t tell gravity from acceleration in a closed lift.
+Galileo’s falling bodies|5||Leaning Tower of Pisa|Tie a heavy and a light ball together: should they fall faster or slower?
+Quantum suicide|6|||A grim thought experiment about the many-worlds idea.
+Wigner’s friend|6||Wigner's friend|Two observers disagree about whether a quantum measurement has happened.
+Bootstrap paradox|5|||An object or idea with no origin, looping through time.
+Black hole information paradox|6||Information paradox|Does information vanish when a black hole evaporates?
+Bell’s spaceship paradox|7||Bell's spaceship paradox|Does a string between two accelerating spaceships snap?
+Laplace’s demon|7||Laplace's demon|A being who knows every atom could predict the whole future.
+Boltzmann brain|7|||A self-aware brain popping out of random chaos.
+Heisenberg’s microscope|7||Heisenberg's microscope|Shows why measuring position disturbs momentum.
+Ehrenfest paradox|8|||A spinning disc puzzles relativity about its circumference.
+Feynman’s sprinkler|8||Feynman's sprinkler|Which way does a lawn sprinkler turn if it sucks water in?
+Mpemba effect|7|C||The claim that hot water can freeze faster than cold.
+Gibbs paradox|8|||A puzzle about entropy when mixing identical gases.
+Brownian ratchet|8||Feynman ratchet|Why random jiggling can’t power a machine for free.
 Stevin’s wreath of spheres|10|R|Stevin's wreath;Clootcransbewijs|A 1586 proof using a loop of balls on a triangle to show perpetual motion is impossible.`},
-  {cat:'Physics',prompt:'Name a physical quantity you can measure.',a:`Mass|1|||
-Length|1||Distance|
-Time|1|||
-Temperature|1|||
-Speed|1|||
-Volume|2|||
-Weight|2|||
-Force|2|||
-Energy|2|||
-Velocity|2|||
-Acceleration|3|||
-Pressure|3|||
-Power|3|||
-Current|3||Electric current|
-Voltage|3||Potential difference|
-Density|3|||
-Resistance|4|||
-Momentum|4|||
-Frequency|4|||
-Charge|5||Electric charge|
-Luminosity|6||Brightness|
-Work|5|||
-Torque|6|||
-Viscosity|6|||
-Entropy|6|||
-Capacitance|7|||
-Inductance|8|||
-Magnetic flux|8|||
-Angular momentum|6|||
-Impulse|7|||
-Luminous intensity|8|||
-Jerk|9|||
+  {cat:'Physics',prompt:'Name a physical quantity you can measure.',a:`Mass|1|||How much matter something has, measured in kilograms.
+Length|1||Distance|How long something is, measured in metres.
+Time|1|||Measured in seconds, defined by caesium atoms.
+Temperature|1|||How hot or cold something is, in kelvin or degrees.
+Speed|1|||How fast something moves: distance divided by time.
+Volume|2|||How much space something takes up.
+Weight|2|||The force of gravity on a mass, measured in newtons.
+Force|2|||A push or pull, measured in newtons.
+Energy|2|||The ability to do work, measured in joules.
+Velocity|2|||Speed in a given direction.
+Acceleration|3|||How quickly velocity changes.
+Pressure|3|||Force spread over an area, measured in pascals.
+Power|3|||How quickly energy is used, measured in watts.
+Current|3||Electric current|The flow of electric charge, measured in amps.
+Voltage|3||Potential difference|The push that drives current, measured in volts.
+Density|3|||Mass per unit volume — why oil floats on water.
+Resistance|4|||How much something opposes current, measured in ohms.
+Momentum|4|||Mass times velocity.
+Frequency|4|||How often something repeats each second, in hertz.
+Charge|5||Electric charge|Measured in coulombs; electrons carry negative charge.
+Luminosity|6||Brightness|The total power a star gives off as light.
+Work|5|||Energy transferred by a force moving something.
+Torque|6|||A turning force, measured in newton-metres.
+Viscosity|6|||How thick or runny a liquid is.
+Entropy|6|||A measure of disorder, which always tends to increase.
+Capacitance|7|||How much charge something can store, measured in farads.
+Inductance|8|||How a coil resists changes in current, measured in henries.
+Magnetic flux|8|||The amount of magnetic field passing through an area, in webers.
+Angular momentum|6|||Why spinning skaters speed up when they pull their arms in.
+Impulse|7|||Force times the time it acts for.
+Luminous intensity|8|||Brightness in a direction, measured in candelas.
+Jerk|9|||How quickly acceleration changes — yes, that’s its real name.
 Absement|10|R||Displacement added up over time — used to describe how some musical instruments respond.`},
-  {cat:'Ecology',prompt:'Name an apex predator.',a:`Lion|1|||
-Tiger|1|||
-Great white shark|1||Shark;White shark|
-Orca|1||Killer whale|
-Polar bear|2|||
-Wolf|2||Grey wolf;Gray wolf|
-Crocodile|2||Saltwater crocodile|
-Eagle|2||Bald eagle;Golden eagle|
-Grizzly bear|3||Brown bear|
-Jaguar|3|||
-Leopard|3|||
-Komodo dragon|3|||
-Snow leopard|4|||
-Alligator|4|||
-Cougar|4||Puma;Mountain lion|
-Harpy eagle|5|||
-Human|4|C|Humans|
-Leopard seal|5|||
-Tiger shark|5|||
-Anaconda|5|||
-Hyena|5|||
-Dingo|6|||
-Eurasian lynx|6||Lynx|
-Sperm whale|6|||
-Crowned eagle|7|||
-Giant otter|7|||
-Fossa|8|||
-Lake Malawi cichlid|9|||
+  {cat:'Ecology',prompt:'Name an apex predator.',a:`Lion|1|||Lions hunt in groups, mostly the females.
+Tiger|1|||The largest wild cat, hunting alone at night.
+Great white shark|1||Shark;White shark|Can sense a drop of blood in a huge volume of water.
+Orca|1||Killer whale|Hunts sharks, seals and even whales, in family pods.
+Polar bear|2|||The largest land carnivore, hunting seals on sea ice.
+Wolf|2||Grey wolf;Gray wolf|Hunts in packs and can take down animals much larger than itself.
+Crocodile|2||Saltwater crocodile|Saltwater crocodiles are the largest living reptiles.
+Eagle|2||Bald eagle;Golden eagle|Large eagles sit at the top of many food chains.
+Grizzly bear|3||Brown bear|A huge omnivore that also fishes for salmon.
+Jaguar|3|||Has the strongest bite for its size of any big cat.
+Leopard|3|||Hauls its prey up into trees to keep it from lions.
+Komodo dragon|3|||The largest lizard, with a venomous bite.
+Snow leopard|4|||Hunts wild sheep and goats on steep mountain slopes.
+Alligator|4|||Top predator of the swamps of the southern US.
+Cougar|4||Puma;Mountain lion|A big cat ranging from Canada to the Andes.
+Harpy eagle|5|||Snatches monkeys and sloths from rainforest trees.
+Human|4|C|Humans|Some scientists call humans a “super-predator.”
+Leopard seal|5|||Hunts penguins and other seals in Antarctica.
+Tiger shark|5|||Eats almost anything, earning the nickname “garbage can of the sea.”
+Anaconda|5|||A huge snake that ambushes prey in South American rivers.
+Hyena|5|||Spotted hyenas hunt most of their own food.
+Dingo|6|||Australia’s largest land predator.
+Eurasian lynx|6||Lynx|The top predator in many European forests, including Swiss ones.
+Sperm whale|6|||Dives over 1 km deep to hunt squid.
+Crowned eagle|7|||Powerful enough to catch small antelope in African forests.
+Giant otter|7|||Groups of these otters can chase off caimans.
+Fossa|8|||Madagascar’s top predator, a cat-like hunter of lemurs.
+Lake Malawi cichlid|9|||Some big cichlids are the top predators of their lake.
 Haast’s eagle|10|R|Haast's eagle|An extinct giant eagle of New Zealand that hunted moa ten times its weight.`},
-  {cat:'Ecology',prompt:'Name an endangered animal.',a:`Tiger|1|||
-Giant panda|1||Panda|
-Orangutan|1|||
-Rhino|1||Rhinoceros;Black rhino|
-Elephant|2||African elephant;Asian elephant|
-Gorilla|2||Mountain gorilla|
-Snow leopard|2|||
-Sea turtle|2||Hawksbill turtle;Green turtle|
-Blue whale|3|||
-Polar bear|3|||
-Red panda|3|||
-Chimpanzee|3|||
-Amur leopard|4|||
-Axolotl|4|||
-Vaquita|4|||
-Pangolin|4|||
-Kakapo|5|||
-Bonobo|5|||
-Sumatran rhino|5|||
-Hawaiian monk seal|6||Monk seal|
-Saola|6|||
-Javan rhino|5|||
-Black-footed ferret|6|||
-Northern white rhino|5|||
-Philippine eagle|6|||
-Ethiopian wolf|7|||
-Hirola|8|||
-Angelshark|8||Angel shark|
+  {cat:'Ecology',prompt:'Name an endangered animal.',a:`Tiger|1|||Fewer than 6,000 remain in the wild.
+Giant panda|1||Panda|Moved from “endangered” to “vulnerable” in 2016 thanks to conservation.
+Orangutan|1|||All three species are critically endangered by forest loss.
+Rhino|1||Rhinoceros;Black rhino|Poached for their horns, which are made of keratin like our nails.
+Elephant|2||African elephant;Asian elephant|Threatened by poaching for ivory and habitat loss.
+Gorilla|2||Mountain gorilla|Mountain gorillas have slowly recovered thanks to protection.
+Snow leopard|2|||Only a few thousand live in Central Asia’s mountains.
+Sea turtle|2||Hawksbill turtle;Green turtle|Most sea turtle species are threatened.
+Blue whale|3|||Hunted almost to extinction in the 20th century.
+Polar bear|3|||Threatened as Arctic sea ice melts.
+Red panda|3|||Lives in Himalayan forests that are being cut down.
+Chimpanzee|3|||Our closest living relative is endangered.
+Amur leopard|4|||One of the rarest big cats, living in Russia’s Far East.
+Axolotl|4|||Almost extinct in the wild, in the canals of Mexico City.
+Vaquita|4|||The world’s rarest marine mammal; only about ten may remain.
+Pangolin|4|||Thought to be the most trafficked mammal in the world.
+Kakapo|5|||A flightless parrot from New Zealand; every bird is named.
+Bonobo|5|||Found only in the forests of the Democratic Republic of the Congo.
+Sumatran rhino|5|||The smallest rhino, with fewer than 50 left.
+Hawaiian monk seal|6||Monk seal|One of the most endangered seals.
+Saola|6|||A forest ox so rare it’s been called the Asian unicorn.
+Javan rhino|5|||Only about 50–80 survive, in one national park in Java.
+Black-footed ferret|6|||Once thought extinct, now recovering in the US.
+Northern white rhino|5|||Only two are left, both female.
+Philippine eagle|6|||One of the largest eagles, with only a few hundred pairs.
+Ethiopian wolf|7|||Africa’s rarest carnivore.
+Hirola|8|||The world’s most endangered antelope.
+Angelshark|8||Angel shark|A flat shark once common in Europe, now critically endangered.
 Lord Howe Island stick insect|10|R|Tree lobster|A huge insect thought extinct for 80 years, then found on a single sea stack.`},
-  {cat:'Ecology',prompt:'Name an animal that lives on a coral reef.',a:`Clownfish|1|||
-Shark|1||Reef shark|
-Sea turtle|1||Turtle|
-Octopus|2|||
-Parrotfish|2|||
-Starfish|2||Sea star|
-Moray eel|2||Eel|
-Jellyfish|3|||
-Sea urchin|3|||
-Seahorse|3|||
-Stingray|3||Ray|
-Lobster|3|||
-Crab|3|||
-Angelfish|3|||
-Pufferfish|3|||
-Coral|4|C||
-Sea anemone|4||Anemone|
-Lionfish|4|||
-Manta ray|4|||
-Grouper|4|||
-Butterflyfish|4|||
-Sea cucumber|5|||
-Giant clam|5|||
-Cuttlefish|5|||
-Mantis shrimp|5|||
-Cleaner wrasse|6||Wrasse|
-Crown-of-thorns starfish|6|||
-Sponge|5|||
-Nudibranch|6||Sea slug|
-Christmas tree worm|7|||
-Pistol shrimp|7|||
-Bobbit worm|8|||
-Wobbegong|8|||
+  {cat:'Ecology',prompt:'Name an animal that lives on a coral reef.',a:`Clownfish|1|||Lives safely among the stinging tentacles of sea anemones.
+Shark|1||Reef shark|Reef sharks patrol coral reefs for fish.
+Sea turtle|1||Turtle|Hawksbill turtles eat sponges on reefs.
+Octopus|2|||Hides in reef crevices and changes colour in an instant.
+Parrotfish|2|||Grinds up coral, turning it into white sand.
+Starfish|2||Sea star|Can regrow lost arms.
+Moray eel|2||Eel|Has a second set of jaws in its throat.
+Jellyfish|3|||Drifts over reefs; some host algae like corals do.
+Sea urchin|3|||Grazes algae off reefs with five teeth.
+Seahorse|3|||The male carries the eggs in a pouch.
+Stingray|3||Ray|Hides in the sand near reefs.
+Lobster|3|||Spiny lobsters shelter in reef crevices by day.
+Crab|3|||Many crabs live among the branches of coral.
+Angelfish|3|||Colourful reef fish that often swim in pairs.
+Pufferfish|3|||Inflates into a spiky ball when threatened.
+Coral|4|C||Corals are animals — tiny polyps that build the reef.
+Sea anemone|4||Anemone|A stinging animal that shelters clownfish.
+Lionfish|4|||Venomous spines; it has invaded Caribbean reefs.
+Manta ray|4|||Visits reef “cleaning stations” to have parasites removed.
+Grouper|4|||Some groupers hunt together with moray eels.
+Butterflyfish|4|||Has a fake eyespot near its tail to confuse predators.
+Sea cucumber|5|||Cleans the sand by eating it.
+Giant clam|5|||Can live over 100 years and weigh over 200 kg.
+Cuttlefish|5|||A master of camouflage with a W-shaped pupil.
+Mantis shrimp|5|||Punches with the speed of a bullet.
+Cleaner wrasse|6||Wrasse|Eats parasites off bigger fish at cleaning stations.
+Crown-of-thorns starfish|6|||Eats coral; outbreaks can damage whole reefs.
+Sponge|5|||One of the simplest animals, filtering water for food.
+Nudibranch|6||Sea slug|A brightly coloured sea slug.
+Christmas tree worm|7|||Its spiral plumes look like little Christmas trees.
+Pistol shrimp|7|||Snaps its claw so fast it makes a bubble that stuns prey.
+Bobbit worm|8|||Hides in sand and ambushes fish with snapping jaws.
+Wobbegong|8|||A carpet shark camouflaged on the reef floor.
 Pearlfish|10|R||A slender fish that hides inside a sea cucumber’s bottom.`},
-  {cat:'Ecology',prompt:'Name a carnivorous plant.',a:`Venus flytrap|1||Flytrap|
-Pitcher plant|1|||
-Sundew|2||Drosera|
-Bladderwort|4||Utricularia|
-Butterwort|4||Pinguicula|
-Nepenthes|4||Tropical pitcher plant|
-Sarracenia|5||Trumpet pitcher|
-Cobra lily|5||Darlingtonia|
-Waterwheel plant|6||Aldrovanda|
-Rainbow plant|7||Byblis|
-Albany pitcher plant|7||Cephalotus|
-Sun pitcher|7||Heliamphora|
-Corkscrew plant|8||Genlisea|
-Dewy pine|8||Drosophyllum|
-Triphyophyllum|9|||
-Nepenthes rajah|7||Rajah pitcher|
-Roridula|9|||
-Pygmy sundew|7|||
-Brocchinia|9|||
+  {cat:'Ecology',prompt:'Name a carnivorous plant.',a:`Venus flytrap|1||Flytrap|Snaps shut when trigger hairs are touched twice in about 20 seconds.
+Pitcher plant|1|||Traps insects in a slippery, fluid-filled pitcher.
+Sundew|2||Drosera|Catches insects on sticky, glistening tentacles.
+Bladderwort|4||Utricularia|Sucks prey into underwater bladders in a millisecond.
+Butterwort|4||Pinguicula|Catches gnats on its greasy leaves.
+Nepenthes|4||Tropical pitcher plant|Tropical pitchers; some are big enough to catch small rodents.
+Sarracenia|5||Trumpet pitcher|North American trumpet pitchers.
+Cobra lily|5||Darlingtonia|A pitcher plant shaped like a rearing cobra.
+Waterwheel plant|6||Aldrovanda|An aquatic snap-trap, like an underwater flytrap.
+Rainbow plant|7||Byblis|Sticky Australian leaves that shine like a rainbow.
+Albany pitcher plant|7||Cephalotus|A small pitcher plant from southwest Australia.
+Sun pitcher|7||Heliamphora|Grows on the flat-topped mountains of South America.
+Corkscrew plant|8||Genlisea|Traps tiny soil organisms in twisted underground leaves.
+Dewy pine|8||Drosophyllum|A sticky plant from Spain and Portugal.
+Triphyophyllum|9|||A tropical liana that is carnivorous only part of its life.
+Nepenthes rajah|7||Rajah pitcher|One of the largest pitcher plants, from Borneo.
+Roridula|9|||Its sticky leaves trap insects that bugs then eat for it.
+Pygmy sundew|7|||A tiny sundew only a centimetre or two across.
+Brocchinia|9|||A bromeliad that traps insects in its water-filled leaves.
 Philcoxia|10|R||A Brazilian plant that traps worms on sticky leaves buried under sand.`},
-  {cat:'Ecology',prompt:'Name an animal that uses camouflage.',a:`Chameleon|1|||
-Octopus|1|||
-Stick insect|1||Stick insects|
-Leaf insect|2|||
-Zebra|2|||
-Tiger|2|||
-Snowshoe hare|3||Arctic hare|
-Arctic fox|2|||
-Cuttlefish|3|||
-Owl|3|||
-Flounder|3||Flatfish|
-Peppered moth|3||Moth|
-Stonefish|4|||
-Leafy seadragon|4|||
-Polar bear|3|||
-Frog|3||Tree frog|
-Snake|3|||
-Leopard|3|||
-Gecko|4||Leaf-tailed gecko|
-Mantis|4||Orchid mantis|
-Ptarmigan|5|||
-Frogmouth|5||Tawny frogmouth|
-Nightjar|5|||
-Katydid|5|||
-Pygmy seahorse|6|||
-Potoo|6|||
-Mimic octopus|6|||
-Decorator crab|6|||
-Leaf-mimic katydid|7|||
-Crab spider|7|||
-Glasswing butterfly|7|||
-Satanic leaf-tailed gecko|8|||
-Lichen katydid|8|||
-Wobbegong|8|||
+  {cat:'Ecology',prompt:'Name an animal that uses camouflage.',a:`Chameleon|1|||Changes colour, mostly for signalling and temperature.
+Octopus|1|||Changes colour and skin texture in a fraction of a second.
+Stick insect|1||Stick insects|Looks just like a twig.
+Leaf insect|2|||Looks just like a leaf, even down to fake bite marks.
+Zebra|2|||Stripes may confuse predators and biting flies.
+Tiger|2|||Stripes break up its outline in tall grass.
+Snowshoe hare|3||Arctic hare|Turns white in winter and brown in summer.
+Arctic fox|2|||White in winter, brown or grey in summer.
+Cuttlefish|3|||Can match the colours and patterns of the seabed.
+Owl|3|||Many owls look like tree bark when roosting.
+Flounder|3||Flatfish|A flatfish that changes colour to match the sea floor.
+Peppered moth|3||Moth|Darker moths became common when soot blackened trees.
+Stonefish|4|||Looks like a rock — and is the most venomous fish.
+Leafy seadragon|4|||Covered in leaf-like flaps, it looks like drifting seaweed.
+Polar bear|3|||White fur helps it blend into the snow.
+Frog|3||Tree frog|Many frogs match leaves or bark.
+Snake|3|||Many snakes blend into leaf litter or branches.
+Leopard|3|||Its spots blend with dappled shade.
+Gecko|4||Leaf-tailed gecko|Leaf-tailed geckos are almost invisible on bark.
+Mantis|4||Orchid mantis|Orchid mantises look like flowers.
+Ptarmigan|5|||Turns white in winter.
+Frogmouth|5||Tawny frogmouth|Sits still and looks like a broken branch.
+Nightjar|5|||Its mottled feathers match the ground where it nests.
+Katydid|5|||Many look exactly like leaves.
+Pygmy seahorse|6|||Matches the colour and bumps of its sea fan.
+Potoo|6|||Freezes and looks like a dead branch stump.
+Mimic octopus|6|||Impersonates other animals, like lionfish and sea snakes.
+Decorator crab|6|||Sticks bits of seaweed and sponge onto its shell.
+Leaf-mimic katydid|7|||Its wings even copy the veins of a leaf.
+Crab spider|7|||Can change colour to match the flower it’s sitting on.
+Glasswing butterfly|7|||Has see-through wings.
+Satanic leaf-tailed gecko|8|||Looks exactly like a dead, curled leaf.
+Lichen katydid|8|||Looks like the lichen it lives on.
+Wobbegong|8|||A carpet shark with a fringe that looks like seaweed.
 Bird-dropping spider|10|R|Bird dung crab spider|A spider disguised as a bird dropping — even its smell matches.`},
-  {cat:'Ecology',prompt:'Name a nocturnal animal.',a:`Owl|1|||
-Bat|1|||
-Hedgehog|1|||
-Fox|2|||
-Badger|2|||
-Raccoon|2|||
-Moth|2|||
-Cat|3|||
-Mouse|3|||
-Possum|3||Opossum|
-Firefly|3|||
-Hamster|3|||
-Aye-aye|4|||
-Slow loris|4||Loris|
-Kiwi|4|||
-Tarsier|4|||
-Wombat|4|||
-Sugar glider|4|||
-Leopard|4|||
-Bushbaby|5||Galago|
-Kinkajou|5|||
-Armadillo|5|||
-Porcupine|5|||
-Scorpion|5|||
-Aardvark|5|||
-Tasmanian devil|5|||
-Gecko|5|||
-Night monkey|6||Owl monkey|
-Kakapo|6|||
-Bilby|6|||
-Potoo|6|||
-Fennec fox|5|||
-Oilbird|9|||
-Pangolin|6|||
+  {cat:'Ecology',prompt:'Name a nocturnal animal.',a:`Owl|1|||Hunts in the dark using superb hearing.
+Bat|1|||Finds its way in the dark by echolocation.
+Hedgehog|1|||Forages for beetles and worms at night.
+Fox|2|||Most active at dusk and night, even in cities.
+Badger|2|||Leaves its sett at dusk to dig for worms.
+Raccoon|2|||Uses its sensitive hands to find food at night.
+Moth|2|||Most moths fly at night.
+Cat|3|||Its eyes have a mirror layer that helps it see in dim light.
+Mouse|3|||Most mice are active at night.
+Possum|3||Opossum|Opossums and possums forage at night.
+Firefly|3|||Flashes light at night to find mates.
+Hamster|3|||Most active at night — and noisy with it.
+Aye-aye|4|||Taps on wood and listens for grubs.
+Slow loris|4||Loris|One of the few venomous mammals.
+Kiwi|4|||Finds worms by smell, with nostrils at the tip of its beak.
+Tarsier|4|||Each eye is as big as its brain.
+Wombat|4|||Grazes at night and makes cube-shaped poo.
+Sugar glider|4|||Glides between trees at night.
+Leopard|4|||Usually hunts at night.
+Bushbaby|5||Galago|Its huge eyes and ears help it hunt insects at night.
+Kinkajou|5|||A night-time fruit eater with a gripping tail.
+Armadillo|5|||Many armadillos dig for insects at night.
+Porcupine|5|||Mostly feeds at night.
+Scorpion|5|||Hunts at night and glows under UV light.
+Aardvark|5|||Digs up termites at night.
+Tasmanian devil|5|||Hunts and scavenges at night with an eerie screech.
+Gecko|5|||Many geckos hunt insects at night.
+Night monkey|6||Owl monkey|The only truly nocturnal monkeys.
+Kakapo|6|||A night-active, flightless parrot.
+Bilby|6|||Digs for food at night in the Australian desert.
+Potoo|6|||Hunts insects at night.
+Fennec fox|5|||Hunts at night to avoid the desert heat.
+Oilbird|9|||Uses echolocation clicks to fly in dark caves.
+Pangolin|6|||Mostly searches for ants and termites at night.
 Aardwolf|10|R||A termite-eating hyena that licks up 200,000 termites a night.`},
-  {cat:'Ecology',prompt:'Name a greenhouse gas or an air pollutant.',a:`Carbon dioxide|1||CO2|
-Methane|1|||
-Water vapour|2||Water vapor|
-Nitrous oxide|2|||
-Ozone|2|||
-Carbon monoxide|2||CO|
-Sulfur dioxide|2||Sulphur dioxide;SO2|
-CFCs|3||Chlorofluorocarbons;CFC|
-Smoke|3|||
-Smog|3|||
-Nitrogen dioxide|3||NO2|
-Particulates|4||PM2.5;Particulate matter;Soot|
-Ammonia|4|||
-Lead|4|||
-Radon|5|||
-Benzene|5|||
-HFCs|5||Hydrofluorocarbons|
-Sulfur hexafluoride|6||SF6|
-Formaldehyde|6|||
-VOCs|6||Volatile organic compounds|
-Mercury|6|||
-Black carbon|6|||
-Asbestos|6|||
-Nitrogen trifluoride|8||NF3|
-Perfluorocarbons|7||PFCs|
-Sulfuryl fluoride|9|||
+  {cat:'Ecology',prompt:'Name a greenhouse gas or an air pollutant.',a:`Carbon dioxide|1||CO2|The main greenhouse gas from burning fossil fuels.
+Methane|1|||A powerful greenhouse gas from cows, rice fields and leaks.
+Water vapour|2||Water vapor|The most abundant greenhouse gas.
+Nitrous oxide|2|||A greenhouse gas mostly from fertilisers.
+Ozone|2|||Protects us up high, but is a pollutant at ground level.
+Carbon monoxide|2||CO|A poisonous gas from incomplete burning.
+Sulfur dioxide|2||Sulphur dioxide;SO2|From burning coal; it causes acid rain.
+CFCs|3||Chlorofluorocarbons;CFC|Once used in fridges and aerosols; they damaged the ozone layer.
+Smoke|3|||Tiny particles from burning that harm the lungs.
+Smog|3|||A haze of smoke and pollution, common in big cities.
+Nitrogen dioxide|3||NO2|A brown gas from traffic exhaust.
+Particulates|4||PM2.5;Particulate matter;Soot|Tiny particles that can get deep into the lungs.
+Ammonia|4|||Mostly from farms; it helps form fine particle pollution.
+Lead|4|||Once added to petrol; now banned in most countries.
+Radon|5|||A radioactive gas that can build up in homes.
+Benzene|5|||A pollutant from petrol and smoke that can cause cancer.
+HFCs|5||Hydrofluorocarbons|Replaced CFCs in fridges but are strong greenhouse gases.
+Sulfur hexafluoride|6||SF6|The most potent greenhouse gas known.
+Formaldehyde|6|||Given off by some furniture and glues indoors.
+VOCs|6||Volatile organic compounds|Chemicals from paints and solvents that help form smog.
+Mercury|6|||Released by burning coal; it builds up in fish.
+Black carbon|6|||Soot that warms the air and darkens snow.
+Asbestos|6|||Its fibres can cause lung disease if breathed in.
+Nitrogen trifluoride|8||NF3|A potent greenhouse gas used to make electronics.
+Perfluorocarbons|7||PFCs|Greenhouse gases that can last thousands of years.
+Sulfuryl fluoride|9|||A pesticide gas that is also a greenhouse gas.
 Dimethyl sulfide|10|R|DMS|A gas made by sea plankton that seeds clouds and gives the seaside its smell.`},
-  {cat:'Ecology',prompt:'Name an animal that lives in a desert.',a:`Camel|1|||
-Scorpion|1|||
-Rattlesnake|1||Snake|
-Lizard|2|||
-Fennec fox|2|||
-Meerkat|2|||
-Roadrunner|2|||
-Coyote|2|||
-Vulture|3|||
-Gila monster|3|||
-Tarantula|3|||
-Jerboa|3|||
-Dingo|4|||
-Kangaroo rat|4|||
-Thorny devil|4|||
-Addax|5|||
-Oryx|4|||
-Sidewinder|4|||
-Desert tortoise|4|||
-Dung beetle|5|||
-Sandgrouse|5|||
-Horned lizard|5||Horned toad|
-Bilby|5|||
-Darkling beetle|6||Namib beetle|
-Elf owl|6|||
-Spadefoot toad|6|||
-Javelina|5||Peccary|
-Sand cat|5|||
-Desert locust|5||Locust|
-Golden mole|7|||
-Jackrabbit|5|||
-Saharan silver ant|8|||
+  {cat:'Ecology',prompt:'Name an animal that lives in a desert.',a:`Camel|1|||Its hump stores fat, not water.
+Scorpion|1|||Can survive a year without food.
+Rattlesnake|1||Snake|Warns predators with its rattling tail.
+Lizard|2|||Many desert lizards bask in the morning to warm up.
+Fennec fox|2|||Its huge ears help it lose heat.
+Meerkat|2|||Lives in groups, with one on lookout duty.
+Roadrunner|2|||Can run at about 30 km/h.
+Coyote|2|||Adapts to almost any habitat, including deserts.
+Vulture|3|||Soars over deserts looking for carcasses.
+Gila monster|3|||One of the few venomous lizards.
+Tarantula|3|||Hides in burrows during the hot day.
+Jerboa|3|||A hopping rodent that never needs to drink.
+Dingo|4|||Lives across Australia’s deserts.
+Kangaroo rat|4|||Gets all the water it needs from seeds.
+Thorny devil|4|||Drinks water through grooves in its skin.
+Addax|5|||A desert antelope that can go without drinking for long periods.
+Oryx|4|||Can let its body heat up to save water.
+Sidewinder|4|||Moves sideways across hot sand.
+Desert tortoise|4|||Spends most of its life in burrows.
+Dung beetle|5|||Rolls dung balls across the sand.
+Sandgrouse|5|||Soaks up water in its belly feathers to carry to its chicks.
+Horned lizard|5||Horned toad|Can squirt blood from its eyes to scare predators.
+Bilby|5|||Digs burrows to escape the desert heat.
+Darkling beetle|6||Namib beetle|Collects fog water on its back in the Namib Desert.
+Elf owl|6|||One of the world’s smallest owls, nesting in old woodpecker holes in cacti.
+Spadefoot toad|6|||Stays buried until rain comes.
+Javelina|5||Peccary|A pig-like animal that eats prickly pear cactus.
+Sand cat|5|||Furry feet protect it from hot sand.
+Desert locust|5||Locust|Forms huge swarms after rains.
+Golden mole|7|||Swims through sand in the Namib Desert.
+Jackrabbit|5|||Its huge ears help it stay cool.
+Saharan silver ant|8|||Forages in heat of over 50 °C.
 Water-holding frog|10|R||An Australian frog that survives drought for years sealed underground.`},
-  {cat:'Ecology',prompt:'Name an extinct animal.',a:`Dinosaur|1||T. rex;Tyrannosaurus|
-Dodo|1|||
-Mammoth|1||Woolly mammoth|
-Sabre-toothed cat|2||Sabre-toothed tiger;Saber-toothed tiger;Smilodon|
-Passenger pigeon|3|||
-Thylacine|3||Tasmanian tiger|
-Great auk|4|||
-Moa|4|||
-Megalodon|3|||
-Steller’s sea cow|5||Steller's sea cow|
-Quagga|5|||
-Aurochs|5|||
-Woolly rhino|4||Woolly rhinoceros|
-Irish elk|5||Giant deer|
-Giant sloth|4||Megatherium;Ground sloth|
-Golden toad|6|||
-Baiji|6||Yangtze river dolphin|
-Western black rhino|6|||
-Pyrenean ibex|6|||
-Elephant bird|6|||
-Carolina parakeet|6|||
-Haast’s eagle|6||Haast's eagle|
-Glyptodon|6|||
-Heath hen|7|||
-Bramble Cay melomys|7|||
-Caribbean monk seal|7|||
-Huia|7|||
-Spix’s macaw|6||Spix's macaw|
-Japanese sea lion|7|||
-Atlas bear|8|||
-Schomburgk’s deer|9||Schomburgk's deer|
+  {cat:'Ecology',prompt:'Name an extinct animal.',a:`Dinosaur|1||T. rex;Tyrannosaurus|Non-bird dinosaurs died out 66 million years ago.
+Dodo|1|||Lived only on Mauritius; gone by about 1690.
+Mammoth|1||Woolly mammoth|Some survived on Wrangel Island until about 4,000 years ago.
+Sabre-toothed cat|2||Sabre-toothed tiger;Saber-toothed tiger;Smilodon|Its canine teeth could be 28 cm long.
+Passenger pigeon|3|||Once billions; the last one, Martha, died in 1914.
+Thylacine|3||Tasmanian tiger|The last known one died in a zoo in 1936.
+Great auk|4|||A flightless seabird hunted to extinction in 1844.
+Moa|4|||Giant flightless birds of New Zealand, wiped out by about 1450.
+Megalodon|3|||A giant shark that died out about 3.6 million years ago.
+Steller’s sea cow|5||Steller's sea cow|A huge sea cow hunted to extinction within 27 years of discovery.
+Quagga|5|||A half-striped zebra that died out in 1883.
+Aurochs|5|||The wild ancestor of cattle; the last died in Poland in 1627.
+Woolly rhino|4||Woolly rhinoceros|Roamed Ice Age Europe and Asia.
+Irish elk|5||Giant deer|A giant deer with antlers up to 3.6 m across.
+Giant sloth|4||Megatherium;Ground sloth|Ground sloths as big as elephants.
+Golden toad|6|||Last seen in Costa Rica in 1989.
+Baiji|6||Yangtze river dolphin|A Yangtze River dolphin declared probably extinct in 2006.
+Western black rhino|6|||Declared extinct in 2011.
+Pyrenean ibex|6|||Briefly brought back by cloning in 2003, but the calf died.
+Elephant bird|6|||A giant flightless bird of Madagascar that laid huge eggs.
+Carolina parakeet|6|||The USA’s only native parrot, extinct by 1918.
+Haast’s eagle|6||Haast's eagle|The largest eagle ever, which hunted moa.
+Glyptodon|6|||An armadillo relative the size of a small car.
+Heath hen|7|||The last one died in 1932.
+Bramble Cay melomys|7|||Possibly the first mammal lost to climate change.
+Caribbean monk seal|7|||Declared extinct in 2008.
+Huia|7|||A New Zealand bird where males and females had different beaks.
+Spix’s macaw|6||Spix's macaw|Extinct in the wild for years, now being reintroduced in Brazil.
+Japanese sea lion|7|||Last seen in the 1970s.
+Atlas bear|8|||Africa’s only native bear, gone by the 1870s.
+Schomburgk’s deer|9||Schomburgk's deer|A Thai deer that died out in 1938.
 Falkland Islands wolf|10|R|Warrah|The only native land mammal of the Falklands, wiped out by 1876.`},
-  {cat:'Ecology',prompt:'Name a natural cycle or process in ecology.',a:`Water cycle|1|||
-Carbon cycle|1|||
-Food chain|1||Food web|
-Photosynthesis|1|||
-Nitrogen cycle|2|||
-Decomposition|2|||
-Respiration|3|||
-Pollination|2|||
-Life cycle|2|||
-Seed dispersal|3|||
-Evaporation|3|||
-Migration|3|||
-Succession|4||Ecological succession|
-Oxygen cycle|3|||
-Rock cycle|4|C||
-Phosphorus cycle|4|||
-Predation|4|||
-Competition|4|||
-Symbiosis|4|||
-Nitrogen fixation|5|||
-Eutrophication|5|||
-Transpiration|5|||
-Sulfur cycle|5||Sulphur cycle|
-Biomagnification|6|||
-Trophic cascade|6|||
-Nutrient cycling|6|||
-Upwelling|7|||
-Bioturbation|7|||
-Mycorrhizal network|8||Wood wide web|
-Hydraulic lift|9|||
+  {cat:'Ecology',prompt:'Name a natural cycle or process in ecology.',a:`Water cycle|1|||Water evaporates, condenses into clouds and falls as rain.
+Carbon cycle|1|||Carbon moves between air, oceans, rocks and living things.
+Food chain|1||Food web|Shows who eats whom in an ecosystem.
+Photosynthesis|1|||Plants turn sunlight, water and CO₂ into sugar and oxygen.
+Nitrogen cycle|2|||Bacteria move nitrogen between the air, soil and living things.
+Decomposition|2|||Fungi and bacteria break down dead things.
+Respiration|3|||Living things release energy from food, giving off CO₂.
+Pollination|2|||Moving pollen between flowers so plants can make seeds.
+Life cycle|2|||The stages of an organism’s life, from birth to reproduction.
+Seed dispersal|3|||Seeds spread by wind, water and animals.
+Evaporation|3|||Water turning into vapour — a key step of the water cycle.
+Migration|3|||Animals moving between places with the seasons.
+Succession|4||Ecological succession|How a bare area slowly becomes a forest over time.
+Oxygen cycle|3|||Oxygen moves between air, water and living things.
+Rock cycle|4|C||Rocks slowly change from one type to another.
+Phosphorus cycle|4|||A slow cycle through rocks, soil and living things.
+Predation|4|||One animal hunting and eating another.
+Competition|4|||Living things struggling for the same resources.
+Symbiosis|4|||Two species living closely together.
+Nitrogen fixation|5|||Bacteria turn nitrogen gas into forms plants can use.
+Eutrophication|5|||Too many nutrients cause algae to bloom and use up oxygen.
+Transpiration|5|||Plants losing water vapour through their leaves.
+Sulfur cycle|5||Sulphur cycle|Sulfur moves through rocks, oceans, air and life.
+Biomagnification|6|||Toxins build up as they move up the food chain.
+Trophic cascade|6|||Changes at the top of a food chain ripple down.
+Nutrient cycling|6|||Nutrients move between living things and the environment.
+Upwelling|7|||Cold, nutrient-rich water rises from the deep ocean.
+Bioturbation|7|||Animals stirring up soil or sediment as they burrow.
+Mycorrhizal network|8||Wood wide web|Fungi linking plant roots underground.
+Hydraulic lift|9|||Deep roots pull up water and release it near the surface at night.
 Whale pump|10|R||Whales bring nutrients up from the deep in their poo, feeding plankton at the surface.`},
-  {cat:'Ecology',prompt:'Name an animal that lives in the Arctic or Antarctic.',a:`Polar bear|1|||
-Penguin|1||Emperor penguin|
-Seal|1||Harp seal|
-Arctic fox|1|||
-Walrus|2|||
-Narwhal|2|||
-Snowy owl|2|||
-Reindeer|2||Caribou|
-Beluga|3||Beluga whale|
-Arctic hare|3|||
-Orca|3||Killer whale|
-Musk ox|3|||
-Krill|3|||
-Leopard seal|3|||
-Arctic tern|3|||
-Wolverine|4|||
-Lemming|4|||
-Puffin|4|||
-Adélie penguin|4||Adelie penguin|
-Elephant seal|4|||
-Bowhead whale|4|||
-Arctic wolf|4|||
-Albatross|4||Wandering albatross|
-Ptarmigan|5|||
-Greenland shark|5|||
-Snow petrel|6|||
-Weddell seal|5|||
-Ice fish|6||Icefish|
-Antarctic midge|8||Belgica antarctica|
-Springtail|8|||
-Ross seal|7|||
+  {cat:'Ecology',prompt:'Name an animal that lives in the Arctic or Antarctic.',a:`Polar bear|1|||Lives on Arctic sea ice, hunting seals.
+Penguin|1||Emperor penguin|Almost all penguins live in the southern hemisphere.
+Seal|1||Harp seal|Many seal species live around both poles.
+Arctic fox|1|||Its fur keeps it warm down to about −50 °C.
+Walrus|2|||Uses its tusks to haul itself out onto the ice.
+Narwhal|2|||Its “tusk” is a long tooth.
+Snowy owl|2|||Hunts lemmings across the Arctic tundra.
+Reindeer|2||Caribou|Called caribou in North America.
+Beluga|3||Beluga whale|A white whale nicknamed the “sea canary” for its calls.
+Arctic hare|3|||Stays white all year in the far north.
+Orca|3||Killer whale|Hunts in both Arctic and Antarctic waters.
+Musk ox|3|||Has a thick woolly undercoat called qiviut.
+Krill|3|||Tiny crustaceans that feed Antarctica’s whales and penguins.
+Leopard seal|3|||Hunts penguins in Antarctica.
+Arctic tern|3|||Sees two summers a year by flying pole to pole.
+Wolverine|4|||A tough relative of weasels in the far north.
+Lemming|4|||Its numbers boom and crash every few years.
+Puffin|4|||Nests on Arctic and North Atlantic cliffs.
+Adélie penguin|4||Adelie penguin|Builds nests from stones on Antarctic coasts.
+Elephant seal|4|||Southern elephant seals breed on sub-Antarctic islands.
+Bowhead whale|4|||Can live over 200 years.
+Arctic wolf|4|||A white wolf of the high Arctic.
+Albatross|4||Wandering albatross|Soars over the Southern Ocean.
+Ptarmigan|5|||Feathered feet act like snowshoes.
+Greenland shark|5|||May live for 400 years.
+Snow petrel|6|||A pure white bird that nests in Antarctica.
+Weddell seal|5|||Lives farther south than any other mammal.
+Ice fish|6||Icefish|Has clear blood with no red blood cells.
+Antarctic midge|8||Belgica antarctica|A wingless fly that is Antarctica’s largest land animal.
+Springtail|8|||Tiny springtails survive in Antarctica’s soil.
+Ross seal|7|||The least-studied seal, living in thick Antarctic pack ice.
 Arctic woolly bear moth|10|R|Woolly bear caterpillar|A caterpillar that freezes solid each winter and can take 7 years to become a moth.`},
-  {cat:'Ecology',prompt:'Name a kind of tree.',a:`Oak|1|||
-Pine|1|||
-Maple|1|||
-Birch|2|||
-Palm|2||Palm tree|
-Apple|2||Apple tree|
-Willow|2|||
-Redwood|2||Sequoia|
-Fir|2||Douglas fir|
-Spruce|3|||
-Beech|3|||
-Ash|3|||
-Elm|3|||
-Cedar|3|||
-Cherry|3|||
-Baobab|3|||
-Eucalyptus|3|||
-Chestnut|4||Horse chestnut|
-Sycamore|4|||
-Yew|4|||
-Larch|4|||
-Holly|4|||
-Mahogany|4|||
-Teak|5|||
-Monkey puzzle|5|||
-Ginkgo|5|||
-Banyan|5|||
-Hornbeam|6|||
-Rowan|6||Mountain ash|
-Jacaranda|6|||
-Bristlecone pine|6|||
-Dragon’s blood tree|7||Dragon's blood tree|
-Wollemi pine|8|||
-Rainbow eucalyptus|7|||
-Kapok|7|||
-Sandbox tree|8|||
+  {cat:'Ecology',prompt:'Name a kind of tree.',a:`Oak|1|||A single big oak can support hundreds of species of insects.
+Pine|1|||Evergreen conifers with needles in bundles.
+Maple|1|||Its sap is boiled down to make maple syrup.
+Birch|2|||Its white bark reflects sunlight.
+Palm|2||Palm tree|Technically more closely related to grasses than to most trees.
+Apple|2||Apple tree|Every apple variety is grown by grafting.
+Willow|2|||Its bark contains salicin, the origin of aspirin.
+Redwood|2||Sequoia|Coast redwoods are the tallest trees, over 115 m.
+Fir|2||Douglas fir|Popular as Christmas trees.
+Spruce|3|||Its wood is used for violins and guitars.
+Beech|3|||Its smooth grey bark is often carved.
+Ash|3|||Its wood is strong and springy, used for tool handles.
+Elm|3|||Dutch elm disease killed millions of elms.
+Cedar|3|||Its wood smells pleasant and repels moths.
+Cherry|3|||Famous for its spring blossom.
+Baobab|3|||Stores water in its huge trunk.
+Eucalyptus|3|||Koalas eat its leaves.
+Chestnut|4||Horse chestnut|Sweet chestnuts are roasted in winter.
+Sycamore|4|||Its winged seeds spin like helicopters.
+Yew|4|||Some yews may be over 2,000 years old.
+Larch|4|||A conifer that drops its needles in autumn.
+Holly|4|||Its spiky leaves stay green in winter.
+Mahogany|4|||Prized for its rich reddish wood.
+Teak|5|||Its oily wood resists water, so it’s used on boats.
+Monkey puzzle|5|||A spiky tree from Chile that dates back to the dinosaurs.
+Ginkgo|5|||A “living fossil” unchanged for millions of years.
+Banyan|5|||Grows roots down from its branches that become new trunks.
+Hornbeam|6|||Has one of the hardest woods in Europe.
+Rowan|6||Mountain ash|Its red berries feed birds in autumn.
+Jacaranda|6|||Covers streets in purple flowers.
+Bristlecone pine|6|||Some are nearly 5,000 years old.
+Dragon’s blood tree|7||Dragon's blood tree|Its red sap was used as a dye; it grows on Socotra.
+Wollemi pine|8|||Known only from fossils until 1994.
+Rainbow eucalyptus|7|||Its bark peels in streaks of green, orange and purple.
+Kapok|7|||Its seed fluff was used to stuff life jackets.
+Sandbox tree|8|||Its seed pods explode, flinging seeds far away.
 Upas tree|10|R|Antiaris|A tree with deadly sap once used for poison arrows.`},
 ];
 
