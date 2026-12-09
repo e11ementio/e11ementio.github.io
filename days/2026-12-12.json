@@ -1,0 +1,1731 @@
+{
+ "date": "2026-12-12",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name a salt (a chemical compound, not just table salt).",
+   "answers": [
+    {
+     "answer": "Sodium chloride",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Table salt",
+      "Salt",
+      "NaCl"
+     ],
+     "note": "Table salt: a sodium ion and a chloride ion."
+    },
+    {
+     "answer": "Sodium bicarbonate",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Baking soda",
+      "Bicarbonate of soda"
+     ],
+     "note": "Releases carbon dioxide when heated or mixed with acid."
+    },
+    {
+     "answer": "Calcium carbonate",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Chalk",
+      "Limestone"
+     ],
+     "note": "Makes chalk, eggshells and seashells."
+    },
+    {
+     "answer": "Potassium chloride",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Salt substitute"
+     ],
+     "note": "Used in low-sodium salt."
+    },
+    {
+     "answer": "Copper sulfate",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Copper sulphate"
+     ],
+     "note": "Forms beautiful blue crystals."
+    },
+    {
+     "answer": "Magnesium sulfate",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Epsom salt",
+      "Epsom salts",
+      "Magnesium sulphate"
+     ],
+     "note": "Epsom salt, used in baths."
+    },
+    {
+     "answer": "Potassium nitrate",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Saltpetre",
+      "Saltpeter"
+     ],
+     "note": "An ingredient of gunpowder."
+    },
+    {
+     "answer": "Ammonium nitrate",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A common fertiliser."
+    },
+    {
+     "answer": "Calcium chloride",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Spread on roads to melt ice."
+    },
+    {
+     "answer": "Sodium carbonate",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Washing soda",
+      "Soda ash"
+     ],
+     "note": "Used to make glass and soften water."
+    },
+    {
+     "answer": "Silver nitrate",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Turns dark in light; used in early photography."
+    },
+    {
+     "answer": "Potassium permanganate",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Makes vivid purple solutions."
+    },
+    {
+     "answer": "Calcium phosphate",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The main mineral in your bones and teeth."
+    },
+    {
+     "answer": "Sodium fluoride",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Added to toothpaste."
+    },
+    {
+     "answer": "Potassium iodide",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Protects the thyroid during radiation emergencies."
+    },
+    {
+     "answer": "Iron sulfate",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Ferrous sulfate",
+      "Iron sulphate"
+     ],
+     "note": "Used in iron tablets for anaemia."
+    },
+    {
+     "answer": "Barium sulfate",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Patients drink it before X-rays of the gut."
+    },
+    {
+     "answer": "Calcium sulfate",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Gypsum",
+      "Plaster of Paris"
+     ],
+     "note": "Plaster of Paris is a form of it."
+    },
+    {
+     "answer": "Sodium nitrite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Cures and preserves meats like ham."
+    },
+    {
+     "answer": "Lithium carbonate",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A long-used medicine for bipolar disorder."
+    },
+    {
+     "answer": "Ammonium chloride",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Sal ammoniac"
+     ],
+     "note": "Gives salty liquorice its strong taste."
+    },
+    {
+     "answer": "Potassium carbonate",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Potash"
+     ],
+     "note": "Once made from wood ashes in pots — hence “potash.”"
+    },
+    {
+     "answer": "Magnesium chloride",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Used to de-ice roads and to make tofu."
+    },
+    {
+     "answer": "Sodium hypochlorite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Bleach"
+     ],
+     "note": "The active ingredient in household bleach."
+    },
+    {
+     "answer": "Monosodium glutamate",
+     "tier": 7,
+     "tag": "C",
+     "aliases": [
+      "MSG"
+     ],
+     "note": "The flavour enhancer MSG is a salt too."
+    },
+    {
+     "answer": "Strontium carbonate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Gives red fireworks their colour."
+    },
+    {
+     "answer": "Zinc sulfate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Zinc sulphate"
+     ],
+     "note": "Used in zinc supplements."
+    },
+    {
+     "answer": "Cobalt chloride",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Turns from blue to pink when wet."
+    },
+    {
+     "answer": "Rochelle salt",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Potassium sodium tartrate"
+     ],
+     "note": "Squeezing its crystals makes electricity; it was used in early microphones."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a type of doctor or medical specialist.",
+   "answers": [
+    {
+     "answer": "Surgeon",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Operates on patients."
+    },
+    {
+     "answer": "Dentist",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Looks after teeth and gums."
+    },
+    {
+     "answer": "GP",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "General practitioner",
+      "Family doctor"
+     ],
+     "note": "The first doctor most people see."
+    },
+    {
+     "answer": "Paediatrician",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Pediatrician"
+     ],
+     "note": "Specialises in children."
+    },
+    {
+     "answer": "Cardiologist",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Specialises in the heart."
+    },
+    {
+     "answer": "Dermatologist",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Specialises in skin."
+    },
+    {
+     "answer": "Psychiatrist",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats mental illness."
+    },
+    {
+     "answer": "Neurologist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats the brain and nerves."
+    },
+    {
+     "answer": "Ophthalmologist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Eye doctor"
+     ],
+     "note": "A doctor who specialises in eyes."
+    },
+    {
+     "answer": "Anaesthetist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Anesthesiologist",
+      "Anaesthesiologist"
+     ],
+     "note": "Puts patients to sleep for operations."
+    },
+    {
+     "answer": "Radiologist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Reads X-rays and scans."
+    },
+    {
+     "answer": "Oncologist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A doctor who specialises in treating cancer."
+    },
+    {
+     "answer": "Orthopaedic surgeon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Orthopedic surgeon",
+      "Orthopaedist"
+     ],
+     "note": "Fixes bones and joints."
+    },
+    {
+     "answer": "Gynaecologist",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Gynecologist"
+     ],
+     "note": "Specialises in women’s reproductive health."
+    },
+    {
+     "answer": "Obstetrician",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Cares for pregnant women and delivers babies."
+    },
+    {
+     "answer": "Neurosurgeon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Operates on the brain and spine."
+    },
+    {
+     "answer": "Pathologist",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Studies diseases in samples of tissue."
+    },
+    {
+     "answer": "ENT specialist",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "ENT",
+      "Otolaryngologist",
+      "Ear nose and throat"
+     ],
+     "note": "Treats ears, nose and throat."
+    },
+    {
+     "answer": "Endocrinologist",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats hormone problems like diabetes."
+    },
+    {
+     "answer": "Gastroenterologist",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats the stomach and gut."
+    },
+    {
+     "answer": "Urologist",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats the bladder and kidneys’ plumbing."
+    },
+    {
+     "answer": "Orthodontist",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Straightens teeth with braces."
+    },
+    {
+     "answer": "Haematologist",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Hematologist"
+     ],
+     "note": "Treats blood diseases."
+    },
+    {
+     "answer": "Nephrologist",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats kidney disease."
+    },
+    {
+     "answer": "Rheumatologist",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats arthritis and joint diseases."
+    },
+    {
+     "answer": "Immunologist",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Allergist"
+     ],
+     "note": "Treats immune system problems."
+    },
+    {
+     "answer": "Geriatrician",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Specialises in older people."
+    },
+    {
+     "answer": "Neonatologist",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Cares for newborn and premature babies."
+    },
+    {
+     "answer": "Forensic pathologist",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Works out the cause of death."
+    },
+    {
+     "answer": "Epidemiologist",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Studies how diseases spread."
+    },
+    {
+     "answer": "Pulmonologist",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Respiratory physician"
+     ],
+     "note": "Specialises in the lungs and breathing."
+    },
+    {
+     "answer": "Podiatrist",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Chiropodist"
+     ],
+     "note": "Looks after feet, ankles and toenails."
+    },
+    {
+     "answer": "Intensivist",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A doctor who specialises in intensive care."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name an insect that lives in a colony.",
+   "answers": [
+    {
+     "answer": "Ant",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ants"
+     ],
+     "note": "Some colonies hold millions of ants."
+    },
+    {
+     "answer": "Honeybee",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Bee",
+      "Bees",
+      "Honey bee"
+     ],
+     "note": "A hive can hold about 50,000 bees in summer."
+    },
+    {
+     "answer": "Termite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Termites"
+     ],
+     "note": "Some build mounds several metres tall."
+    },
+    {
+     "answer": "Wasp",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Wasps",
+      "Common wasp"
+     ],
+     "note": "Builds a paper nest from chewed wood."
+    },
+    {
+     "answer": "Bumblebee",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Bumblebees"
+     ],
+     "note": "Colonies are small — usually a few hundred."
+    },
+    {
+     "answer": "Hornet",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Hornets",
+      "European hornet"
+     ],
+     "note": "The largest social wasps in Europe."
+    },
+    {
+     "answer": "Leafcutter ant",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Leaf-cutter ant"
+     ],
+     "note": "Farms fungus on the leaves it collects."
+    },
+    {
+     "answer": "Army ant",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Army ants"
+     ],
+     "note": "Has no fixed nest; the colony marches together."
+    },
+    {
+     "answer": "Fire ant",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fire ants"
+     ],
+     "note": "Can link bodies to form floating rafts in floods."
+    },
+    {
+     "answer": "Yellowjacket",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Yellow jacket"
+     ],
+     "note": "A wasp common at picnics in North America."
+    },
+    {
+     "answer": "Paper wasp",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Builds open, umbrella-shaped paper nests."
+    },
+    {
+     "answer": "Weaver ant",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Sews leaves together with silk from its larvae."
+    },
+    {
+     "answer": "Carpenter ant",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Chews nests into wood."
+    },
+    {
+     "answer": "Wood ant",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Builds big mounds of pine needles in forests."
+    },
+    {
+     "answer": "Asian hornet",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Yellow-legged hornet"
+     ],
+     "note": "An invasive hornet that hunts honeybees."
+    },
+    {
+     "answer": "Honeypot ant",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Some workers store nectar in swollen bellies."
+    },
+    {
+     "answer": "Stingless bee",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Tropical bees that make honey but can’t sting."
+    },
+    {
+     "answer": "Harvester ant",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Collects and stores seeds."
+    },
+    {
+     "answer": "Bullet ant",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Its sting is said to be one of the most painful."
+    },
+    {
+     "answer": "Driver ant",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Siafu"
+     ],
+     "note": "African army ants that form huge raiding columns."
+    },
+    {
+     "answer": "Mound-building termite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Magnetic termite"
+     ],
+     "note": "Some termite mounds point north–south."
+    },
+    {
+     "answer": "Aphid",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Aphids"
+     ],
+     "note": "Some aphids have soldiers that defend the colony."
+    },
+    {
+     "answer": "Sweat bee",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Some kinds live in small social groups."
+    },
+    {
+     "answer": "Bald-faced hornet",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A North American wasp with a white face."
+    },
+    {
+     "answer": "Dampwood termite",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Lives inside rotting logs."
+    },
+    {
+     "answer": "Ambrosia beetle",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Some live in colonies inside trees and farm fungus there."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name a famous photograph taken in space or of space.",
+   "answers": [
+    {
+     "answer": "Earthrise",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Taken from lunar orbit on Apollo 8 in 1968."
+    },
+    {
+     "answer": "Blue Marble",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "The Blue Marble"
+     ],
+     "note": "The whole Earth, photographed by Apollo 17 in 1972."
+    },
+    {
+     "answer": "Pale Blue Dot",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Earth as a tiny speck, taken by Voyager 1 in 1990."
+    },
+    {
+     "answer": "Pillars of Creation",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Towers of gas in the Eagle Nebula, imaged by Hubble and Webb."
+    },
+    {
+     "answer": "Black hole image",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "M87 black hole",
+      "First black hole image",
+      "M87*"
+     ],
+     "note": "The first image of a black hole, released in 2019."
+    },
+    {
+     "answer": "Hubble Deep Field",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Deep Field",
+      "Ultra Deep Field",
+      "Hubble Ultra Deep Field"
+     ],
+     "note": "Thousands of galaxies in a tiny patch of sky."
+    },
+    {
+     "answer": "Footprint on the Moon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Bootprint",
+      "Aldrin's bootprint"
+     ],
+     "note": "Buzz Aldrin’s bootprint in the lunar dust."
+    },
+    {
+     "answer": "Man on the Moon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Aldrin on the Moon"
+     ],
+     "note": "Buzz Aldrin photographed by Neil Armstrong, reflected in his visor."
+    },
+    {
+     "answer": "Webb’s First Deep Field",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "SMACS 0723",
+      "Webb's First Deep Field"
+     ],
+     "note": "Webb’s first full-colour image, in 2022."
+    },
+    {
+     "answer": "Cosmic Cliffs",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Carina Nebula"
+     ],
+     "note": "Webb’s view of the Carina Nebula’s glowing edge."
+    },
+    {
+     "answer": "Pluto’s heart",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Pluto's heart",
+      "Pluto"
+     ],
+     "note": "New Horizons found a heart-shaped plain on Pluto in 2015."
+    },
+    {
+     "answer": "Sagittarius A* image",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Sgr A*"
+     ],
+     "note": "Our galaxy’s central black hole, imaged in 2022."
+    },
+    {
+     "answer": "Mars selfie",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Curiosity selfie"
+     ],
+     "note": "Curiosity photographs itself with its robotic arm."
+    },
+    {
+     "answer": "Saturn from Cassini",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Saturn"
+     ],
+     "note": "Cassini sent back stunning views of Saturn and its rings."
+    },
+    {
+     "answer": "Jupiter’s Great Red Spot",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Great Red Spot",
+      "Juno Jupiter"
+     ],
+     "note": "Juno’s close-up views of Jupiter’s storms."
+    },
+    {
+     "answer": "Comet 67P",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Rosetta comet"
+     ],
+     "note": "Rosetta’s images of a rubber-duck-shaped comet."
+    },
+    {
+     "answer": "Family Portrait",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Solar System Family Portrait"
+     ],
+     "note": "Voyager 1’s mosaic of six planets in 1990."
+    },
+    {
+     "answer": "Southern Ring Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "One of Webb’s first images."
+    },
+    {
+     "answer": "Crab Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The remains of a supernova seen in 1054."
+    },
+    {
+     "answer": "Horsehead Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A dark cloud shaped like a horse’s head."
+    },
+    {
+     "answer": "Ingenuity on Mars",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Ingenuity"
+     ],
+     "note": "The first powered flight on another planet, in 2021."
+    },
+    {
+     "answer": "Earthset",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Earth setting behind the Moon, filmed by Japan’s Kaguya in 2007."
+    },
+    {
+     "answer": "The Day the Earth Smiled",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Day the Earth Smiled"
+     ],
+     "note": "Cassini photographed Earth through Saturn’s rings in 2013."
+    },
+    {
+     "answer": "Shoemaker–Levy 9 impacts",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Shoemaker-Levy 9"
+     ],
+     "note": "Comet pieces scarring Jupiter in 1994."
+    },
+    {
+     "answer": "First image from Mars",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Viking 1"
+     ],
+     "note": "Viking 1 sent the first picture from Mars’s surface in 1976."
+    },
+    {
+     "answer": "Luna 3 far side",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Luna 3",
+      "Far side of the Moon"
+     ],
+     "note": "The first photo of the Moon’s far side, taken in 1959."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a molecule that carries energy or signals in cells.",
+   "answers": [
+    {
+     "answer": "ATP",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Adenosine triphosphate"
+     ],
+     "note": "The cell’s energy currency."
+    },
+    {
+     "answer": "Glucose",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Sugar"
+     ],
+     "note": "The main sugar cells burn for energy."
+    },
+    {
+     "answer": "DNA",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Carries the genetic information of the cell."
+    },
+    {
+     "answer": "Hormone",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Hormones"
+     ],
+     "note": "Chemical messages carried around the body."
+    },
+    {
+     "answer": "mRNA",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Messenger RNA",
+      "RNA"
+     ],
+     "note": "Carries a gene’s message to the ribosome."
+    },
+    {
+     "answer": "Insulin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Tells cells to take in glucose."
+    },
+    {
+     "answer": "Neurotransmitter",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Neurotransmitters"
+     ],
+     "note": "Carries signals between nerve cells."
+    },
+    {
+     "answer": "Glycogen",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Stores glucose in the liver and muscles."
+    },
+    {
+     "answer": "Fat",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fats",
+      "Triglycerides"
+     ],
+     "note": "The body’s long-term energy store."
+    },
+    {
+     "answer": "NADH",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "NAD+"
+     ],
+     "note": "Carries electrons to the mitochondria."
+    },
+    {
+     "answer": "Calcium",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Calcium ions",
+      "Ca2+"
+     ],
+     "note": "A key signal for muscle contraction."
+    },
+    {
+     "answer": "Adrenaline",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Epinephrine"
+     ],
+     "note": "A hormone that triggers the fight-or-flight response."
+    },
+    {
+     "answer": "Dopamine",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A brain signal linked to reward."
+    },
+    {
+     "answer": "Creatine phosphate",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Phosphocreatine",
+      "Creatine"
+     ],
+     "note": "Quickly recharges ATP in muscles."
+    },
+    {
+     "answer": "GTP",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Guanosine triphosphate"
+     ],
+     "note": "Powers parts of protein building."
+    },
+    {
+     "answer": "cAMP",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Cyclic AMP"
+     ],
+     "note": "A messenger inside cells, triggered by hormones."
+    },
+    {
+     "answer": "Acetylcholine",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Tells muscles to contract."
+    },
+    {
+     "answer": "FADH2",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "FAD"
+     ],
+     "note": "Another electron carrier for making ATP."
+    },
+    {
+     "answer": "NADPH",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Carries energy for building molecules in photosynthesis."
+    },
+    {
+     "answer": "Nitric oxide",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "NO"
+     ],
+     "note": "A gas that tells blood vessels to relax."
+    },
+    {
+     "answer": "Acetyl-CoA",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Acetyl coenzyme A"
+     ],
+     "note": "Feeds fuel into the Krebs cycle."
+    },
+    {
+     "answer": "Pyruvate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Pyruvic acid"
+     ],
+     "note": "Glucose is split into two of these."
+    },
+    {
+     "answer": "Ketones",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Ketone bodies"
+     ],
+     "note": "An emergency fuel when glucose is scarce."
+    },
+    {
+     "answer": "microRNA",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "miRNA"
+     ],
+     "note": "Tiny RNAs that switch genes down."
+    },
+    {
+     "answer": "Cyclic GMP",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "cGMP"
+     ],
+     "note": "A messenger involved in vision."
+    },
+    {
+     "answer": "Diacylglycerol",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "DAG"
+     ],
+     "note": "A fat-based signal inside cells."
+    },
+    {
+     "answer": "Inositol trisphosphate",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "IP3"
+     ],
+     "note": "Releases calcium stores inside the cell."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name a famous equation or formula in physics.",
+   "answers": [
+    {
+     "answer": "E = mc²",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "E=mc2",
+      "Emc2",
+      "Mass-energy equivalence"
+     ],
+     "note": "Einstein’s formula linking mass and energy."
+    },
+    {
+     "answer": "F = ma",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "F=ma",
+      "Newton's second law"
+     ],
+     "note": "Force equals mass times acceleration."
+    },
+    {
+     "answer": "V = IR",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "V=IR",
+      "Ohm's law"
+     ],
+     "note": "Voltage equals current times resistance."
+    },
+    {
+     "answer": "Speed = distance ÷ time",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Speed equation",
+      "s=d/t",
+      "Speed formula"
+     ],
+     "note": "The first physics formula many people learn."
+    },
+    {
+     "answer": "Newton’s law of gravitation",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Law of gravitation",
+      "Universal gravitation"
+     ],
+     "note": "Gravity falls with distance squared."
+    },
+    {
+     "answer": "Schrödinger equation",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Schrodinger equation",
+      "Schrödinger's equation"
+     ],
+     "note": "Describes how quantum waves change over time."
+    },
+    {
+     "answer": "Maxwell’s equations",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Maxwell's equations"
+     ],
+     "note": "Four equations describing electricity, magnetism and light."
+    },
+    {
+     "answer": "Kinetic energy formula",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "KE=½mv²",
+      "Kinetic energy",
+      "KE = 1/2mv2"
+     ],
+     "note": "Moving energy equals half mass times speed squared."
+    },
+    {
+     "answer": "Wave equation",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "v=fλ",
+      "Wave speed equation"
+     ],
+     "note": "Wave speed equals frequency times wavelength."
+    },
+    {
+     "answer": "p = mv",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Momentum",
+      "Momentum equation"
+     ],
+     "note": "Momentum equals mass times velocity."
+    },
+    {
+     "answer": "Ideal gas law",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "PV=nRT"
+     ],
+     "note": "Links a gas’s pressure, volume and temperature."
+    },
+    {
+     "answer": "Planck’s equation",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "E=hf",
+      "Planck equation"
+     ],
+     "note": "Energy of light equals Planck’s constant times frequency."
+    },
+    {
+     "answer": "Einstein field equations",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Field equations",
+      "General relativity equations"
+     ],
+     "note": "Describe how matter curves spacetime."
+    },
+    {
+     "answer": "Hooke’s law",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "F=kx",
+      "Hooke's law"
+     ],
+     "note": "The force of a spring."
+    },
+    {
+     "answer": "Power = voltage × current",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "P=IV",
+      "Electrical power"
+     ],
+     "note": "How electrical power is calculated."
+    },
+    {
+     "answer": "Coulomb’s law",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Coulomb's law"
+     ],
+     "note": "The force between two charges."
+    },
+    {
+     "answer": "Work = force × distance",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "W=Fd",
+      "Work equation"
+     ],
+     "note": "How much energy a force transfers."
+    },
+    {
+     "answer": "De Broglie equation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "λ=h/p",
+      "de Broglie wavelength"
+     ],
+     "note": "Every particle has a wavelength."
+    },
+    {
+     "answer": "Heisenberg uncertainty",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Uncertainty principle"
+     ],
+     "note": "Limits how precisely we can know position and momentum."
+    },
+    {
+     "answer": "Dirac equation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Predicted antimatter in 1928."
+    },
+    {
+     "answer": "Bernoulli’s equation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Bernoulli equation",
+      "Bernoulli's equation"
+     ],
+     "note": "Links fluid speed and pressure."
+    },
+    {
+     "answer": "Snell’s law",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Snell's law"
+     ],
+     "note": "Describes how light bends."
+    },
+    {
+     "answer": "Lorentz factor",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Gamma factor"
+     ],
+     "note": "How much time slows at high speed."
+    },
+    {
+     "answer": "Boltzmann’s entropy formula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "S = k log W",
+      "Boltzmann equation"
+     ],
+     "note": "Carved on Boltzmann’s tombstone in Vienna."
+    },
+    {
+     "answer": "Stefan–Boltzmann law",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Stefan-Boltzmann law"
+     ],
+     "note": "How much energy a hot object radiates."
+    },
+    {
+     "answer": "Kepler’s third law",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Kepler's third law"
+     ],
+     "note": "Links a planet’s orbit time and distance."
+    },
+    {
+     "answer": "Navier–Stokes equations",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Navier-Stokes"
+     ],
+     "note": "Describe flowing fluids; solving them fully is a million-dollar prize."
+    },
+    {
+     "answer": "Rydberg formula",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Predicts the colours of light from hydrogen."
+    },
+    {
+     "answer": "Friedmann equations",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Describe how the whole universe expands."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a feature you might find on a coast.",
+   "answers": [
+    {
+     "answer": "Beach",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Beaches"
+     ],
+     "note": "Built from sand and pebbles moved by waves."
+    },
+    {
+     "answer": "Cliff",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Cliffs"
+     ],
+     "note": "Waves wear away the rock at their base."
+    },
+    {
+     "answer": "Bay",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Bays"
+     ],
+     "note": "A curved inlet where the sea reaches into the land."
+    },
+    {
+     "answer": "Cave",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Sea cave"
+     ],
+     "note": "Waves carve caves into weak parts of cliffs."
+    },
+    {
+     "answer": "Sand dune",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Dune",
+      "Dunes"
+     ],
+     "note": "Wind piles up sand behind beaches."
+    },
+    {
+     "answer": "Rock pool",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Tide pool"
+     ],
+     "note": "Pools left by the tide, full of sea life."
+    },
+    {
+     "answer": "Headland",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A piece of land sticking out into the sea."
+    },
+    {
+     "answer": "Estuary",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Where a river meets the sea."
+    },
+    {
+     "answer": "Lagoon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A shallow body of water cut off by a bar or reef."
+    },
+    {
+     "answer": "Arch",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Sea arch"
+     ],
+     "note": "Forms when waves cut through a headland."
+    },
+    {
+     "answer": "Stack",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Sea stack"
+     ],
+     "note": "A pillar of rock left when an arch collapses."
+    },
+    {
+     "answer": "Cove",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A small, sheltered bay."
+    },
+    {
+     "answer": "Spit",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A long finger of sand built by drifting sediment."
+    },
+    {
+     "answer": "Delta",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Where a river drops its sediment at its mouth."
+    },
+    {
+     "answer": "Salt marsh",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Saltmarsh"
+     ],
+     "note": "Coastal grasslands flooded by the tide."
+    },
+    {
+     "answer": "Mudflat",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Mudflats"
+     ],
+     "note": "Mud exposed at low tide, rich in worms for birds."
+    },
+    {
+     "answer": "Stump",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "What is left when a sea stack collapses."
+    },
+    {
+     "answer": "Barrier island",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A long sandy island parallel to the coast."
+    },
+    {
+     "answer": "Tombolo",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A sandbar joining an island to the mainland."
+    },
+    {
+     "answer": "Wave-cut platform",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Wave cut platform"
+     ],
+     "note": "A flat rocky shelf left as cliffs retreat."
+    },
+    {
+     "answer": "Shingle beach",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Shingle"
+     ],
+     "note": "A beach made of pebbles."
+    },
+    {
+     "answer": "Blowhole",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Waves force water up through a hole in the rock."
+    },
+    {
+     "answer": "Groyne",
+     "tier": 6,
+     "tag": "C",
+     "aliases": [
+      "Groynes",
+      "Groin"
+     ],
+     "note": "Built to trap sand moving along the beach."
+    },
+    {
+     "answer": "Sea wall",
+     "tier": 6,
+     "tag": "C",
+     "aliases": [
+      "Seawall"
+     ],
+     "note": "Built to protect the coast from waves."
+    },
+    {
+     "answer": "Bar",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Sandbar"
+     ],
+     "note": "A ridge of sand across a bay."
+    },
+    {
+     "answer": "Raised beach",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "An old beach left high above today’s sea."
+    },
+    {
+     "answer": "Fjord",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A drowned glacial valley."
+    },
+    {
+     "answer": "Machair",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Flowery dune grassland found on Scotland’s and Ireland’s west coasts."
+    }
+   ]
+  }
+ ]
+}
