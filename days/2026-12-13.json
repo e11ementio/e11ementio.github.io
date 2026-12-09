@@ -1,0 +1,1504 @@
+{
+ "date": "2026-12-13",
+ "theme": "Winter & Ice",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name something used to melt ice or stop water freezing.",
+   "answers": [
+    {
+     "answer": "Salt",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Rock salt",
+      "Road salt",
+      "Sodium chloride"
+     ],
+     "note": "Salt lowers the freezing point of water."
+    },
+    {
+     "answer": "Grit",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "In the UK, the “grit” spread on roads is mostly rock salt."
+    },
+    {
+     "answer": "Antifreeze",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Added to car engines to stop the coolant freezing."
+    },
+    {
+     "answer": "De-icer",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Deicer",
+      "De-icing spray"
+     ],
+     "note": "Sprayed on windscreens on frosty mornings."
+    },
+    {
+     "answer": "Calcium chloride",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Works at lower temperatures than ordinary salt."
+    },
+    {
+     "answer": "Hot water",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Melts ice fast — but can crack cold glass."
+    },
+    {
+     "answer": "Alcohol",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Ethanol"
+     ],
+     "note": "Freezes far below water, so it’s in many de-icers."
+    },
+    {
+     "answer": "Ethylene glycol",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The main ingredient of most car antifreeze."
+    },
+    {
+     "answer": "Brine",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Salt water"
+     ],
+     "note": "Sprayed on roads before snow to stop ice forming."
+    },
+    {
+     "answer": "Magnesium chloride",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A road de-icer that is gentler on concrete."
+    },
+    {
+     "answer": "Sugar",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Lowers the freezing point too — that’s why ice cream stays soft."
+    },
+    {
+     "answer": "Methanol",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Found in some windscreen washer fluids."
+    },
+    {
+     "answer": "Propylene glycol",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Used to de-ice aircraft and in food-safe antifreeze."
+    },
+    {
+     "answer": "Glycerol",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Glycerine",
+      "Glycerin"
+     ],
+     "note": "Lowers the freezing point of water."
+    },
+    {
+     "answer": "Potassium chloride",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Another salt used on icy paths."
+    },
+    {
+     "answer": "Urea",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Used on airport runways because it doesn’t corrode metal."
+    },
+    {
+     "answer": "Potassium acetate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Melts ice on runways."
+    },
+    {
+     "answer": "Calcium magnesium acetate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "CMA"
+     ],
+     "note": "A less corrosive road de-icer."
+    },
+    {
+     "answer": "Sodium formate",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Another runway de-icer."
+    },
+    {
+     "answer": "Underfloor heating",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Heated pavement",
+      "Heated driveway"
+     ],
+     "note": "Some streets and driveways are heated from below."
+    },
+    {
+     "answer": "Seawater",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Salty seawater freezes at about −2 °C."
+    },
+    {
+     "answer": "Cheese brine",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Pickle brine"
+     ],
+     "note": "Some towns spray leftover brine from cheese-making on roads."
+    },
+    {
+     "answer": "Beet juice",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Beet molasses",
+      "Sugar beet juice"
+     ],
+     "note": "Sugar-beet juice mixed with brine helps road salt work in colder weather."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name something that happens to your body when you’re very cold.",
+   "answers": [
+    {
+     "answer": "Shivering",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Shiver"
+     ],
+     "note": "Muscles twitch to make heat."
+    },
+    {
+     "answer": "Goosebumps",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Goose bumps",
+      "Goose pimples"
+     ],
+     "note": "Tiny muscles lift your hairs — a leftover from furrier ancestors."
+    },
+    {
+     "answer": "Chattering teeth",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Teeth chattering"
+     ],
+     "note": "Jaw muscles shiver too."
+    },
+    {
+     "answer": "Numbness",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Numb fingers",
+      "Numb"
+     ],
+     "note": "Nerves slow down in the cold."
+    },
+    {
+     "answer": "Frostbite",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Skin and tissue freeze."
+    },
+    {
+     "answer": "Hypothermia",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Your core temperature drops below 35 °C."
+    },
+    {
+     "answer": "Blue lips",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Blue fingers"
+     ],
+     "note": "Less oxygen-rich blood reaches the skin."
+    },
+    {
+     "answer": "Pale skin",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Blood vessels in the skin narrow to save heat."
+    },
+    {
+     "answer": "Runny nose",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Your nose warms incoming air and makes extra moisture."
+    },
+    {
+     "answer": "Red cheeks",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Rosy cheeks",
+      "Red nose"
+     ],
+     "note": "Blood rushes back to warm exposed skin."
+    },
+    {
+     "answer": "Stiff fingers",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Clumsy hands"
+     ],
+     "note": "Cold muscles and joints work more slowly."
+    },
+    {
+     "answer": "Needing to pee",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Cold diuresis",
+      "Need the toilet"
+     ],
+     "note": "Narrowed vessels raise blood pressure, so the kidneys make more urine."
+    },
+    {
+     "answer": "Vasoconstriction",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Blood vessels near the skin narrow to keep the core warm."
+    },
+    {
+     "answer": "Chilblains",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Itchy red swellings after cold skin warms too quickly."
+    },
+    {
+     "answer": "Chapped lips",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Dry skin"
+     ],
+     "note": "Cold air holds little moisture and dries out skin."
+    },
+    {
+     "answer": "Hunger",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Your body burns more energy to keep warm."
+    },
+    {
+     "answer": "Brown fat burning",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Brown fat",
+      "Non-shivering thermogenesis"
+     ],
+     "note": "Special fat cells burn energy to make heat."
+    },
+    {
+     "answer": "Slower heartbeat",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Slow pulse"
+     ],
+     "note": "In hypothermia the heart slows down."
+    },
+    {
+     "answer": "Huddling up",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Curling up"
+     ],
+     "note": "Curling up reduces the skin area that loses heat."
+    },
+    {
+     "answer": "Raynaud’s phenomenon",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Raynaud's",
+      "Raynauds"
+     ],
+     "note": "Fingers turn white, then blue, then red."
+    },
+    {
+     "answer": "Frostnip",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A mild, early stage of frostbite."
+    },
+    {
+     "answer": "Confusion",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Drowsiness"
+     ],
+     "note": "Hypothermia slows the brain."
+    },
+    {
+     "answer": "Cold shock",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Gasp reflex"
+     ],
+     "note": "Sudden cold water makes you gasp and breathe fast."
+    },
+    {
+     "answer": "Hunting reaction",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Cold-induced vasodilation"
+     ],
+     "note": "In the cold, finger blood vessels open in waves every few minutes to stop frostbite."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name a way animals survive the winter.",
+   "answers": [
+    {
+     "answer": "Hibernation",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Hibernate"
+     ],
+     "note": "A deep sleep where body temperature and heart rate drop."
+    },
+    {
+     "answer": "Migration",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Migrate"
+     ],
+     "note": "Moving to warmer places for winter."
+    },
+    {
+     "answer": "Thick fur",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Fur",
+      "Winter coat"
+     ],
+     "note": "Many mammals grow a thicker coat."
+    },
+    {
+     "answer": "Storing food",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Caching",
+      "Food stores"
+     ],
+     "note": "Squirrels and jays hide food for later."
+    },
+    {
+     "answer": "Fat reserves",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Storing fat",
+      "Fat"
+     ],
+     "note": "Animals eat a lot in autumn to build up fat."
+    },
+    {
+     "answer": "Huddling",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Penguins and bees huddle together to share warmth."
+    },
+    {
+     "answer": "Burrowing",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Burrow",
+      "Digging in"
+     ],
+     "note": "Underground it stays warmer than outside."
+    },
+    {
+     "answer": "Changing colour",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Turning white",
+      "White coat"
+     ],
+     "note": "Stoats and hares turn white to hide in the snow."
+    },
+    {
+     "answer": "Torpor",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A short, light form of hibernation, often just overnight."
+    },
+    {
+     "answer": "Blubber",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A thick fat layer that keeps seals and whales warm."
+    },
+    {
+     "answer": "Fluffing feathers",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Fluffing up",
+      "Feathers"
+     ],
+     "note": "Trapped air keeps birds warm."
+    },
+    {
+     "answer": "Dens",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Den",
+      "Snow den"
+     ],
+     "note": "Bears and polar bears shelter in dens."
+    },
+    {
+     "answer": "Shivering",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Birds and mammals shiver to make heat."
+    },
+    {
+     "answer": "Brumation",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The reptile version of hibernation."
+    },
+    {
+     "answer": "Antifreeze proteins",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Antifreeze"
+     ],
+     "note": "Some fish and insects make proteins that stop ice growing."
+    },
+    {
+     "answer": "Freezing solid",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Freeze tolerance"
+     ],
+     "note": "Wood frogs freeze, then thaw in spring."
+    },
+    {
+     "answer": "Overwintering as eggs",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Eggs",
+      "Overwintering"
+     ],
+     "note": "Many insects spend winter as eggs or pupae."
+    },
+    {
+     "answer": "Diapause",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A pause in development to wait out the cold."
+    },
+    {
+     "answer": "Living under the snow",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Subnivean zone"
+     ],
+     "note": "Voles and lemmings tunnel under the snow, where it’s warmer."
+    },
+    {
+     "answer": "Countercurrent heat exchange",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Countercurrent"
+     ],
+     "note": "Warm and cold blood vessels swap heat in birds’ legs."
+    },
+    {
+     "answer": "Supercooling",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Some insects keep their body fluids liquid below 0 °C."
+    },
+    {
+     "answer": "Hiding in caves",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Caves"
+     ],
+     "note": "Bats hibernate in caves where the temperature stays steady."
+    },
+    {
+     "answer": "Sun basking",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Basking"
+     ],
+     "note": "Butterflies and lizards bask on sunny winter days."
+    },
+    {
+     "answer": "Snow roosting",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Snow burrows"
+     ],
+     "note": "Grouse dive into snow to sleep in it."
+    },
+    {
+     "answer": "Brain shrinking",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Dehnel's phenomenon",
+      "Shrinking"
+     ],
+     "note": "Shrews shrink their brain and skull in winter to save energy, then regrow them."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name a star, constellation or sky sight best seen in winter (northern hemisphere).",
+   "answers": [
+    {
+     "answer": "Orion",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The great hunter dominates the winter sky."
+    },
+    {
+     "answer": "Sirius",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Dog Star"
+     ],
+     "note": "The brightest star in the night sky."
+    },
+    {
+     "answer": "Orion’s Belt",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Orion's Belt",
+      "Three Kings"
+     ],
+     "note": "Three stars in a neat row."
+    },
+    {
+     "answer": "Betelgeuse",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Orion’s red shoulder."
+    },
+    {
+     "answer": "Pleiades",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Seven Sisters"
+     ],
+     "note": "A sparkling cluster in Taurus."
+    },
+    {
+     "answer": "Rigel",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Orion’s blue-white foot."
+    },
+    {
+     "answer": "Taurus",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The bull, with Aldebaran as its eye."
+    },
+    {
+     "answer": "Gemini",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The twins Castor and Pollux."
+    },
+    {
+     "answer": "Aldebaran",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The red eye of Taurus."
+    },
+    {
+     "answer": "Orion Nebula",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A glowing star nursery below Orion’s Belt."
+    },
+    {
+     "answer": "Geminids",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Geminid meteor shower"
+     ],
+     "note": "One of the year’s best meteor showers, peaking mid-December."
+    },
+    {
+     "answer": "Capella",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The bright star of Auriga, high overhead on winter nights."
+    },
+    {
+     "answer": "Procyon",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The bright star of Canis Minor."
+    },
+    {
+     "answer": "Canis Major",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The great dog, home of Sirius."
+    },
+    {
+     "answer": "Castor",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "One of the Gemini twins."
+    },
+    {
+     "answer": "Pollux",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The brighter Gemini twin."
+    },
+    {
+     "answer": "Winter Triangle",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Betelgeuse, Sirius and Procyon form a big triangle."
+    },
+    {
+     "answer": "Hyades",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A V-shaped cluster forming the bull’s face."
+    },
+    {
+     "answer": "Auriga",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The charioteer, with Capella."
+    },
+    {
+     "answer": "Quadrantids",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Quadrantid"
+     ],
+     "note": "A sharp meteor shower peaking in early January."
+    },
+    {
+     "answer": "Winter Hexagon",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Winter Circle"
+     ],
+     "note": "Six bright stars forming a giant hexagon."
+    },
+    {
+     "answer": "Crab Nebula",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A supernova remnant near the tip of a Taurus horn."
+    },
+    {
+     "answer": "Canis Minor",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The little dog, home of the bright star Procyon."
+    },
+    {
+     "answer": "Ursids",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Ursid"
+     ],
+     "note": "A small meteor shower around 22 December."
+    },
+    {
+     "answer": "Lepus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The hare beneath Orion’s feet."
+    },
+    {
+     "answer": "Monoceros",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The faint unicorn inside the Winter Triangle."
+    },
+    {
+     "answer": "Rosette Nebula",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A flower-shaped nebula in Monoceros."
+    },
+    {
+     "answer": "Hind’s Crimson Star",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Hind's Crimson Star",
+      "R Leporis"
+     ],
+     "note": "A deep-red carbon star in Lepus, one of the reddest stars you can see."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name something cells or living things use to survive freezing.",
+   "answers": [
+    {
+     "answer": "Antifreeze proteins",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Antifreeze protein",
+      "Antifreeze"
+     ],
+     "note": "Stick to tiny ice crystals and stop them growing."
+    },
+    {
+     "answer": "Sugar",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Sugars"
+     ],
+     "note": "Sugar in cells lowers the freezing point."
+    },
+    {
+     "answer": "Glucose",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Wood frogs flood their cells with glucose before freezing."
+    },
+    {
+     "answer": "Fat",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Fat layer"
+     ],
+     "note": "Insulates the body from the cold."
+    },
+    {
+     "answer": "Brown fat",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Brown adipose tissue"
+     ],
+     "note": "Fat cells packed with mitochondria that burn energy to make heat."
+    },
+    {
+     "answer": "Glycerol",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Glycerine",
+      "Glycerin"
+     ],
+     "note": "Insects make it as a natural antifreeze."
+    },
+    {
+     "answer": "Dormancy",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Many plants and seeds wait out winter in a resting state."
+    },
+    {
+     "answer": "Seeds",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Seed"
+     ],
+     "note": "Dry seeds can survive deep freezes."
+    },
+    {
+     "answer": "Spores",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Spore"
+     ],
+     "note": "Tough, dried-out cells that survive extreme cold."
+    },
+    {
+     "answer": "Cryoprotectants",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Cryoprotectant"
+     ],
+     "note": "Chemicals that protect cells from ice damage."
+    },
+    {
+     "answer": "Mitochondria",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Burn fuel to release heat as well as make ATP."
+    },
+    {
+     "answer": "Trehalose",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A sugar that protects tardigrades and some insects from drying and freezing."
+    },
+    {
+     "answer": "Ice-nucleating proteins",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Ice nucleators"
+     ],
+     "note": "Make ice form outside cells, where it does less harm."
+    },
+    {
+     "answer": "Dehydration",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Drying out"
+     ],
+     "note": "Removing water means less ice can form inside."
+    },
+    {
+     "answer": "Cryptobiosis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Tun state",
+      "Tun"
+     ],
+     "note": "Tardigrades curl into a dried “tun” that survives freezing."
+    },
+    {
+     "answer": "Sorbitol",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A sugar alcohol some insects use as antifreeze."
+    },
+    {
+     "answer": "Supercooling",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Keeping fluids liquid below 0 °C."
+    },
+    {
+     "answer": "Unsaturated fats",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Unsaturated fatty acids"
+     ],
+     "note": "Keep cell membranes flexible in the cold."
+    },
+    {
+     "answer": "Cold shock proteins",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cold-shock proteins"
+     ],
+     "note": "Help cells keep working in the cold."
+    },
+    {
+     "answer": "Proline",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "An amino acid that protects plant cells from freezing."
+    },
+    {
+     "answer": "Urea",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Some frogs store it to help survive freezing."
+    },
+    {
+     "answer": "Endospores",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Endospore"
+     ],
+     "note": "Bacterial spores that survive freezing for years."
+    },
+    {
+     "answer": "Ice-binding proteins",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Ice binding proteins"
+     ],
+     "note": "Snow fleas and snow algae use them."
+    },
+    {
+     "answer": "Thick cell walls",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Cell wall"
+     ],
+     "note": "Help plant cells withstand ice outside them."
+    },
+    {
+     "answer": "Thermogenin",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "UCP1",
+      "Uncoupling protein 1"
+     ],
+     "note": "A protein in brown fat that turns fuel straight into heat."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name something to do with ice, snow or cold in physics.",
+   "answers": [
+    {
+     "answer": "Freezing point",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "0 °C",
+      "Zero degrees"
+     ],
+     "note": "Water freezes at 0 °C at normal pressure."
+    },
+    {
+     "answer": "Absolute zero",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The coldest possible temperature: −273.15 °C."
+    },
+    {
+     "answer": "Snowflake",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Snowflakes",
+      "Snow crystal"
+     ],
+     "note": "Ice crystals almost always grow with six sides."
+    },
+    {
+     "answer": "Frost",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Water vapour turns straight into ice crystals."
+    },
+    {
+     "answer": "Ice floats",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Density of ice",
+      "Expansion of water"
+     ],
+     "note": "Water expands by about 9% when it freezes."
+    },
+    {
+     "answer": "Kelvin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "The temperature scale that starts at absolute zero."
+    },
+    {
+     "answer": "Insulation",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Slows down the flow of heat."
+    },
+    {
+     "answer": "Conduction",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Heat flowing through a material; metal feels colder than wood."
+    },
+    {
+     "answer": "Latent heat",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Energy needed to melt ice without changing its temperature."
+    },
+    {
+     "answer": "Sublimation",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Ice can turn straight into vapour."
+    },
+    {
+     "answer": "Wind chill",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Windchill"
+     ],
+     "note": "Wind makes it feel colder by carrying heat away faster."
+    },
+    {
+     "answer": "Supercooling",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Very pure water can stay liquid below 0 °C."
+    },
+    {
+     "answer": "Liquid nitrogen",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Boils at −196 °C and is used to freeze things in an instant."
+    },
+    {
+     "answer": "Superconductivity",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Superconductor"
+     ],
+     "note": "Some materials lose all resistance when very cold."
+    },
+    {
+     "answer": "Hail",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hailstones"
+     ],
+     "note": "Ice balls that grow in strong storm updrafts."
+    },
+    {
+     "answer": "Albedo",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Snow reflects up to about 90% of sunlight."
+    },
+    {
+     "answer": "Black ice",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "A thin, clear layer of ice that’s hard to see."
+    },
+    {
+     "answer": "Cryogenics",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The science of extremely low temperatures."
+    },
+    {
+     "answer": "Regelation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Ice melts under pressure and refreezes when the pressure goes."
+    },
+    {
+     "answer": "Bose–Einstein condensate",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Bose-Einstein condensate",
+      "BEC"
+     ],
+     "note": "Atoms cooled almost to absolute zero act as one."
+    },
+    {
+     "answer": "Superfluid",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Superfluid helium"
+     ],
+     "note": "Liquid helium that flows with no friction."
+    },
+    {
+     "answer": "Thermal expansion",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Most things shrink in the cold."
+    },
+    {
+     "answer": "Ice skating",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Skating"
+     ],
+     "note": "A thin slippery layer forms on the ice’s surface."
+    },
+    {
+     "answer": "Mpemba effect",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "The claim that hot water sometimes freezes faster than cold."
+    },
+    {
+     "answer": "Brinicle",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Ice finger of death"
+     ],
+     "note": "A tube of ice that grows down from sea ice as salty brine sinks."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a type of snow, ice or frozen ground.",
+   "answers": [
+    {
+     "answer": "Snowflake",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Snowflakes"
+     ],
+     "note": "A single crystal or clump of ice crystals."
+    },
+    {
+     "answer": "Icicle",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Icicles"
+     ],
+     "note": "Forms as dripping water freezes."
+    },
+    {
+     "answer": "Hail",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Hailstone"
+     ],
+     "note": "Balls of ice from thunderstorms."
+    },
+    {
+     "answer": "Glacier",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Glaciers"
+     ],
+     "note": "A slowly flowing river of ice."
+    },
+    {
+     "answer": "Iceberg",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Icebergs"
+     ],
+     "note": "A chunk of ice floating in the sea."
+    },
+    {
+     "answer": "Frost",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Ice crystals that form on cold surfaces."
+    },
+    {
+     "answer": "Sleet",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A mix of rain and snow, or small ice pellets."
+    },
+    {
+     "answer": "Sea ice",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Pack ice"
+     ],
+     "note": "Frozen seawater around the poles."
+    },
+    {
+     "answer": "Permafrost",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Ground that stays frozen for at least two years."
+    },
+    {
+     "answer": "Powder snow",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Powder"
+     ],
+     "note": "Light, dry snow loved by skiers."
+    },
+    {
+     "answer": "Slush",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Half-melted, watery snow on roads and paths."
+    },
+    {
+     "answer": "Black ice",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A transparent layer of ice on roads."
+    },
+    {
+     "answer": "Hoar frost",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Hoarfrost"
+     ],
+     "note": "Feathery ice crystals that grow on cold nights."
+    },
+    {
+     "answer": "Rime",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Rime ice"
+     ],
+     "note": "Ice formed when freezing fog hits cold objects."
+    },
+    {
+     "answer": "Ice sheet",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Ice cap"
+     ],
+     "note": "Greenland and Antarctica are covered by them."
+    },
+    {
+     "answer": "Graupel",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Snow pellets",
+      "Soft hail"
+     ],
+     "note": "Soft pellets of rimed snow."
+    },
+    {
+     "answer": "Firn",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Névé",
+      "Neve"
+     ],
+     "note": "Old granular snow turning into glacier ice."
+    },
+    {
+     "answer": "Freezing rain",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Rain that freezes on contact with cold surfaces."
+    },
+    {
+     "answer": "Cornice",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "An overhanging lip of snow on a ridge."
+    },
+    {
+     "answer": "Diamond dust",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Tiny ice crystals glittering in clear, cold air."
+    },
+    {
+     "answer": "Sastrugi",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Wind-carved ridges in snow."
+    },
+    {
+     "answer": "Pingo",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A hill of earth pushed up by ice in permafrost."
+    },
+    {
+     "answer": "Frazil ice",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Frazil"
+     ],
+     "note": "Loose ice crystals in very cold water."
+    },
+    {
+     "answer": "Pancake ice",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Round plates of ice that form on choppy seas."
+    },
+    {
+     "answer": "Needle ice",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Ice needles that grow out of the soil."
+    },
+    {
+     "answer": "Ice lens",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Ice lenses"
+     ],
+     "note": "Layers of ice in soil that heave the ground up."
+    },
+    {
+     "answer": "Penitentes",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Tall blades of snow up to several metres high, found high in the Andes."
+    }
+   ]
+  }
+ ]
+}
