@@ -1,0 +1,1571 @@
+{
+ "date": "2026-12-14",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name something that changes colour in a chemical reaction or test.",
+   "answers": [
+    {
+     "answer": "Litmus paper",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Litmus"
+     ],
+     "note": "Turns red in acid and blue in alkali."
+    },
+    {
+     "answer": "Universal indicator",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Indicator"
+     ],
+     "note": "Changes through a rainbow of colours with pH."
+    },
+    {
+     "answer": "Red cabbage juice",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Red cabbage"
+     ],
+     "note": "A natural indicator that turns pink in acid and green in alkali."
+    },
+    {
+     "answer": "Rust",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Rusting iron"
+     ],
+     "note": "Iron turns orange-brown as it reacts with oxygen and water."
+    },
+    {
+     "answer": "Copper turning green",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Patina",
+      "Verdigris",
+      "Statue of Liberty"
+     ],
+     "note": "Copper slowly forms a green coat — like the Statue of Liberty."
+    },
+    {
+     "answer": "Apple browning",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Cut apple"
+     ],
+     "note": "Enzymes react with oxygen and turn the flesh brown."
+    },
+    {
+     "answer": "Iodine and starch",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Iodine test",
+      "Starch test"
+     ],
+     "note": "Turns blue-black when starch is present."
+    },
+    {
+     "answer": "Phenolphthalein",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Turns pink in alkali."
+    },
+    {
+     "answer": "Benedict’s test",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Benedict's solution",
+      "Benedict's"
+     ],
+     "note": "Turns brick-red when sugar is present."
+    },
+    {
+     "answer": "Flame test",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Flame tests"
+     ],
+     "note": "Different metals burn with different coloured flames."
+    },
+    {
+     "answer": "Biuret test",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Biuret"
+     ],
+     "note": "Turns purple when protein is present."
+    },
+    {
+     "answer": "Silver tarnishing",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Tarnish"
+     ],
+     "note": "Silver darkens as it reacts with sulfur in the air."
+    },
+    {
+     "answer": "Methyl orange",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Red in acid, yellow in alkali."
+    },
+    {
+     "answer": "Bromothymol blue",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Yellow in acid, blue in alkali."
+    },
+    {
+     "answer": "Copper sulfate and water",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Anhydrous copper sulfate",
+      "Copper sulphate"
+     ],
+     "note": "White powder turns blue when water is added."
+    },
+    {
+     "answer": "Cobalt chloride paper",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Cobalt chloride"
+     ],
+     "note": "Blue paper turns pink when wet."
+    },
+    {
+     "answer": "Autumn leaves",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Leaves"
+     ],
+     "note": "Chlorophyll breaks down, revealing yellows and reds."
+    },
+    {
+     "answer": "Hair dye",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Chemical reactions inside the hair make new colours."
+    },
+    {
+     "answer": "Toasting bread",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Toast",
+      "Maillard reaction"
+     ],
+     "note": "The Maillard reaction turns food brown."
+    },
+    {
+     "answer": "Bleach",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Breaks down coloured molecules."
+    },
+    {
+     "answer": "Limewater test",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Limewater"
+     ],
+     "note": "Turns cloudy white when carbon dioxide bubbles through."
+    },
+    {
+     "answer": "Pregnancy test",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A line appears when the hormone hCG is detected."
+    },
+    {
+     "answer": "Ripening banana",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Banana"
+     ],
+     "note": "Green turns yellow as chlorophyll breaks down."
+    },
+    {
+     "answer": "Blue bottle experiment",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Blue bottle"
+     ],
+     "note": "A solution turns blue when shaken, then clear again."
+    },
+    {
+     "answer": "Traffic light reaction",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Cycles from green to red to yellow when shaken."
+    },
+    {
+     "answer": "Briggs–Rauscher reaction",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Briggs-Rauscher",
+      "Oscillating reaction"
+     ],
+     "note": "Flips back and forth between clear, amber and blue by itself."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a part of the body you can see from the outside.",
+   "answers": [
+    {
+     "answer": "Hand",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Hands"
+     ],
+     "note": "Each hand has 27 bones."
+    },
+    {
+     "answer": "Eye",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Eyes"
+     ],
+     "note": "The only place doctors can see blood vessels directly."
+    },
+    {
+     "answer": "Nose",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Can tell apart a huge number of smells."
+    },
+    {
+     "answer": "Hair",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "You have about 100,000 hairs on your head."
+    },
+    {
+     "answer": "Ear",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Ears"
+     ],
+     "note": "Your ears keep growing slowly all your life."
+    },
+    {
+     "answer": "Elbow",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Its pointy tip is the end of the ulna."
+    },
+    {
+     "answer": "Knee",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Knees"
+     ],
+     "note": "Kneecaps aren’t fully hardened at birth."
+    },
+    {
+     "answer": "Fingernail",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Nails",
+      "Nail",
+      "Fingernails"
+     ],
+     "note": "Grows about 3 mm a month."
+    },
+    {
+     "answer": "Eyebrow",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Eyebrows"
+     ],
+     "note": "Help keep sweat out of your eyes."
+    },
+    {
+     "answer": "Belly button",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Navel",
+      "Tummy button"
+     ],
+     "note": "Where the umbilical cord was attached."
+    },
+    {
+     "answer": "Eyelash",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Eyelashes"
+     ],
+     "note": "Each lasts a few months before falling out."
+    },
+    {
+     "answer": "Knuckle",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Knuckles"
+     ],
+     "note": "The joints of your fingers."
+    },
+    {
+     "answer": "Freckles",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Freckle"
+     ],
+     "note": "Small patches of extra melanin."
+    },
+    {
+     "answer": "Wrist",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Has eight small bones."
+    },
+    {
+     "answer": "Heel",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes the first impact when you walk."
+    },
+    {
+     "answer": "Earlobe",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Ear lobe"
+     ],
+     "note": "Some earlobes hang free, others are attached."
+    },
+    {
+     "answer": "Temple",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Temples"
+     ],
+     "note": "The flat spot at the side of your head."
+    },
+    {
+     "answer": "Nostril",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Nostrils"
+     ],
+     "note": "Usually one nostril works harder than the other at a time."
+    },
+    {
+     "answer": "Armpit",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Underarm",
+      "Axilla"
+     ],
+     "note": "Full of sweat glands."
+    },
+    {
+     "answer": "Nape",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Nape of the neck"
+     ],
+     "note": "The back of the neck."
+    },
+    {
+     "answer": "Cuticle",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Thin skin at the base of a nail."
+    },
+    {
+     "answer": "Lunula",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Lunulae"
+     ],
+     "note": "The pale half-moon at the base of a nail."
+    },
+    {
+     "answer": "Tragus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The little flap at the front of your ear."
+    },
+    {
+     "answer": "Philtrum",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "The groove between your nose and upper lip."
+    },
+    {
+     "answer": "Columella",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "The strip of skin between your nostrils."
+    },
+    {
+     "answer": "Glabella",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "The smooth spot between your eyebrows."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name a plant that can live in the desert.",
+   "answers": [
+    {
+     "answer": "Cactus",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Cacti"
+     ],
+     "note": "Stores water in its thick stem."
+    },
+    {
+     "answer": "Aloe vera",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Aloe"
+     ],
+     "note": "Its gel stores water in fleshy leaves."
+    },
+    {
+     "answer": "Saguaro",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Saguaro cactus"
+     ],
+     "note": "Can grow over 12 m tall and live 150 years."
+    },
+    {
+     "answer": "Agave",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Used to make tequila."
+    },
+    {
+     "answer": "Prickly pear",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Opuntia"
+     ],
+     "note": "A cactus with flat pads and edible fruit."
+    },
+    {
+     "answer": "Joshua tree",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A tree-like yucca of the Mojave Desert."
+    },
+    {
+     "answer": "Date palm",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Date"
+     ],
+     "note": "Grows at desert oases and has been farmed for thousands of years."
+    },
+    {
+     "answer": "Yucca",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Relies on tiny yucca moths to pollinate its flowers."
+    },
+    {
+     "answer": "Tumbleweed",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Russian thistle"
+     ],
+     "note": "Breaks off and rolls in the wind to spread seeds."
+    },
+    {
+     "answer": "Barrel cactus",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Leans towards the south."
+    },
+    {
+     "answer": "Acacia",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Deep roots reach water far below."
+    },
+    {
+     "answer": "Sagebrush",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Fills the air with a strong smell after rain."
+    },
+    {
+     "answer": "Mesquite",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Roots can go down over 50 m."
+    },
+    {
+     "answer": "Creosote bush",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Some clones are over 11,000 years old."
+    },
+    {
+     "answer": "Living stones",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Lithops"
+     ],
+     "note": "Look just like pebbles."
+    },
+    {
+     "answer": "Ocotillo",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Grows leaves quickly after rain, then drops them."
+    },
+    {
+     "answer": "Organ pipe cactus",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Has many upright stems like organ pipes."
+    },
+    {
+     "answer": "Desert rose",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Adenium"
+     ],
+     "note": "Stores water in a swollen trunk."
+    },
+    {
+     "answer": "Jojoba",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Its seeds make an oily wax used in cosmetics."
+    },
+    {
+     "answer": "Palo verde",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Its green bark can make food from sunlight."
+    },
+    {
+     "answer": "Spinifex",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A spiky grass covering Australian deserts."
+    },
+    {
+     "answer": "Resurrection plant",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Rose of Jericho"
+     ],
+     "note": "Dries up, then turns green again with water."
+    },
+    {
+     "answer": "Saltbush",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Can grow in salty desert soils."
+    },
+    {
+     "answer": "Quiver tree",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Its branches were once used to make arrow quivers."
+    },
+    {
+     "answer": "Welwitschia",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Grows just two leaves in its whole life of over 1,000 years."
+    },
+    {
+     "answer": "Boojum tree",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Cirio"
+     ],
+     "note": "A strange, upside-down-carrot-shaped tree from Baja California."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name an everyday word or name that comes from astronomy.",
+   "answers": [
+    {
+     "answer": "Sunday",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Monday",
+      "Saturday"
+     ],
+     "note": "Named after the Sun, the Moon and Saturn."
+    },
+    {
+     "answer": "Month",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Comes from the Moon."
+    },
+    {
+     "answer": "Galaxy",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "From the Greek for milk — the Milky Way."
+    },
+    {
+     "answer": "Disaster",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "From Latin “bad star.”"
+    },
+    {
+     "answer": "Lunatic",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Lunacy"
+     ],
+     "note": "Once thought to be caused by the Moon."
+    },
+    {
+     "answer": "Astronaut",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Greek for “star sailor.”"
+    },
+    {
+     "answer": "Cosmetic",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Cosmetics"
+     ],
+     "note": "From the Greek “kosmos,” meaning order or arrangement."
+    },
+    {
+     "answer": "Planet",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "From the Greek for “wanderer.”"
+    },
+    {
+     "answer": "Asterisk",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Means “little star.”"
+    },
+    {
+     "answer": "Equinox",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Equal night and day."
+    },
+    {
+     "answer": "Solstice",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "From Latin for “Sun stands still.”"
+    },
+    {
+     "answer": "Jovial",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "From Jupiter — people born under it were said to be cheerful."
+    },
+    {
+     "answer": "Mercurial",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "From Mercury — quick and changeable."
+    },
+    {
+     "answer": "Martial",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "From Mars, the god of war."
+    },
+    {
+     "answer": "Zenith",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The point directly overhead; it came into English from Arabic."
+    },
+    {
+     "answer": "Nadir",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The point directly below; also from Arabic."
+    },
+    {
+     "answer": "Considering",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Consider"
+     ],
+     "note": "May come from Latin for “with the stars.”"
+    },
+    {
+     "answer": "Saturnine",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Gloomy, like the slow planet Saturn."
+    },
+    {
+     "answer": "Ill-starred",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Star-crossed"
+     ],
+     "note": "Unlucky, as if born under bad stars."
+    },
+    {
+     "answer": "Apogee",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The farthest point of an orbit — also used for a high point."
+    },
+    {
+     "answer": "Dog days",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Hot summer days when Sirius, the Dog Star, rises with the Sun."
+    },
+    {
+     "answer": "Cosmopolitan",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Cosmos"
+     ],
+     "note": "From the Greek for “citizen of the cosmos.”"
+    },
+    {
+     "answer": "Aster",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The aster flower is named after the Greek word for star."
+    },
+    {
+     "answer": "Influenza",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Flu"
+     ],
+     "note": "Italian for “influence” — illness was once blamed on the stars."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name something that can damage DNA.",
+   "answers": [
+    {
+     "answer": "UV light",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ultraviolet",
+      "UV",
+      "Sunlight",
+      "Sunburn"
+     ],
+     "note": "Can make DNA letters stick together."
+    },
+    {
+     "answer": "X-rays",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "X-ray"
+     ],
+     "note": "High-energy rays that can break DNA."
+    },
+    {
+     "answer": "Smoking",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Cigarettes",
+      "Tobacco smoke",
+      "Tobacco"
+     ],
+     "note": "Contains many chemicals that damage DNA."
+    },
+    {
+     "answer": "Radiation",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Many kinds of radiation can damage DNA."
+    },
+    {
+     "answer": "Gamma rays",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Gamma radiation"
+     ],
+     "note": "Very high-energy radiation."
+    },
+    {
+     "answer": "Chemicals",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Carcinogens",
+      "Carcinogen"
+     ],
+     "note": "Many chemicals can change DNA."
+    },
+    {
+     "answer": "Free radicals",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Reactive oxygen species",
+      "Oxidative stress"
+     ],
+     "note": "Unstable molecules made by normal metabolism."
+    },
+    {
+     "answer": "Alcohol",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Acetaldehyde"
+     ],
+     "note": "Broken down into acetaldehyde, which damages DNA."
+    },
+    {
+     "answer": "Radon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A radioactive gas that can build up in homes."
+    },
+    {
+     "answer": "Viruses",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Virus",
+      "HPV"
+     ],
+     "note": "Some viruses insert their DNA into ours."
+    },
+    {
+     "answer": "Asbestos",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Its fibres can lead to DNA damage in the lungs."
+    },
+    {
+     "answer": "Benzene",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A chemical in petrol and smoke."
+    },
+    {
+     "answer": "Copying errors",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Replication errors",
+      "Mistakes in copying"
+     ],
+     "note": "Cells sometimes copy DNA wrongly."
+    },
+    {
+     "answer": "Heat",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "High temperatures"
+     ],
+     "note": "Very high heat breaks DNA apart."
+    },
+    {
+     "answer": "Cosmic rays",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Space radiation"
+     ],
+     "note": "A risk for astronauts."
+    },
+    {
+     "answer": "Chemotherapy",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Chemotherapy drugs"
+     ],
+     "note": "Many drugs work by damaging cancer cells’ DNA."
+    },
+    {
+     "answer": "Formaldehyde",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Can link DNA to proteins."
+    },
+    {
+     "answer": "Aflatoxin",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A poison from moulds on nuts and grains."
+    },
+    {
+     "answer": "Arsenic",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Damages DNA and blocks its repair."
+    },
+    {
+     "answer": "Mustard gas",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A war gas that links DNA strands together."
+    },
+    {
+     "answer": "Nitrosamines",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Nitrosamine"
+     ],
+     "note": "Found in some processed meats and tobacco."
+    },
+    {
+     "answer": "Ethidium bromide",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "A DNA stain used in labs — handled with gloves."
+    },
+    {
+     "answer": "Jumping genes",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Transposons",
+      "Transposable elements"
+     ],
+     "note": "Can hop into the middle of other genes."
+    },
+    {
+     "answer": "Burnt food",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Acrylamide"
+     ],
+     "note": "Burnt and very browned foods contain acrylamide."
+    },
+    {
+     "answer": "Ageing",
+     "tier": 6,
+     "tag": "C",
+     "aliases": [
+      "Aging"
+     ],
+     "note": "DNA damage builds up as we get older."
+    },
+    {
+     "answer": "Aristolochic acid",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A plant toxin from birthwort that leaves a clear fingerprint of DNA damage."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name a material that keeps heat in or out (a heat insulator).",
+   "answers": [
+    {
+     "answer": "Wool",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Traps air between its fibres."
+    },
+    {
+     "answer": "Polystyrene",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Styrofoam"
+     ],
+     "note": "Mostly trapped air bubbles."
+    },
+    {
+     "answer": "Air",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A poor conductor of heat, as long as it can’t move."
+    },
+    {
+     "answer": "Plastic",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Most plastics conduct heat poorly."
+    },
+    {
+     "answer": "Feathers",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Down",
+      "Duck down"
+     ],
+     "note": "Down jackets trap air."
+    },
+    {
+     "answer": "Fur",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Keeps animals warm in winter."
+    },
+    {
+     "answer": "Foam",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Foam insulation"
+     ],
+     "note": "Full of tiny pockets of gas."
+    },
+    {
+     "answer": "Wood",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Conducts heat much less than metal."
+    },
+    {
+     "answer": "Cork",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Full of tiny air-filled cells."
+    },
+    {
+     "answer": "Fibreglass",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Fiberglass",
+      "Glass wool"
+     ],
+     "note": "Common loft insulation."
+    },
+    {
+     "answer": "Rubber",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Used for oven gloves and handles."
+    },
+    {
+     "answer": "Vacuum",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Vacuum flask",
+      "Thermos"
+     ],
+     "note": "Heat can’t conduct through empty space."
+    },
+    {
+     "answer": "Fleece",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A polyester fabric that traps air."
+    },
+    {
+     "answer": "Snow",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Igloo"
+     ],
+     "note": "Igloos stay much warmer inside than outside."
+    },
+    {
+     "answer": "Blubber",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Keeps whales and seals warm."
+    },
+    {
+     "answer": "Cotton",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Insulates when dry, but not when wet."
+    },
+    {
+     "answer": "Straw",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Straw bales"
+     ],
+     "note": "Straw-bale houses are well insulated."
+    },
+    {
+     "answer": "Ceramic",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Ceramics"
+     ],
+     "note": "Used for mugs and space shuttle tiles."
+    },
+    {
+     "answer": "Brick",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Bricks"
+     ],
+     "note": "Slows heat flow through walls."
+    },
+    {
+     "answer": "Mineral wool",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Rock wool",
+      "Rockwool"
+     ],
+     "note": "Made by spinning melted rock into fibres."
+    },
+    {
+     "answer": "Paper",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Newspaper",
+      "Cardboard"
+     ],
+     "note": "Layers of paper trap air."
+    },
+    {
+     "answer": "Polyurethane foam",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "PU foam"
+     ],
+     "note": "Used in fridge walls."
+    },
+    {
+     "answer": "Double glazing",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A gap between two glass panes cuts heat loss."
+    },
+    {
+     "answer": "Cellulose insulation",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Cellulose"
+     ],
+     "note": "Made from recycled newspaper."
+    },
+    {
+     "answer": "Sheep’s wool insulation",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Sheep's wool"
+     ],
+     "note": "Used to insulate lofts."
+    },
+    {
+     "answer": "Aerogel",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Mostly air — one of the best insulators known."
+    },
+    {
+     "answer": "Space blanket",
+     "tier": 8,
+     "tag": "C",
+     "aliases": [
+      "Emergency blanket"
+     ],
+     "note": "Works mainly by reflecting heat, not by insulating."
+    },
+    {
+     "answer": "Hempcrete",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A building material of hemp and lime that insulates walls."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a mountain range.",
+   "answers": [
+    {
+     "answer": "Alps",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "The Alps"
+     ],
+     "note": "Europe’s great mountain range, across eight countries."
+    },
+    {
+     "answer": "Himalayas",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Himalaya"
+     ],
+     "note": "Home to Mount Everest."
+    },
+    {
+     "answer": "Rocky Mountains",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Rockies"
+     ],
+     "note": "Stretch about 4,800 km across North America."
+    },
+    {
+     "answer": "Andes",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The longest continental mountain range in the world."
+    },
+    {
+     "answer": "Pyrenees",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Separate Spain from France."
+    },
+    {
+     "answer": "Appalachians",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Appalachian Mountains"
+     ],
+     "note": "Once as tall as the Alps."
+    },
+    {
+     "answer": "Atlas Mountains",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Atlas"
+     ],
+     "note": "Run across Morocco, Algeria and Tunisia."
+    },
+    {
+     "answer": "Urals",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Ural Mountains"
+     ],
+     "note": "Often taken as the border between Europe and Asia."
+    },
+    {
+     "answer": "Jura",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Jura Mountains"
+     ],
+     "note": "Gave its name to the Jurassic period."
+    },
+    {
+     "answer": "Dolomites",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Pale peaks in northern Italy."
+    },
+    {
+     "answer": "Carpathians",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Carpathian Mountains"
+     ],
+     "note": "Curve through central and eastern Europe."
+    },
+    {
+     "answer": "Caucasus",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Caucasus Mountains"
+     ],
+     "note": "Home of Mount Elbrus."
+    },
+    {
+     "answer": "Apennines",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Run down the length of Italy."
+    },
+    {
+     "answer": "Sierra Nevada",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "In California, home of Yosemite."
+    },
+    {
+     "answer": "Cascades",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Cascade Range"
+     ],
+     "note": "A chain of volcanoes including Mount St Helens."
+    },
+    {
+     "answer": "Hindu Kush",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Mountains in Afghanistan and Pakistan."
+    },
+    {
+     "answer": "Karakoram",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Home of K2, the world’s second-highest mountain."
+    },
+    {
+     "answer": "Southern Alps",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "New Zealand’s mountain spine."
+    },
+    {
+     "answer": "Great Dividing Range",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Runs down eastern Australia."
+    },
+    {
+     "answer": "Drakensberg",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "South Africa’s highest mountains."
+    },
+    {
+     "answer": "Tian Shan",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "The “Heavenly Mountains” of Central Asia."
+    },
+    {
+     "answer": "Altai",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Altai Mountains"
+     ],
+     "note": "Where Russia, China, Mongolia and Kazakhstan meet."
+    },
+    {
+     "answer": "Zagros",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Zagros Mountains"
+     ],
+     "note": "Iran’s longest mountain range."
+    },
+    {
+     "answer": "Pamirs",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Pamir Mountains"
+     ],
+     "note": "Called the “roof of the world.”"
+    },
+    {
+     "answer": "Vosges",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Mountains in eastern France."
+    },
+    {
+     "answer": "Brooks Range",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Runs across northern Alaska."
+    },
+    {
+     "answer": "Transantarctic Mountains",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Divide East and West Antarctica."
+    },
+    {
+     "answer": "Rwenzori",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Ruwenzori",
+      "Mountains of the Moon"
+     ],
+     "note": "Snow-capped mountains near the equator in Africa."
+    },
+    {
+     "answer": "Mid-Atlantic Ridge",
+     "tier": 8,
+     "tag": "C",
+     "aliases": [],
+     "note": "The longest mountain range on Earth, mostly underwater."
+    },
+    {
+     "answer": "Gamburtsev Mountains",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "A mountain range the size of the Alps, buried under Antarctic ice."
+    }
+   ]
+  }
+ ]
+}
