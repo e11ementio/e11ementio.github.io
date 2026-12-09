@@ -1,0 +1,1662 @@
+{
+ "date": "2026-12-11",
+ "questions": [
+  {
+   "category": "Chemistry",
+   "prompt": "Name something made from crude oil.",
+   "answers": [
+    {
+     "answer": "Petrol",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Gasoline",
+      "Gas"
+     ],
+     "note": "Refined from crude oil to power most cars."
+    },
+    {
+     "answer": "Plastic",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Plastics"
+     ],
+     "note": "Most plastics are made from chemicals refined from oil or gas."
+    },
+    {
+     "answer": "Diesel",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "A heavier fuel than petrol, used in lorries, trains and ships."
+    },
+    {
+     "answer": "Jet fuel",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Kerosene",
+      "Paraffin"
+     ],
+     "note": "Planes burn kerosene, a fraction between petrol and diesel."
+    },
+    {
+     "answer": "Asphalt",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Bitumen",
+      "Tarmac",
+      "Tar"
+     ],
+     "note": "The sticky black binder in road surfaces."
+    },
+    {
+     "answer": "Motor oil",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Engine oil",
+      "Lubricating oil",
+      "Lubricant"
+     ],
+     "note": "Keeps engine parts sliding smoothly."
+    },
+    {
+     "answer": "Nylon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "A synthetic fibre first made in the 1930s."
+    },
+    {
+     "answer": "Polyester",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "The most common synthetic fabric in clothes."
+    },
+    {
+     "answer": "Candle wax",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Paraffin wax",
+      "Wax",
+      "Candles"
+     ],
+     "note": "Most cheap candles are made of paraffin wax from oil."
+    },
+    {
+     "answer": "LPG",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Propane",
+      "Butane",
+      "Liquefied petroleum gas"
+     ],
+     "note": "Bottled gas for barbecues and camping stoves."
+    },
+    {
+     "answer": "Petroleum jelly",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Vaseline"
+     ],
+     "note": "A soft, waxy jelly used on skin and lips."
+    },
+    {
+     "answer": "Polystyrene",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Styrofoam"
+     ],
+     "note": "Used for packaging and foam cups."
+    },
+    {
+     "answer": "Synthetic rubber",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Most car tyres use rubber made from oil."
+    },
+    {
+     "answer": "Crayons",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Crayon"
+     ],
+     "note": "Coloured paraffin wax."
+    },
+    {
+     "answer": "Detergent",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Detergents",
+      "Washing-up liquid"
+     ],
+     "note": "Many detergents are made from petrochemicals."
+    },
+    {
+     "answer": "Heating oil",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Fuel oil"
+     ],
+     "note": "Burned to heat homes and power ships."
+    },
+    {
+     "answer": "Naphtha",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A light fraction turned into plastics and petrol."
+    },
+    {
+     "answer": "Lipstick",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Many contain paraffin wax and mineral oil."
+    },
+    {
+     "answer": "Ink",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Printer ink"
+     ],
+     "note": "Many inks are made with oil-based solvents and pigments."
+    },
+    {
+     "answer": "Aspirin",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Made from benzene-derived chemicals rather than willow bark today."
+    },
+    {
+     "answer": "Chewing gum",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Gum base"
+     ],
+     "note": "Modern gum base is a synthetic rubber."
+    },
+    {
+     "answer": "Acrylic paint",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Acrylic"
+     ],
+     "note": "Made from oil-derived acrylic polymers."
+    },
+    {
+     "answer": "Food colouring",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Food dye"
+     ],
+     "note": "Many synthetic food dyes are made from petrochemicals."
+    },
+    {
+     "answer": "Petroleum coke",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Petcoke"
+     ],
+     "note": "A solid, carbon-rich leftover used as fuel."
+    },
+    {
+     "answer": "Sulfur",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Sulphur"
+     ],
+     "note": "Much of the world’s sulfur is removed from oil and gas."
+    },
+    {
+     "answer": "Vanillin",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Synthetic vanilla"
+     ],
+     "note": "Much artificial vanilla flavour is made from guaiacol, a petrochemical."
+    }
+   ]
+  },
+  {
+   "category": "Human Biology",
+   "prompt": "Name a medical condition that isn’t caused by an infection.",
+   "answers": [
+    {
+     "answer": "Diabetes",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The body can’t control its blood sugar properly."
+    },
+    {
+     "answer": "Asthma",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "The airways narrow and swell, making breathing hard."
+    },
+    {
+     "answer": "Cancer",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Cells grow out of control."
+    },
+    {
+     "answer": "Allergy",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Allergies",
+      "Hay fever"
+     ],
+     "note": "The immune system overreacts to harmless things like pollen."
+    },
+    {
+     "answer": "Arthritis",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Osteoarthritis",
+      "Rheumatoid arthritis"
+     ],
+     "note": "Painful, stiff joints."
+    },
+    {
+     "answer": "Migraine",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Migraines"
+     ],
+     "note": "Severe headaches, sometimes with flashing lights."
+    },
+    {
+     "answer": "Heart disease",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Heart attack"
+     ],
+     "note": "The leading cause of death worldwide."
+    },
+    {
+     "answer": "Stroke",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Blood supply to part of the brain is cut off."
+    },
+    {
+     "answer": "Epilepsy",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Repeated seizures caused by bursts of brain activity."
+    },
+    {
+     "answer": "Eczema",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Dry, itchy, inflamed skin."
+    },
+    {
+     "answer": "High blood pressure",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Hypertension"
+     ],
+     "note": "Often has no symptoms, so it’s called a “silent killer.”"
+    },
+    {
+     "answer": "Anaemia",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Anemia"
+     ],
+     "note": "Too few red blood cells or too little haemoglobin."
+    },
+    {
+     "answer": "Alzheimer’s disease",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Alzheimer's",
+      "Alzheimers",
+      "Dementia"
+     ],
+     "note": "The most common cause of dementia."
+    },
+    {
+     "answer": "Osteoporosis",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Bones become thin and break easily."
+    },
+    {
+     "answer": "Parkinson’s disease",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Parkinson's",
+      "Parkinsons"
+     ],
+     "note": "Loss of brain cells that make dopamine causes shaking and stiffness."
+    },
+    {
+     "answer": "Coeliac disease",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Celiac disease",
+      "Coeliac"
+     ],
+     "note": "An immune reaction to gluten."
+    },
+    {
+     "answer": "Colour blindness",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Color blindness",
+      "Colour-blind"
+     ],
+     "note": "Affects about 1 in 12 men."
+    },
+    {
+     "answer": "Psoriasis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Skin cells build up into scaly patches."
+    },
+    {
+     "answer": "Gout",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Uric acid crystals cause painful joints."
+    },
+    {
+     "answer": "Kidney stones",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Kidney stone"
+     ],
+     "note": "Hard crystals that form in the kidneys."
+    },
+    {
+     "answer": "Sickle cell disease",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Sickle cell anaemia",
+      "Sickle cell"
+     ],
+     "note": "Red blood cells bend into a sickle shape."
+    },
+    {
+     "answer": "Cystic fibrosis",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Thick mucus clogs the lungs and gut."
+    },
+    {
+     "answer": "Haemophilia",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Hemophilia"
+     ],
+     "note": "Blood doesn’t clot properly."
+    },
+    {
+     "answer": "Lactose intolerance",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Trouble digesting the sugar in milk."
+    },
+    {
+     "answer": "Glaucoma",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Raised eye pressure damages the optic nerve."
+    },
+    {
+     "answer": "Multiple sclerosis",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "MS"
+     ],
+     "note": "The immune system attacks the nerves’ insulation."
+    },
+    {
+     "answer": "Scoliosis",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A sideways curve of the spine."
+    },
+    {
+     "answer": "Tinnitus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Ringing in the ears with no outside sound."
+    },
+    {
+     "answer": "Lupus",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The immune system attacks the body’s own tissues."
+    },
+    {
+     "answer": "Crohn’s disease",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Crohn's",
+      "Crohns"
+     ],
+     "note": "Long-lasting inflammation of the gut."
+    },
+    {
+     "answer": "Huntington’s disease",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Huntington's",
+      "Huntingtons"
+     ],
+     "note": "An inherited disease that damages brain cells."
+    },
+    {
+     "answer": "Situs inversus",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "The organs are mirror-reversed — the heart sits on the right."
+    }
+   ]
+  },
+  {
+   "category": "Ecology",
+   "prompt": "Name a seabird.",
+   "answers": [
+    {
+     "answer": "Seagull",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Gull",
+      "Gulls",
+      "Herring gull"
+     ],
+     "note": "Gulls drink seawater and get rid of the salt through glands above their eyes."
+    },
+    {
+     "answer": "Puffin",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Atlantic puffin"
+     ],
+     "note": "Can hold over ten small fish in its beak at once."
+    },
+    {
+     "answer": "Albatross",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Wandering albatross"
+     ],
+     "note": "Has the longest wingspan of any bird, up to 3.5 m."
+    },
+    {
+     "answer": "Pelican",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Brown pelican"
+     ],
+     "note": "Scoops fish into a stretchy throat pouch."
+    },
+    {
+     "answer": "Penguin",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Penguins"
+     ],
+     "note": "Seabirds that “fly” underwater."
+    },
+    {
+     "answer": "Gannet",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Northern gannet"
+     ],
+     "note": "Dives into the sea at up to about 90 km/h."
+    },
+    {
+     "answer": "Cormorant",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Swims underwater to catch fish."
+    },
+    {
+     "answer": "Tern",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Arctic tern"
+     ],
+     "note": "Arctic terns fly from pole to pole every year."
+    },
+    {
+     "answer": "Frigatebird",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Frigate bird"
+     ],
+     "note": "Males inflate a big red throat pouch to attract mates."
+    },
+    {
+     "answer": "Booby",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Blue-footed booby"
+     ],
+     "note": "Blue-footed boobies show off their bright feet in a dance."
+    },
+    {
+     "answer": "Petrel",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Spends most of its life far out at sea."
+    },
+    {
+     "answer": "Shearwater",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Manx shearwater"
+     ],
+     "note": "Skims low over the waves; some live over 50 years."
+    },
+    {
+     "answer": "Skua",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Great skua"
+     ],
+     "note": "Chases other seabirds to steal their catch."
+    },
+    {
+     "answer": "Guillemot",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Common murre",
+      "Murre"
+     ],
+     "note": "Lays a single egg on bare cliff ledges, packed in shoulder to shoulder."
+    },
+    {
+     "answer": "Razorbill",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A black-and-white auk with a thick, blade-like bill."
+    },
+    {
+     "answer": "Kittiwake",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A gull that nests on tiny cliff ledges."
+    },
+    {
+     "answer": "Fulmar",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Northern fulmar"
+     ],
+     "note": "Spits a smelly oil at intruders."
+    },
+    {
+     "answer": "Storm petrel",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Storm-petrel"
+     ],
+     "note": "A tiny seabird that seems to walk on water."
+    },
+    {
+     "answer": "Shag",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "European shag"
+     ],
+     "note": "A cormorant relative with a curly crest in spring."
+    },
+    {
+     "answer": "Tropicbird",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Has two long, streaming tail feathers."
+    },
+    {
+     "answer": "Auk",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Little auk",
+      "Auks"
+     ],
+     "note": "Little auks nest in huge Arctic colonies."
+    },
+    {
+     "answer": "Noddy",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Brown noddy"
+     ],
+     "note": "A tropical tern that nods to its mate."
+    },
+    {
+     "answer": "Prion",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Filters tiny animals from the sea with comb-like plates."
+    },
+    {
+     "answer": "Diving petrel",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Uses its wings to swim underwater."
+    },
+    {
+     "answer": "Murrelet",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Marbled murrelet"
+     ],
+     "note": "Some nest in the tops of old forest trees, far inland."
+    },
+    {
+     "answer": "Rhinoceros auklet",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Grows a horn on its bill in the breeding season."
+    }
+   ]
+  },
+  {
+   "category": "Astronomy",
+   "prompt": "Name something that orbits the Sun.",
+   "answers": [
+    {
+     "answer": "Earth",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes about 365.25 days to go once around the Sun."
+    },
+    {
+     "answer": "Planets",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Planet"
+     ],
+     "note": "Eight planets orbit the Sun."
+    },
+    {
+     "answer": "Comet",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Comets"
+     ],
+     "note": "Icy bodies on long, stretched orbits."
+    },
+    {
+     "answer": "Asteroid",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Asteroids"
+     ],
+     "note": "Rocky leftovers from the birth of the solar system."
+    },
+    {
+     "answer": "Mars",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes 687 Earth days to orbit the Sun."
+    },
+    {
+     "answer": "Jupiter",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes about 12 years to orbit the Sun."
+    },
+    {
+     "answer": "Dwarf planet",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Dwarf planets",
+      "Pluto"
+     ],
+     "note": "Pluto takes 248 years to go around once."
+    },
+    {
+     "answer": "Meteoroid",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Meteoroids"
+     ],
+     "note": "Small rocky or metal bits orbiting the Sun."
+    },
+    {
+     "answer": "Kuiper belt objects",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Kuiper belt",
+      "KBO"
+     ],
+     "note": "Icy bodies beyond Neptune."
+    },
+    {
+     "answer": "Ceres",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "The largest object in the asteroid belt."
+    },
+    {
+     "answer": "Halley’s Comet",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Halley's Comet",
+      "Halley"
+     ],
+     "note": "Comes back every 75–76 years."
+    },
+    {
+     "answer": "Space dust",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Dust",
+      "Interplanetary dust"
+     ],
+     "note": "Fine dust that makes the zodiacal light."
+    },
+    {
+     "answer": "Trojan asteroids",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Trojans"
+     ],
+     "note": "Share Jupiter’s orbit, leading and trailing it."
+    },
+    {
+     "answer": "James Webb Space Telescope",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "JWST",
+      "Webb"
+     ],
+     "note": "Orbits the Sun near a point 1.5 million km from Earth."
+    },
+    {
+     "answer": "Parker Solar Probe",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Parker Probe"
+     ],
+     "note": "Flies closer to the Sun than any spacecraft."
+    },
+    {
+     "answer": "Solar Orbiter",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes the closest-ever pictures of the Sun."
+    },
+    {
+     "answer": "Centaurs",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Centaur"
+     ],
+     "note": "Icy bodies orbiting between Jupiter and Neptune."
+    },
+    {
+     "answer": "Sedna",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Takes about 11,000 years to orbit the Sun."
+    },
+    {
+     "answer": "Oort cloud objects",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Oort cloud"
+     ],
+     "note": "A distant shell of icy bodies."
+    },
+    {
+     "answer": "Apophis",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "99942 Apophis"
+     ],
+     "note": "An asteroid that will pass very close to Earth in 2029."
+    },
+    {
+     "answer": "Bennu",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "An asteroid sampled by NASA’s OSIRIS-REx."
+    },
+    {
+     "answer": "Gaia",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Gaia spacecraft"
+     ],
+     "note": "Mapped a billion stars from an orbit near Earth."
+    },
+    {
+     "answer": "Near-Earth asteroids",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Near-Earth objects",
+      "NEO"
+     ],
+     "note": "Asteroids whose orbits come close to Earth’s."
+    },
+    {
+     "answer": "Tesla Roadster",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Starman"
+     ],
+     "note": "Launched into an orbit around the Sun in 2018 with a dummy driver."
+    },
+    {
+     "answer": "Arrokoth",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A snowman-shaped object visited by New Horizons in 2019."
+    },
+    {
+     "answer": "Kamoʻoalewa",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Kamooalewa"
+     ],
+     "note": "An asteroid that circles the Sun near Earth — it may be a chip off the Moon."
+    }
+   ]
+  },
+  {
+   "category": "Cell Biology",
+   "prompt": "Name a technique used in genetics or biotechnology.",
+   "answers": [
+    {
+     "answer": "PCR",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Polymerase chain reaction"
+     ],
+     "note": "Makes millions of copies of a piece of DNA."
+    },
+    {
+     "answer": "DNA sequencing",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Sequencing",
+      "Genome sequencing"
+     ],
+     "note": "Reads the order of letters in DNA."
+    },
+    {
+     "answer": "CRISPR",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "CRISPR-Cas9",
+      "Gene editing"
+     ],
+     "note": "Edits DNA at a chosen spot."
+    },
+    {
+     "answer": "Cloning",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Clone"
+     ],
+     "note": "Dolly the sheep was the first mammal cloned from an adult cell, in 1996."
+    },
+    {
+     "answer": "Genetic engineering",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Genetic modification",
+      "GM"
+     ],
+     "note": "Changing an organism’s genes on purpose."
+    },
+    {
+     "answer": "DNA fingerprinting",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "DNA profiling",
+      "Genetic fingerprinting"
+     ],
+     "note": "Identifies people from their DNA."
+    },
+    {
+     "answer": "Gel electrophoresis",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Electrophoresis"
+     ],
+     "note": "Separates DNA pieces by size in a jelly."
+    },
+    {
+     "answer": "Gene therapy",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Treats disease by adding or fixing genes."
+    },
+    {
+     "answer": "Selective breeding",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Artificial selection"
+     ],
+     "note": "Breeding plants and animals for chosen traits."
+    },
+    {
+     "answer": "DNA extraction",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Pulling DNA out of cells, even from strawberries."
+    },
+    {
+     "answer": "Karyotyping",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Karyotype"
+     ],
+     "note": "Arranging chromosomes to check for problems."
+    },
+    {
+     "answer": "Recombinant DNA",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Joining DNA from different sources."
+    },
+    {
+     "answer": "Cell culture",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Tissue culture"
+     ],
+     "note": "Growing cells outside the body."
+    },
+    {
+     "answer": "Western blot",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Detects particular proteins."
+    },
+    {
+     "answer": "Southern blot",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Detects particular DNA sequences; named after Edwin Southern."
+    },
+    {
+     "answer": "Restriction digest",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Restriction enzymes"
+     ],
+     "note": "Cutting DNA at specific sequences."
+    },
+    {
+     "answer": "ELISA",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Detects proteins using antibodies, as in many medical tests."
+    },
+    {
+     "answer": "Microarray",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "DNA microarray",
+      "Gene chip"
+     ],
+     "note": "Measures thousands of genes at once."
+    },
+    {
+     "answer": "Transformation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Getting bacteria to take in new DNA."
+    },
+    {
+     "answer": "Electroporation",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "An electric pulse opens holes in cells to let DNA in."
+    },
+    {
+     "answer": "RNA interference",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "RNAi"
+     ],
+     "note": "Uses small RNAs to switch genes off."
+    },
+    {
+     "answer": "Gene knockout",
+     "tier": 6,
+     "tag": null,
+     "aliases": [
+      "Knockout mouse"
+     ],
+     "note": "Turns off a gene to see what it does."
+    },
+    {
+     "answer": "Flow cytometry",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Counts and sorts cells using lasers."
+    },
+    {
+     "answer": "Sanger sequencing",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "The first popular DNA sequencing method, from 1977."
+    },
+    {
+     "answer": "Nanopore sequencing",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Reads DNA as it threads through a tiny pore."
+    },
+    {
+     "answer": "In situ hybridisation",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "In situ hybridization",
+      "FISH"
+     ],
+     "note": "Lights up genes inside cells or tissues."
+    },
+    {
+     "answer": "Northern blot",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Detects RNA; named as a joke on the Southern blot."
+    },
+    {
+     "answer": "Gibson assembly",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [],
+     "note": "Stitches several DNA pieces together in one tube."
+    }
+   ]
+  },
+  {
+   "category": "Physics",
+   "prompt": "Name something that floats in water.",
+   "answers": [
+    {
+     "answer": "Wood",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Log"
+     ],
+     "note": "Most wood is less dense than water."
+    },
+    {
+     "answer": "Ice",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ice cube",
+      "Iceberg"
+     ],
+     "note": "Water expands when it freezes, so ice floats."
+    },
+    {
+     "answer": "Boat",
+     "tier": 1,
+     "tag": null,
+     "aliases": [
+      "Ship",
+      "Boats"
+     ],
+     "note": "Floats because it pushes aside its own weight in water."
+    },
+    {
+     "answer": "Oil",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Oil is less dense than water and spreads on top."
+    },
+    {
+     "answer": "Cork",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Full of tiny air pockets."
+    },
+    {
+     "answer": "Rubber duck",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Duck"
+     ],
+     "note": "Hollow and full of air."
+    },
+    {
+     "answer": "Leaf",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Leaves"
+     ],
+     "note": "Light and coated in wax."
+    },
+    {
+     "answer": "Ball",
+     "tier": 2,
+     "tag": null,
+     "aliases": [
+      "Beach ball",
+      "Ping pong ball",
+      "Football"
+     ],
+     "note": "Balls float because they are full of air."
+    },
+    {
+     "answer": "Plastic bottle",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Bottle"
+     ],
+     "note": "Floats as long as it holds air."
+    },
+    {
+     "answer": "Balloon",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Air-filled, so it bobs on the surface."
+    },
+    {
+     "answer": "Coconut",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Can float across oceans to new islands."
+    },
+    {
+     "answer": "Polystyrene",
+     "tier": 3,
+     "tag": null,
+     "aliases": [
+      "Styrofoam"
+     ],
+     "note": "Mostly air bubbles, so it is very light."
+    },
+    {
+     "answer": "Pumice",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A volcanic rock so full of bubbles it floats."
+    },
+    {
+     "answer": "Apple",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Apples"
+     ],
+     "note": "About a quarter of an apple’s volume is air."
+    },
+    {
+     "answer": "Life jacket",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Lifejacket"
+     ],
+     "note": "Keeps people afloat."
+    },
+    {
+     "answer": "Human body",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Person",
+      "People"
+     ],
+     "note": "Full lungs help you float."
+    },
+    {
+     "answer": "Candle",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Wax"
+     ],
+     "note": "Wax is slightly less dense than water."
+    },
+    {
+     "answer": "Orange",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Floats in its peel, but sinks once peeled."
+    },
+    {
+     "answer": "Lily pad",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Water lily"
+     ],
+     "note": "Air spaces in the leaf keep it up."
+    },
+    {
+     "answer": "Egg",
+     "tier": 6,
+     "tag": "C",
+     "aliases": [
+      "Old egg"
+     ],
+     "note": "Fresh eggs sink; old eggs float because air builds up inside."
+    },
+    {
+     "answer": "Balsa wood",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Balsa"
+     ],
+     "note": "One of the lightest woods."
+    },
+    {
+     "answer": "Banana",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "Floats because it’s less dense than water."
+    },
+    {
+     "answer": "Butter",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Fats are less dense than water."
+    },
+    {
+     "answer": "Seaweed",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Kelp"
+     ],
+     "note": "Many seaweeds have gas-filled floats."
+    },
+    {
+     "answer": "Raft",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Made of buoyant logs or tanks."
+    },
+    {
+     "answer": "Pine cone",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Light and dry, so it floats."
+    },
+    {
+     "answer": "Diet cola can",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Diet Coke",
+      "Diet soda"
+     ],
+     "note": "Floats while a regular cola can sinks — sugar makes it denser."
+    }
+   ]
+  },
+  {
+   "category": "Earth Science",
+   "prompt": "Name a rock or mineral used in buildings or construction.",
+   "answers": [
+    {
+     "answer": "Granite",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Hard and long-lasting; used for kitchen tops and buildings."
+    },
+    {
+     "answer": "Marble",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Used for statues, floors and famous buildings like the Taj Mahal."
+    },
+    {
+     "answer": "Limestone",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Used for building stone and to make cement."
+    },
+    {
+     "answer": "Sand",
+     "tier": 1,
+     "tag": null,
+     "aliases": [],
+     "note": "Mixed into concrete and mortar, and melted to make glass."
+    },
+    {
+     "answer": "Clay",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Fired to make bricks and tiles."
+    },
+    {
+     "answer": "Sandstone",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "A soft, easy-to-carve building stone."
+    },
+    {
+     "answer": "Slate",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Splits into thin sheets for roof tiles."
+    },
+    {
+     "answer": "Gravel",
+     "tier": 2,
+     "tag": null,
+     "aliases": [],
+     "note": "Crushed rock used in concrete and roads."
+    },
+    {
+     "answer": "Gypsum",
+     "tier": 3,
+     "tag": null,
+     "aliases": [],
+     "note": "Made into plaster and plasterboard."
+    },
+    {
+     "answer": "Cement",
+     "tier": 3,
+     "tag": "C",
+     "aliases": [
+      "Concrete"
+     ],
+     "note": "Made by heating limestone and clay."
+    },
+    {
+     "answer": "Basalt",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Crushed for roads and cut into paving."
+    },
+    {
+     "answer": "Chalk",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "Burned to make lime for mortar."
+    },
+    {
+     "answer": "Quartz",
+     "tier": 4,
+     "tag": null,
+     "aliases": [
+      "Quartzite"
+     ],
+     "note": "Engineered stone countertops are mostly quartz."
+    },
+    {
+     "answer": "Travertine",
+     "tier": 4,
+     "tag": null,
+     "aliases": [],
+     "note": "A banded limestone used since Roman times."
+    },
+    {
+     "answer": "Flint",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Used in walls across southern England."
+    },
+    {
+     "answer": "Shale",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "Ground up and fired to make bricks."
+    },
+    {
+     "answer": "Iron ore",
+     "tier": 5,
+     "tag": null,
+     "aliases": [
+      "Haematite",
+      "Hematite"
+     ],
+     "note": "Turned into steel for beams."
+    },
+    {
+     "answer": "Bauxite",
+     "tier": 5,
+     "tag": null,
+     "aliases": [],
+     "note": "The ore of aluminium for windows and roofs."
+    },
+    {
+     "answer": "Tuff",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "A soft volcanic rock used in Rome’s buildings."
+    },
+    {
+     "answer": "Feldspar",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Used to make ceramic tiles and glass."
+    },
+    {
+     "answer": "Dolomite",
+     "tier": 6,
+     "tag": null,
+     "aliases": [],
+     "note": "Used as building stone and aggregate."
+    },
+    {
+     "answer": "Soapstone",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Steatite"
+     ],
+     "note": "Used for stoves and carvings because it holds heat."
+    },
+    {
+     "answer": "Serpentinite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [
+      "Serpentine"
+     ],
+     "note": "A green stone used for decoration."
+    },
+    {
+     "answer": "Perlite",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Volcanic glass puffed up for light plaster."
+    },
+    {
+     "answer": "Asbestos",
+     "tier": 7,
+     "tag": null,
+     "aliases": [],
+     "note": "Once used for insulation; now banned for health reasons."
+    },
+    {
+     "answer": "Molasse sandstone",
+     "tier": 8,
+     "tag": null,
+     "aliases": [
+      "Bernese sandstone"
+     ],
+     "note": "The green-grey stone of Bern’s old town."
+    },
+    {
+     "answer": "Portland stone",
+     "tier": 8,
+     "tag": null,
+     "aliases": [],
+     "note": "A limestone used for St Paul’s Cathedral in London."
+    },
+    {
+     "answer": "Pozzolana",
+     "tier": 10,
+     "tag": "R",
+     "aliases": [
+      "Pozzolan"
+     ],
+     "note": "Volcanic ash that made Roman concrete strong enough to last 2,000 years."
+    }
+   ]
+  }
+ ]
+}
